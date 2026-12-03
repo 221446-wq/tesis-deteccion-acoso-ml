@@ -1,0 +1,182 @@
+% *******************************************************
+% **         CAPÍTULO V: RESULTADOS Y DISCUSIÓN          **
+% *******************************************************
+% Datos y figuras: cuaderno notebooks/03_discusion.ipynb (carpeta imagenes/cap5, archivos fig5_*).
+% La sección 8 del cuaderno comprueba que las cifras citadas aquí coinciden con los resultados.
+\chapter{Resultados y Discusión}
+
+En este capítulo se reúnen los resultados del Capítulo~IV en el orden de los objetivos y las hipótesis, y se discuten frente a los antecedentes del Capítulo~II. Como todos los resultados provienen del \glslink{corpus}{corpus} simulado, la discusión compara sobre todo procedimientos y patrones, no cifras: las métricas publicadas por los antecedentes corresponden a otras tareas, otros datos y otras formas de evaluar. Al final se presentan los aportes y las limitaciones de la investigación.
+
+\section{Resultados por Objetivo e Hipótesis}
+La Tabla~\ref{tab:resultados_objetivos} resume, para cada objetivo específico y cada hipótesis, el resultado obtenido y su estado.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Resultados por Objetivo e Hipótesis con el Corpus Simulado}
+\label{tab:resultados_objetivos}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{4.2cm} L{7.4cm} L{4.2cm}@{}}
+\toprule
+\textbf{Objetivo o hipótesis} & \textbf{Resultado} & \textbf{Estado} \\
+\midrule
+OE1: caracterizar los relatos & Tasa de exclusión del 46,7\,\% (de 1\,070\,832 respuestas a 571\,217 relatos anonimizados); 39,3\,\% de relatos con acoso; solo el 49,3\,\% de ellos con términos explícitos; dos atajos detectados (longitud y frases plantilla) & Procedimiento validado; la anotación real queda pendiente \\
+HE1: acuerdo entre anotadores & Una sola etiqueta por relato & No contrastable \\
+OE2: diseñar el modelo \acrshort{beto} & $m^{*}$: \acrshort{beto} con ponderación de clases, elegido entre 11 configuraciones; macro F1 de validación de 0,9676 & Cumplido con el \glslink{corpus}{corpus} simulado \\
+HE2: efecto de la ponderación & \glslink{exhaustividad}{Exhaustividad} de 0,940 a 0,999; $\Delta = +0{,}0595$, IC [+0,057; +0,062] & Se acepta \\
+OE3: medir la mejora frente a la línea léxica & Macro F1 de 0,967 frente a 0,690; exhaustividad de 0,999 frente a 0,492 & Cumplido con el \glslink{corpus}{corpus} simulado \\
+Hipótesis general & $\Delta$ macro F1 $= +0{,}2771$, IC [+0,274; +0,280]; $p < 0{,}001$ & Se rechaza $H_0$ \\
+HE3: mejora sin términos explícitos & Exhaustividad de 0,998 frente a 0,000 y macro F1 de 0,948 frente a 0,421 de la línea léxica & Se acepta \\
+Control: reproducibilidad & Resultados idénticos al reejecutar, salvo diferencias de \acrshort{beto} en \acrshort{gpu} de hasta 0,0001 en el macro F1 & Comprobada \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Indicadores de la matriz de consistencia (Anexo~A), con los resultados del Capítulo~IV. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Con el \glslink{corpus}{corpus} simulado, el procedimiento de las tres fases funciona de principio a fin y es reproducible: se rechaza la hipótesis nula general y se aceptan HE2 y HE3. HE1 no puede contrastarse, porque requiere la doble anotación independiente que solo tendrán los relatos reales. Por la misma razón, el OE1 queda validado como procedimiento, pero la caracterización de los relatos de la \acrshort{unsaac} dependerá de su anotación.
+
+\section{Discusión con los Antecedentes}
+
+\subsection{Comparación general}
+La Tabla~\ref{tab:comparacion_antecedentes} sitúa este estudio junto a los antecedentes que entrenan o evalúan un clasificador. Comparte con \citet{kharitonova2025} el idioma, el modelo y el uso de la prueba de McNemar para contrastar las diferencias, y con \citet{gorissen2023} la tarea binaria sobre una experiencia personal. Se diferencia de todos en el tipo de texto, relatos de estudiantes aportados mediante un formulario y no publicaciones ni mensajes, y en el control de la evaluación: la \glslink{fuga}{fuga de información} se trata antes de dividir los datos y cada diferencia entre modelos se acompaña de su intervalo de confianza y de su prueba pareada.
+
+\begin{landscape}
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Comparación de este Estudio con los Antecedentes que Entrenan un Clasificador}
+\label{tab:comparacion_antecedentes}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{3.2cm} L{3.3cm} L{1.6cm} L{4.2cm} L{4.6cm} L{4.0cm}@{}}
+\toprule
+\textbf{Estudio} & \textbf{Textos} & \textbf{Idioma} & \textbf{Modelos} & \textbf{Evaluación} & \textbf{Resultado principal} \\
+\midrule
+\citet{gorissen2023} & Mensajes públicos en redes sociales & Neerlandés & Clasificación binaria supervisada & Revisión de falsos negativos; $\kappa = 0{,}878$ entre anotadores & 2927 revelaciones identificadas \\
+\citet{wijaya2022} & Relatos de acoso académico de un sitio web & Inglés & Naïve Bayes y \acrshort{knn} con \acrshort{tfidf} y \acrshort{smote} & \acrshort{smote} ubicado antes de separar la prueba & AUC de 0,95 (tipo de acoso) \\
+\citet{mohammadi2024} & Publicaciones de Gab y Reddit & Inglés & \acrshort{bert} con \acrshort{cnn}, frente a sus componentes y la regresión logística & Métricas que parecen ponderadas por clase & F1 de 0,76 (sexismo) \\
+\citet{kharitonova2025} & Diálogos de un foro & Español & \acrshort{beto} frente a regresión logística y n-gramas & McNemar sobre unos 200 diálogos; $\kappa = 0{,}55$ en sexismo & \acrshort{beto} con el mayor F1, sin diferencias significativas \\
+\citet{escobar2022} & Tuits con la etiqueta \#Cuéntalo & Español & Clasificador por frecuencia de palabras (WordStat) y \acrshort{lda} & No reporta la precisión del clasificador & 32\,\% de mensajes con agresiones sexuales \\
+\citet{imbaquinga2025} & Mensajes de chat & Inglés & MiniLM, \acrshort{smote} y LightGBM; prototipo web & Etiqueta según el autor del mensaje; división de los datos no descrita & F1 macro de 96,16\,\% (grooming) \\
+Este estudio & Relatos de estudiantes (\glslink{corpus}{corpus} simulado) & Español & \acrshort{beto} frente a regresión logística, \acrshort{svm} y Naïve Bayes con \acrshort{tfidf}, y tres líneas base & Casi duplicados eliminados antes de dividir; prueba única; McNemar, \textit{bootstrap} y ajuste de Holm & Macro F1 de 0,967; empate con los modelos clásicos \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\scriptsize
+\item \textit{Nota.} Las cifras de la última columna no son comparables entre sí: miden tareas distintas con métricas distintas (AUC, F1 ponderado, F1 macro). Elaboración propia a partir de los estudios citados y del Capítulo~IV.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\end{landscape}
+
+\subsection{BETO frente a los modelos clásicos}
+La Figura~\ref{fig:diferencias} muestra la diferencia de macro F1 entre $m^{*}$ y cada uno de los demás modelos. Frente a las tres líneas base, la ventaja de $m^{*}$ es grande y significativa. Frente a los nueve modelos clásicos y a \acrshort{beto} sin tratamiento, la diferencia va de $-0{,}0005$ a $+0{,}0002$, todos los intervalos contienen el cero y ningún valor $p$ ajustado baja de 0,9.
+
+\begin{figure}[H]
+\caption{Diferencia de Macro F1 entre BETO con Ponderación y los Demás Modelos}
+\label{fig:diferencias}
+\centering
+\includegraphics[width=\textwidth]{imagenes/cap5/fig5_diferencias.pdf}
+
+\raggedright\textit{Nota.} Diferencia de macro F1 en la prueba con su intervalo de confianza del 95\,\% por \textit{bootstrap} pareado. a) Frente a las líneas base. b) Frente a los modelos entrenados, con el eje ampliado; la línea discontinua marca la diferencia nula. Elaboración propia.
+\end{figure}
+
+Este empate coincide con lo que encontraron \citet{kharitonova2025} en diálogos en español: \acrshort{beto} obtuvo el mayor F1, pero la prueba de McNemar no encontró diferencias significativas frente a la regresión logística ni frente al modelo de n-gramas. La causa probable es distinta. Ellos la atribuyen al tamaño moderado de sus datos, mientras que aquí la prueba tiene 114\,244 relatos, de modo que el empate no se debe a falta de potencia, sino al techo común que imponen las etiquetas inconsistentes, que se discute más adelante.
+
+El resultado contrasta, en cambio, con la revisión de \citet{hasan2023}, que según estudios previos señala que el aprendizaje profundo supera a los modelos tradicionales cuando hay muchos datos, y con \citet{mohammadi2024}, cuyo modelo basado en \acrshort{bert} superó a la regresión logística. No es una contradicción. El \glslink{corpus}{corpus} simulado se construye combinando situaciones y frases que se repiten, de modo que la frecuencia de las palabras basta para separar las clases casi tan bien como el contexto. Con relatos reales, más variados, la ventaja de un modelo contextual podría aparecer o no, y deberá comprobarse con el mismo procedimiento.
+
+A igual macro F1, el costo es muy distinto: \acrshort{beto} necesitó unos 22 minutos de \acrshort{gpu} por configuración y los modelos clásicos menos de 20 segundos en CPU (Tabla~\ref{tab:costo}). La ventaja práctica observada de $m^{*}$ es su \glslink{exhaustividad}{exhaustividad} del 99,9\,\% y una probabilidad que refleja la incertidumbre en los relatos ambiguos.
+
+\subsection{Términos explícitos y línea base léxica}
+\citet{kharitonova2025} observaron que sus modelos dependían mucho de las palabras explícitas, y \citet{escobar2022} clasificaron los testimonios de \#Cuéntalo con un modelo basado en la frecuencia de las palabras. Para examinar esa dependencia, la prueba se dividió según el relato contenga o no algún término de la lista léxica (Tabla~\ref{tab:explicitos} y Figura~\ref{fig:explicitos_modelos}).
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Desempeño en la Prueba según la Presencia de Términos Explícitos}
+\label{tab:explicitos}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{4.6cm} r r r r@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Exhaustividad (\%)}} & \multicolumn{2}{c}{\textbf{Falsos positivos (\%)}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Configuración} & \textbf{Con términos} & \textbf{Sin términos} & \textbf{Con términos} & \textbf{Sin términos} \\
+\midrule
+\textbf{BETO con ponderación ($m^{*}$)} & 100,00 & 99,80 & 0,41 & 5,87 \\
+BETO sin tratamiento & 99,90 & 88,21 & 0,09 & 1,41 \\
+SVM con ponderación & 99,92 & 96,52 & 0,30 & 4,57 \\
+NB con SMOTE & 99,87 & 93,22 & 0,19 & 3,23 \\
+RL sin tratamiento & 99,88 & 92,41 & 0,22 & 2,97 \\
+Línea base léxica & 100,00 & 0,00 & 100,00 & 0,00 \\
+\midrule
+Relatos del grupo & 22\,049 & 22\,803 & 8\,548 & 60\,844 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Exhaustividad calculada sobre los relatos con acoso; falsos positivos, sobre los relatos sin acoso. «Con términos»: el relato contiene al menos una palabra de la lista de la línea base léxica. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[H]
+\caption{Exhaustividad y Falsos Positivos según la Presencia de Términos Explícitos}
+\label{fig:explicitos_modelos}
+\centering
+\includegraphics[width=\textwidth]{imagenes/cap5/fig5_terminos_explicitos.pdf}
+
+\raggedright\textit{Nota.} a) Exhaustividad en los relatos con acoso. b) Tasa de falsos positivos en los relatos sin acoso. Se omite la línea base léxica, cuyos valores de 100\,\% y 0\,\% se deben a su definición (Tabla~\ref{tab:explicitos}). Elaboración propia.
+\end{figure}
+
+Los resultados matizan la observación de \citet{kharitonova2025}. Por un lado, todos los modelos entrenados se equivocan sobre todo en los relatos sin términos explícitos: cuando el relato con acoso contiene alguno, lo detectan casi siempre; cuando no, la \glslink{exhaustividad}{exhaustividad} baja al 88,2\,\% en \acrshort{beto} sin tratamiento y al 93,2\,\% en Naïve Bayes con \acrshort{smote}. Por otro lado, ninguno se limita a buscar palabras. El 12,3\,\% de los relatos sin acoso contiene algún término de la lista, por ejemplo al mencionar la palabra «acoso» o al hablar del cuerpo en otro sentido. La \glslink{lineabaselexica}{línea base léxica} los marca todos como acoso, mientras que los modelos entrenados lo hacen en menos del 0,5\,\% de los casos.
+
+$m^{*}$ mantiene la exhaustividad en los relatos sin términos explícitos (99,8\,\%) a cambio de más falsos positivos en ese grupo (5,9\,\%). La ponderación de clases desplaza el punto de corte justo donde los modelos dudan: en los relatos que cuentan la situación sin nombrarla. Frente a \citet{escobar2022}, que no informan la precisión de su clasificador, este análisis muestra por qué conviene medir el desempeño por separado en los relatos sin vocabulario explícito.
+
+\subsection{Desbalance de clases}
+\citet{wijaya2022} trabajaron con un desbalance de casi 9 a 1 (90\,\% y 10\,\%), y en su estudio \acrshort{smote} elevó la precisión de la clase minoritaria de Naïve Bayes. Aquí el \glslink{desbalance}{desbalance} es moderado, de 1,55 a 1, y tratarlo no cambió el macro F1 de ningún modelo, pero sí desplazó el equilibrio hacia la \glslink{exhaustividad}{exhaustividad}: en \acrshort{beto}, de 0,940 a 0,999 (HE2), y en la \acrshort{svm}, de 0,960 a 0,982. Para un sistema de apoyo a la revisión, donde no detectar un caso real es más grave que revisar uno de más, ese desplazamiento es la decisión adecuada. A diferencia de \citet{wijaya2022}, aquí \acrshort{smote} se aplicó solo con el entrenamiento de cada pliegue.
+
+\subsection{Fuga de información y forma de evaluar}
+\citet{kapoor2023} describen cómo la \glslink{fuga}{fuga de información} entre entrenamiento y prueba infla las métricas. En el \glslink{corpus}{corpus} simulado, el 17,8\,\% de una muestra de relatos tenía un casi duplicado antes de la limpieza y el 0,3\,\% después, y solo el 1,06\,\% de una muestra de relatos de prueba tiene un casi duplicado en el modelado. Sin ese paso, variantes de una misma historia habrían quedado a ambos lados de la partición. Es el riesgo que no puede descartarse en \citet{imbaquinga2025}, que no describen cómo dividieron los mensajes de cada conversación, y en \citet{aguirre2022}, que no describen un conjunto de prueba independiente. La evaluación única en la prueba, con el umbral de decisión fijo y la línea léxica y la de longitud definidas sin mirar la prueba, responde a las mismas lecciones.
+
+\subsection{Calidad de las etiquetas y relatos ambiguos}
+El techo común de los modelos, un macro F1 de alrededor de 0,967, proviene de relatos casi idénticos etiquetados de forma opuesta, y el 54\,\% de los errores de $m^{*}$ los comete también Naïve Bayes con \acrshort{smote} (Capítulo~IV). Es la otra cara del acuerdo entre anotadores: \citet{gorissen2023} alcanzaron un kappa de 0,878, mientras que \citet{kharitonova2025} obtuvieron 0,55 en sexismo. \citet{rios2026} describen «zonas grises» de conductas sutiles que suelen normalizarse, y \citet{dutta2025} muestran que el sexismo se define y se mide de formas distintas según la disciplina. Esto respalda dos decisiones del diseño: la categoría de «información insuficiente» de la guía de anotación, tomada de \citet{gorissen2023}, y la doble anotación independiente para medir el kappa (HE1).
+
+En los relatos marcados con información insuficiente, $m^{*}$ asignó probabilidades cercanas a 0,5, con una confianza media de 0,58 frente a 0,97 en la prueba. Como el prototipo de \citet{imbaquinga2025}, que asigna niveles de alerta según la probabilidad, el modelo puede derivar a revisión humana los relatos con probabilidad intermedia en lugar de decidir por sí solo.
+
+\subsection{Relevancia para la UNSAAC}
+Los antecedentes regionales y nacionales muestran por qué importa esta herramienta. En la \acrshort{unsaac}, solo una de las 117 personas afectadas denunció el hecho, y los estudiantes fueron señalados como autores en el 72,6\,\% de los casos \citep{gutierrez2022}. Que el modelo detecte el acoso aunque el relato no lo nombre, y que la guía de anotación no exija una diferencia de jerarquía \citep{rios2026, becerra2023}, son condiciones para que una herramienta de apoyo sirva en ese contexto. Su uso, sin embargo, debe limitarse a apoyar la revisión humana, nunca a sancionar ni a identificar responsables.
+
+\section{Aportes de la Investigación}
+La Tabla~\ref{tab:aportes} resume los aportes y su relación con los antecedentes.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Aportes de la Investigación}
+\label{tab:aportes}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{2.2cm} L{7.0cm} L{6.6cm}@{}}
+\toprule
+\textbf{Ámbito} & \textbf{Aporte} & \textbf{Relación con los antecedentes} \\
+\midrule
+Científico & Evidencia, con datos simulados, de que el desempeño depende más de la consistencia de las etiquetas que del modelo, y de que los errores se concentran en los relatos sin vocabulario explícito & Amplía lo observado por \citet{kharitonova2025}: dependencia de las palabras explícitas y diferencias no significativas entre \acrshort{beto} y los modelos clásicos \\
+Metodológico & Procedimiento reproducible para textos sensibles: anonimización, eliminación validada de casi duplicados, partición sin fuga, tres líneas base fijadas de antemano y comparación pareada con intervalos y ajuste de Holm & Responde a los problemas de evaluación de \citet{wijaya2022}, \citet{imbaquinga2025} y \citet{aguirre2022}, y a los tipos de fuga de \citet{kapoor2023} \\
+Metodológico & Pruebas de atajos (longitud y frases plantilla) y análisis según la presencia de términos explícitos & \citet{kapoor2023} advierten que un atajo puede hacer que una métrica parezca mejor de lo que es \\
+Tecnológico & Código, modelo, cuadernos y documentación listos para repetirse con los relatos reales en un equipo con una \acrshort{gpu} de 4 a 5~GB & \citet{imbaquinga2025} muestran que el modelo puede llevarse a un prototipo web; este procedimiento deja preparado ese paso \\
+Social & Base para una herramienta de apoyo a la revisión de relatos en la \acrshort{unsaac} & Solo una de las 117 personas afectadas en la \acrshort{unsaac} denunció el hecho \citep{gutierrez2022} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Limitaciones}
+\begin{itemize}
+    \item \textbf{\glslink{corpus}{Corpus} simulado.} Sus relatos combinan situaciones y frases que se repiten; las métricas describen la simulación y no anticipan el desempeño con relatos reales.
+    \item \textbf{HE1 no contrastable.} El \glslink{corpus}{corpus} simulado no tiene la doble anotación independiente necesaria para calcular el kappa de Cohen.
+    \item \textbf{Adaptaciones por el tamaño del \glslink{corpus}{corpus}.} \acrshort{beto} se ajustó con una submuestra de 50\,000 relatos, con una sola combinación de hiperparámetros y una sola semilla; la prueba de McNemar $5 \times 2$ y el prototipo se aplicarán con los relatos reales.
+    \item \textbf{Comparación con los antecedentes.} Las métricas publicadas corresponden a otras tareas y otros datos, por lo que la discusión compara procedimientos y patrones, no cifras.
+\end{itemize}

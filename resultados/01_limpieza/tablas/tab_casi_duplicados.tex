@@ -1,0 +1,25 @@
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Eliminación de Relatos Casi Duplicados}
+\label{tab:casi_duplicados}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{10.5cm} r@{}}
+\toprule
+\textbf{Concepto} & \textbf{Valor} \\
+\midrule
+Relatos tras eliminar duplicados exactos & 861\thinspace 267 \\
+Pasadas de MinHash-LSH & 12 \\
+Pares candidatos propuestos por LSH & 333\thinspace 935\thinspace 119 \\
+Pares verificados (coseno $\geq$ 0{,}85) & 688\thinspace 313 \\
+Relatos eliminados por casi duplicado & 278\thinspace 766 \\
+Relatos eliminados por etiqueta contradictoria & 11\thinspace 284 \\
+\textbf{Relatos conservados} & \textbf{571\thinspace 217} \\
+Casi duplicados en muestra de 20\,000, antes & 17{,}8\,\% \\
+Casi duplicados en muestra de 20\,000, después & 0{,}3\,\% \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Coseno sobre TF-IDF de unigramas y bigramas; candidatos con MinHash de 63 permutaciones sobre las palabras y LSH de 21 bandas, en varias pasadas; la validación busca por fuerza bruta el relato más parecido dentro de una muestra aleatoria. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,13 @@
+medida,palabras,tokens_procesados
+n,861267,861267
+min,30,13
+q1,42.0,21.0
+mediana,46.0,23.0
+q3,55.0,27.0
+max,159,74
+media,50.63,25.08
+desv,13.69,6.55
+iqr,13.0,6.0
+lim_inf,22.5,12.0
+lim_sup,74.5,36.0
+p99,98,47

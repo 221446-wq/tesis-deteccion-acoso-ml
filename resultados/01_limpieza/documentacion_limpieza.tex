@@ -1,0 +1,239 @@
+% !TeX program = pdflatex
+% Documentación de la Fase 1: perfilado y limpieza del corpus.
+% Las tablas (carpeta tablas/) y los datos de las figuras (carpeta figuras_datos/)
+% los genera scripts/01_limpieza.py; si se vuelve a ejecutar, este documento se
+% actualiza solo al recompilarlo. Los números citados en el texto corresponden a
+% la ejecución registrada en log_limpieza.txt.
+\documentclass[12pt]{article}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=2.54cm]{geometry}
+\usepackage{mathptmx}
+\usepackage{indentfirst}
+\usepackage{amsmath}
+\usepackage{booktabs,threeparttable,array,float}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{pgfplots}
+\usepgfplotslibrary{statistics}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{tituloAzul}{RGB}{58,98,150}
+\definecolor{tituloRojo}{RGB}{186,74,52}
+\setlength{\parskip}{4pt}
+
+\title{Documentación de Limpieza de Datos\\[4pt]
+\large Corpus de relatos para la clasificación binaria de acoso sexual}
+\author{Pamela Diaz Misme}
+\date{Fase 1 de la preparación de datos}
+
+\begin{document}
+\maketitle
+
+\section{Descripción del dataset}
+Se trabajó con el archivo \texttt{formulario\_etiquetado.csv}, un \textbf{corpus simulado} que reproduce las respuestas a un formulario en el que estudiantes de la UNSAAC cuentan con sus propias palabras una situación de su vida universitaria. Cada respuesta trae, además del relato, las preguntas de consentimiento y de inclusión, dos datos de caracterización (área y rango de semestre), una palabra clave opcional para retirar el relato y su etiqueta. La \textbf{variable objetivo} es la \textbf{etiqueta} binaria: 1 si el relato describe acoso sexual y 0 si no lo describe. El corpus simulado incluye a propósito los problemas que se esperan en los datos reales (respuestas sin consentimiento, textos de prueba, datos personales, faltas de ortografía, relatos repetidos con variaciones, casos ambiguos y etiquetas contradictorias) y sirve para validar el procedimiento antes de la recolección real; sus cifras no describen a los estudiantes de la UNSAAC.
+
+Como el dato principal es \textbf{texto}, se siguió la ruta de limpieza para datos de texto: no se aplican el IQR para eliminar registros ni el VIF, que son propios de los datos numéricos, sino filtros de calidad del texto, eliminación de duplicados y normalización. La Tabla~\ref{tab:perfilado} presenta el perfilado inicial.
+
+\input{tablas/tab_perfilado.tex}
+
+\textbf{Lectura del perfilado.} Ninguna fila está mal formada y todas las fechas tienen un mismo formato (del 1 al 13 de diciembre de 2026, en orden de llegada). Los nulos de \texttt{mayor\_edad}, \texttt{matriculado}, \texttt{texto} y \texttt{etiqueta\_texto} no son datos perdidos sino \textbf{nulos estructurales}: el formulario se cierra en cuanto la persona no acepta participar, no es mayor de edad o no está matriculada, de modo que las preguntas siguientes quedan vacías. Así, los 25\,000 que no aceptaron tienen vacíos los tres campos siguientes; los 12\,500 menores de edad, la matrícula y el relato, y los 16\,666 no matriculados, solo el relato. Los únicos nulos no estructurales están en el área y el semestre (16,5\,\%), que eran preguntas opcionales.
+
+\section{Limpieza de datos}
+El objetivo de esta fase fue dejar un corpus que solo contenga relatos utilizables desde el punto de vista ético, sin duplicados, sin textos inválidos, sin datos personales y con un tratamiento justificado de los nulos. Los filtros se aplicaron en el orden de la Tabla~\ref{tab:descartes}, y cada registro se cuenta solo en el primero que no supera. Todo el proceso está en \texttt{scripts/01\_limpieza.py}, que solo usa la biblioteca estándar de Python, procesa el archivo fila por fila y es compatible con el entorno de referencia del curso (Ubuntu 24.04, Python 3.12).
+
+\input{tablas/tab_descartes.tex}
+
+\subsection{Criterios de inclusión}
+Un relato solo puede usarse si la persona aceptó participar, es mayor de edad y está matriculada. Estos criterios cumplen el papel de los \emph{valores imposibles por dominio} de los datos tabulares: no son errores que se puedan corregir, sino registros que no pueden entrar en el estudio. Se excluyeron \textbf{54\,166} registros (5,1\,\%), y con ellos desaparecieron todos los relatos vacíos, porque, como se vio en el perfilado, eran nulos estructurales.
+
+\subsection{Eliminación de duplicados}
+Se aplicaron dos criterios, en este orden:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Duplicados exactos de fila}: filas idénticas en todas las columnas, incluida la marca temporal, que corresponden a un mismo envío registrado dos veces. Se encontraron \textbf{5}.
+  \item \textbf{Duplicados de relato}: el mismo relato enviado más de una vez. Se comparó el texto ya anonimizado y normalizado (minúsculas, sin tildes ni signos), de modo que dos copias que solo difieren en un número de teléfono, en una tilde o en la puntuación se reconocen como la misma. Se conservó la primera aparición en orden de llegada y se eliminaron \textbf{100\,555} copias.
+\end{enumerate}
+
+\textbf{Etiquetas contradictorias.} En 45 relatos duplicados las copias tenían etiquetas distintas (49 copias en total). Como no se puede saber cuál es la correcta, se eliminó también la copia conservada, y esos 45 relatos quedaron fuera del corpus.
+
+\textbf{Decisión:} no se imputó ni se fusionó ningún duplicado, porque representan el mismo relato contado dos veces. Si se conservaran, una copia podría quedar en el entrenamiento y la otra en la prueba, y las métricas saldrían infladas por \emph{fuga de información}.
+
+\subsection{Eliminación de relatos casi duplicados}
+La eliminación anterior solo detecta copias \textbf{exactas}. Quedaban, sin embargo, \textbf{variantes casi idénticas} de un mismo relato: otra fórmula de saludo («Hola,» o «Bueno no sé cómo empezar»), otro momento («el año pasado» o «hace unos meses»), el mismo texto en MAYÚSCULAS o con «q» en lugar de «que». Estas variantes son el mismo caso contado dos veces y, como no se ven a simple vista, son la fuente de fuga de información más difícil de controlar. Este paso lo hace el \emph{script} \texttt{scripts/02\_casi\_duplicados.py}.
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Representación y umbral.} Cada relato se representó con TF-IDF de unigramas y bigramas de \texttt{texto\_procesado}. Se consideraron casi duplicados los pares con \textbf{similitud coseno $\geq$ 0,85}, el umbral que fija la tesis.
+  \item \textbf{Búsqueda eficiente.} Comparar todos los pares de 861\,267 relatos implicaría unos 370 mil millones de comparaciones. Por eso, un MinHash de 63 permutaciones sobre las palabras de cada relato, dividido en 21 bandas (LSH), propone solo los pares \emph{candidatos}, y para ellos se calcula el coseno exacto. Como el método es probabilístico, se repitió en 12 pasadas, con permutaciones nuevas, hasta que casi no aparecieron pares nuevos.
+  \item \textbf{Decisión.} El corpus se recorre en orden de llegada. Si un relato es casi igual a otro anterior que se conserva, se elimina y se registra de cuál es copia y con qué similitud. Si las dos copias tienen etiquetas distintas, se eliminan ambas.
+  \item \textbf{Validación.} En una muestra aleatoria de 20\,000 relatos se buscó por fuerza bruta el relato más parecido de cada uno, antes y después del paso.
+\end{enumerate}
+
+\input{tablas/tab_casi_duplicados.tex}
+
+\textbf{Interpretación.} Es el paso de mayor impacto de toda la limpieza: elimina 278\,766 variantes y otros 11\,284 relatos cuyas variantes tenían etiquetas contradictorias. Las contradictorias son, en su mayoría, historias ambiguas («me pasó algo feo con un profesor pero prefiero no dar detalles») etiquetadas de forma distinta en cada copia. La validación muestra que el método funciona: los relatos con un casi duplicado en la muestra pasan del 17,8\,\% al 0,3\,\%. Eliminar las variantes no pierde información, porque cada historia queda representada por su primera versión; a cambio, se garantiza que el modelo no vea la misma historia en el entrenamiento y en la prueba.
+
+\subsection{Tratamiento de valores nulos}
+La Tabla~\ref{tab:nulos} resume la acción tomada con cada variable.
+
+\input{tablas/tab_nulos.tex}
+
+\textbf{Justificación del método:}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{La variable objetivo no se imputó.} Asignar una etiqueta a un relato que los anotadores no pudieron etiquetar crearía casos falsos y sesgaría el modelo. Los registros sin etiqueta binaria se eliminaron del corpus de modelado.
+  \item \textbf{El relato no se imputó.} Un relato vacío no se puede reconstruir y, además, todos eran nulos estructurales.
+  \item \textbf{Área y semestre no se imputaron con la moda.} Son categóricas opcionales: rellenarlas con la categoría más frecuente inventaría un dato sobre la persona. Se agruparon en una categoría explícita, «No respondió» (103\,602 relatos en el área y 103\,329 en el semestre). Estas variables no entran al modelo, que solo usa el texto; se conservan para describir el corpus y revisar sesgos.
+  \item \textbf{La palabra clave de retiro se separó.} No aporta nada al modelo y permite vincular un relato con su autor, así que se movió al archivo restringido \texttt{claves\_retiro.csv}, que solo se usa si alguien pide retirar su relato.
+\end{itemize}
+
+\subsection{Textos inválidos}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Textos de prueba o relleno}: \textbf{7\,412} respuestas que no son relatos, como «hola hola hola prueba prueba 123», escritas solo para completar el mínimo de caracteres del formulario.
+  \item \textbf{Información insuficiente}: \textbf{47\,382} relatos que los anotadores no pudieron clasificar, por ejemplo «un compañero siempre me abraza aunque no me gusta mucho, pero creo que es su forma de ser». Salen del corpus binario, pero no se pierden: se guardan anonimizados en \texttt{ambiguos.csv}, porque son útiles para el análisis de errores del modelo.
+  \item \textbf{Caracteres corruptos y textos muy cortos}: se buscaron textos con errores de codificación y relatos de menos de 5 palabras; no se encontró \textbf{ninguno}. El relato más corto del corpus tiene 30 palabras.
+\end{enumerate}
+
+\subsection{Anonimización}
+Antes de cualquier análisis, los datos que permiten reconocer a una persona se reemplazaron por marcadores (Tabla~\ref{tab:anonimizacion}). Los números de celular (9 dígitos que empiezan por 9), los códigos de estudiante (6 dígitos), los DNI, los correos, los enlaces y los usuarios se detectaron con expresiones regulares.
+
+Para los nombres se procedió en dos pasos. Primero se recogieron las palabras con mayúscula que siguen a un título o a una palabra de trato («profesor Vargas», «profe Quispe», «mi amiga Rosa») y que aparecen al menos 3 veces. Después se reemplazaron esas palabras en todo el corpus. Así se detectaron 44 nombres y apellidos, incluidas sus variantes mal escritas («Qiuspe», «Gutierez», «Gutierrrez»). Los nombres se reemplazan con o sin mayúscula («profe vargas», «RAMIREZ»).
+
+Siete de las palabras detectadas también son palabras comunes del español («Flores», «Rosa», «Lucia», «Quise»\ldots). Para no borrar «flores» o «quise» cuando no son nombres, esas siete solo se reemplazan si la palabra anterior es un título o trato. Esa palabra anterior se compara con tolerancia a errores de tipeo (similitud de al menos 0,75), de modo que «profsor flores» o «docentte flores» también se anonimizan. En la verificación final sobre el corpus limpio no quedó ningún número de 5 o más dígitos, y de los nombres solo uno sin reemplazar («rfoe flores»), con un título demasiado deformado para reconocerlo.
+
+\input{tablas/tab_anonimizacion.tex}
+
+Los marcadores se conservan en el texto que recibirá BETO, para que el modelo sepa que ahí había un dato, pero se quitan del texto procesado. Los nombres de cursos («derecho civil», «cálculo») no se anonimizaron, porque no identifican a una persona por sí solos; queda pendiente una revisión manual de una muestra.
+
+\subsection{Normalización del texto}
+Se generaron \textbf{dos versiones} de cada relato, porque los modelos de comparación y BETO necesitan entradas distintas:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{\texttt{texto}}, para BETO: anonimizado, sin emojis (se quitaron de 75\,645 relatos, porque BETO no los tiene en su vocabulario) y con los espacios normalizados. \textbf{No} se quitan palabras vacías ni tildes, ni se lematiza, porque BETO interpreta cada palabra según la oración completa: «me», «no» o «sin» cambian el sentido del relato.
+  \item \textbf{\texttt{texto\_procesado}}, para TF-IDF y la exploración. Se aplican estos pasos en orden:
+  \begin{enumerate}
+    \item Pasar a minúsculas y quitar marcadores, risas («jaja», «xd») y signos.
+    \item Expandir las abreviaturas de chat («q» $\to$ «que», «xq» $\to$ «porque», «pa» $\to$ «para», «profe» $\to$ «profesor»).
+    \item Quitar las palabras vacías de la lista de Snowball.
+    \item Lematizar.
+    \item Quitar las tildes, conservando la ñ.
+  \end{enumerate}
+  Se lematiza antes de quitar las tildes porque el lematizador las necesita para reconocer la palabra.
+\end{itemize}
+
+\textbf{Decisión sobre las negaciones.} De la lista de palabras vacías se excluyeron \emph{no}, \emph{ni}, \emph{nada}, \emph{nadie}, \emph{nunca}, \emph{sin}, \emph{tampoco}, \emph{jamás} y \emph{contra}. En este problema la negación es parte del significado: «me mandaba fotos íntimas \textbf{sin} que ella pidiera» o «\textbf{no} quería que me tocara» pierden el sentido si se borra esa palabra.
+
+\textbf{Lematización:} se aplicó con \texttt{simplemma} 2.0. Su alcance es parcial en este corpus: como muchos relatos están escritos sin tildes y con errores de tipeo, formas como «decia» o «aprendi» no se reconocen y quedan sin lematizar.
+
+\subsection{Valores atípicos de longitud}
+Se aplicó el método del rango intercuartílico (IQR) a la longitud de los relatos tras el paso 01 (861\,267 relatos; en el corpus final los valores son casi iguales: mediana de 47 palabras y límite superior de 77; ver el cuaderno de exploración), \textbf{solo para detección, no para eliminación automática}:
+\[
+IQR = Q_3 - Q_1, \qquad \text{Límite inferior} = Q_1 - 1{,}5 \times IQR, \qquad \text{Límite superior} = Q_3 + 1{,}5 \times IQR
+\]
+
+\input{tablas/tab_longitud.tex}
+
+\begin{figure}[H]
+\caption{Distribución de la longitud de los relatos del corpus limpio}
+\label{fig:longitud}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=hist, width=\textwidth, height=6.2cm,
+  xlabel={Número de palabras del relato}, ylabel={Relatos (miles)},
+  xmin=25, xmax=165, ymin=0, ytick distance=10,
+  axis lines*=left, tick label style={font=\small}, label style={font=\small},
+  ymajorgrids, grid style={gray!20},
+  /pgf/number format/use comma,
+]
+\fill[tituloRojo!8] (axis cs:74.5,0) rectangle (axis cs:165,55);
+\addplot[ybar, bar width=0.8, fill=tituloAzul!70, draw=none]
+  table[x=palabras, y expr=\thisrow{relatos}/1000, col sep=comma] {figuras_datos/histograma_palabras.csv};
+\draw[dashed, thick, tituloRojo] (axis cs:74.5,0) -- (axis cs:74.5,55)
+  node[pos=0.92, right, font=\footnotesize, text=tituloRojo] {Límite superior IQR = 74,5};
+\draw[thin, black!60] (axis cs:46,0) -- (axis cs:46,55)
+  node[pos=0.98, right, font=\footnotesize] {Mediana = 46};
+\end{axis}
+\begin{axis}[
+  at={(hist.south west)}, anchor=north west, yshift=-1.3cm,
+  width=\textwidth, height=2.6cm, xmin=25, xmax=165,
+  ytick=\empty, axis lines*=left, xlabel={Número de palabras del relato},
+  tick label style={font=\small}, label style={font=\small},
+]
+\addplot[boxplot prepared={lower whisker=30, lower quartile=42, median=46,
+  upper quartile=55, upper whisker=74}, fill=tituloAzul!25, draw=tituloAzul]
+  coordinates {};
+\end{axis}
+\end{tikzpicture}
+\begin{minipage}{\textwidth}\footnotesize\textit{Nota.} Arriba, histograma del número de palabras; la zona sombreada está por encima del límite superior del IQR. Abajo, diagrama de caja con los bigotes hasta el último valor dentro de los límites. Elaboración propia.\end{minipage}
+\end{figure}
+
+\textbf{Interpretación.} La mitad de los relatos tiene entre 42 y 55 palabras, y la distribución tiene una cola larga hacia la derecha. El IQR marca como atípicos 64\,549 relatos de más de 74,5 palabras (7,5\,\%); por debajo del límite inferior no hay ninguno. Esos relatos \textbf{se conservaron}: son estadísticamente atípicos, pero no son errores; son relatos contados con más detalle, justo los que pueden describir mejor una situación de acoso. Para BETO tampoco son un problema: con unas 1,3 subpalabras por palabra, el percentil 99 (98 palabras) cabe en una entrada de 128 subpalabras; solo menos del 1\,\% de los relatos tendría que recortarse.
+
+\subsection{Resumen de la limpieza}
+\input{tablas/tab_embudo_final.tex}
+
+\begin{figure}[H]
+\caption{Embudo de purificación del corpus}
+\label{fig:embudo}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.78\textwidth, height=9.6cm, bar width=8pt,
+  y dir=reverse, ytick=data,
+  yticklabels from table={figuras_datos/embudo.csv}{etapa},
+  table/col sep=comma,
+  xmin=0, xmax=1300, xtick distance=200, xlabel={Registros restantes (miles)},
+  axis lines*=left, tick label style={font=\small}, label style={font=\small},
+  xmajorgrids, grid style={gray!20},
+  nodes near coords, nodes near coords style={font=\scriptsize, anchor=west},
+  point meta=explicit symbolic,
+  /pgf/number format/use comma,
+  /pgf/number format/1000 sep={},
+]
+\addplot[fill=tituloAzul!70, draw=none] table[y=x, x expr=\thisrow{restantes}/1000,
+  meta=rotulo] {figuras_datos/embudo.csv};
+\end{axis}
+\end{tikzpicture}
+\begin{minipage}{\textwidth}\footnotesize\textit{Nota.} Cada barra muestra los registros que quedan después de la etapa; el número a la derecha indica cuántos se eliminaron en ella (en la primera barra, el total inicial). Elaboración propia.\end{minipage}
+\end{figure}
+
+\input{tablas/tab_clases_final.tex}
+
+\textbf{Corpus final:} $N = 571\,217$ relatos (53,3\,\% del formulario), con 0 duplicados exactos, casi duplicados reducidos al 0,3\,\% de una muestra de validación, 0 nulos en el texto y la etiqueta, 0 etiquetas contradictorias y sin números de identificación; de los nombres detectados queda un solo caso sin reemplazar (ver la sección de anonimización). La clase positiva representa el 39,3\,\%, una proporción menor que la negativa pero no extrema; la limpieza casi no la cambió (36,7\,\% en el formulario etiquetado y 38,6\,\% antes de quitar los casi duplicados). Casi la mitad del formulario se perdió por duplicación (100\,555 duplicados exactos y 290\,050 casi duplicados), lo que muestra cuánta repetición tenía el corpus.
+
+\section{Archivos generados}
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Archivos Producidos por la Limpieza}
+\label{tab:archivos}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{@{}L{6.4cm} L{9.6cm}@{}}
+\toprule
+\textbf{Archivo} & \textbf{Contenido} \\
+\midrule
+\textbf{\texttt{corpus/limpio/corpus\_final.csv}} & \textbf{Corpus final para el modelado}: identificador, fecha, área, semestre, \texttt{texto} (para BETO), \texttt{texto\_procesado} (para TF-IDF), longitudes, etiqueta y número de variantes eliminadas \\
+\texttt{corpus/limpio/corpus\_limpio.csv} & Corpus intermedio (paso 01, antes de quitar los casi duplicados) \\
+\texttt{corpus/limpio/}\allowbreak\texttt{descartes\_casi\_duplicados.csv} & Cada relato eliminado como casi duplicado, el relato del que era copia y su similitud \\
+\texttt{corpus/limpio/descartes.csv} & Trazabilidad: identificador de cada registro eliminado y su motivo \\
+\texttt{corpus/limpio/ambiguos.csv} & Relatos con información insuficiente, anonimizados, para el análisis de errores \\
+\texttt{corpus/limpio/claves\_retiro.csv} & Palabras clave de retiro (acceso restringido; no se usa en el modelado) \\
+\texttt{resultados/01\_limpieza/*.csv} & Perfilado, valores por categoría, nulos, embudo, motivos, anonimización, longitudes y clases \\
+\texttt{resultados/01\_limpieza/tablas/} & Tablas en \LaTeX{} listas para insertar en la tesis \\
+\texttt{resultados/01\_limpieza/}\allowbreak\texttt{resumen\_limpieza.json} & Todos los conteos y parámetros de la ejecución \\
+\texttt{resultados/01\_limpieza/}\allowbreak\texttt{log\_limpieza.txt} & Registro de la ejecución con fecha y hora \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Los identificadores (\texttt{R0000001}, \ldots) corresponden al número de fila en el formulario original. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Observaciones para la siguiente fase}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Casi duplicados residuales.} Tras la limpieza queda un 0,3\,\% de relatos con un casi duplicado. La división en entrenamiento y prueba debe hacerse por participante, como prevé la tesis.
+  \item \textbf{Fórmulas de cierre del formulario.} Frases como «no sé qué más escribir», «bueno eso nomás» o «saludos» aparecen en las dos clases. No se eliminaron, pero deben revisarse en la exploración, porque dominarán las frecuencias de palabras sin aportar información sobre el acoso.
+  \item \textbf{Exploración.} Con el corpus limpio sigue la Fase 2: frecuencia de términos, nube de palabras, mapa de calor de co-ocurrencia, mapa de calor de similitud coseno y Cramér's V entre la etiqueta y las variables categóricas.
+\end{itemize}
+
+\end{document}

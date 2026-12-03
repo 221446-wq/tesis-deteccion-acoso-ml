@@ -1,0 +1,10 @@
+{
+  "config": "sin_tratamiento",
+  "pliegue": 2,
+  "segundos_entrenamiento": 1052.8441910743713,
+  "precision": 0.958449455282493,
+  "exhaustividad": 0.9635761589403974,
+  "f1_pos": 0.9610059697701003,
+  "macro_f1": 0.9678452789396391,
+  "exactitud": 0.9693
+}

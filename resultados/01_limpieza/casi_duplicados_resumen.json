@@ -1,0 +1,101 @@
+{
+  "entrada": "corpus/limpio/corpus_limpio.csv",
+  "salida": "corpus/limpio/corpus_final.csv",
+  "relatos_entrada": 861267,
+  "umbral_coseno": 0.85,
+  "minhash_permutaciones": 63,
+  "lsh_bandas": 21,
+  "lsh_filas_por_banda": 3,
+  "pasadas": [
+    {
+      "pasada": 1,
+      "candidatos": 34306463,
+      "verificados": 445985,
+      "eliminados": 163451
+    },
+    {
+      "pasada": 2,
+      "candidatos": 30021221,
+      "verificados": 120472,
+      "eliminados": 54460
+    },
+    {
+      "pasada": 3,
+      "candidatos": 28246673,
+      "verificados": 49925,
+      "eliminados": 25194
+    },
+    {
+      "pasada": 4,
+      "candidatos": 27434178,
+      "verificados": 21043,
+      "eliminados": 12208
+    },
+    {
+      "pasada": 5,
+      "candidatos": 27331821,
+      "verificados": 17722,
+      "eliminados": 10098
+    },
+    {
+      "pasada": 6,
+      "candidatos": 26850334,
+      "verificados": 9340,
+      "eliminados": 5729
+    },
+    {
+      "pasada": 7,
+      "candidatos": 27067858,
+      "verificados": 7781,
+      "eliminados": 5042
+    },
+    {
+      "pasada": 8,
+      "candidatos": 26644867,
+      "verificados": 5629,
+      "eliminados": 3686
+    },
+    {
+      "pasada": 9,
+      "candidatos": 26296204,
+      "verificados": 3819,
+      "eliminados": 2625
+    },
+    {
+      "pasada": 10,
+      "candidatos": 26787177,
+      "verificados": 2695,
+      "eliminados": 1948
+    },
+    {
+      "pasada": 11,
+      "candidatos": 26663673,
+      "verificados": 2413,
+      "eliminados": 1726
+    },
+    {
+      "pasada": 12,
+      "candidatos": 26284650,
+      "verificados": 1489,
+      "eliminados": 1116
+    }
+  ],
+  "pares_candidatos": 333935119,
+  "pares_verificados": 688313,
+  "eliminados_casi_duplicado": 278766,
+  "eliminados_contradictorios": 11284,
+  "conservados": 571217,
+  "pct_conservado": 66.32,
+  "relatos_con_variantes": 60168,
+  "max_variantes_de_un_relato": 447,
+  "clases_final": {
+    "0": 346958,
+    "1": 224259
+  },
+  "validacion": {
+    "muestra": 20000,
+    "pct_con_casi_duplicado_antes": 17.78,
+    "pct_con_casi_duplicado_despues": 0.3
+  },
+  "segundos": 279.5
+}

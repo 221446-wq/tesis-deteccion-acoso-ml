@@ -1,0 +1,270 @@
+% *******************************************************
+% **       CAPÍTULO III: DESARROLLO DE LA PROPUESTA      **
+% *******************************************************
+\chapter{Metodología}
+
+\section{Hipótesis y Variables}
+\subsection{Hipótesis}
+\nivelcuatro{Hipótesis general} \Tt{El modelo \acrshort{beto} con \glslink{ajustefino}{ajuste fino}} \Pp{automatiza la clasificación binaria de acoso sexual} \Cc{en relatos de estudiantes de la \acrshort{unsaac}} con un desempeño significativamente superior al de una \glslink{lineabaselexica}{línea base léxica}.
+
+\nivelcuatro{Hipótesis específicas}
+\begin{enumerate}[label=HE\arabic*:, leftmargin=1.6cm]
+    \item Los \Pp{relatos de acoso sexual} caracterizados \Tt{mediante una anotación con guía especializada} \Cc{en estudiantes de la \acrshort{unsaac}} alcanzan un acuerdo entre anotadores al menos sustancial ($\kappa \geq 0{,}61$).
+    \item \Tt{El modelo de clasificación binaria con \glslink{ajustefino}{ajuste fino} de \acrshort{beto}}, \Pp{diseñado} con tratamiento del \glslink{desbalance}{desbalance de clases}, \Cc{detecta el acoso sexual en los relatos caracterizados} con una \glslink{exhaustividad}{exhaustividad} mayor que sin dicho tratamiento.
+    \item \Pp{La implementación del} \Tt{modelo \acrshort{beto} ajustado} \Cc{mejora la \glslink{exhaustividad}{exhaustividad} y el macro F1 frente a la \glslink{lineabaselexica}{línea base léxica} en relatos de estudiantes de la \acrshort{unsaac}}, incluso en los relatos sin términos sexuales explícitos.
+\end{enumerate}
+
+\nivelcuatro{Contraste de las hipótesis} Sea $m^{*}$ la configuración del modelo \acrshort{beto} seleccionada en la validación y \textit{léx} la \glslink{lineabaselexica}{línea base léxica}, que marca como acoso todo relato que contenga al menos una palabra de una lista de términos sexuales definida antes del entrenamiento. La hipótesis general se contrasta así:
+\begin{equation}
+\ecuacion{Hipótesis estadística general}
+H_0:\ \text{Macro}F_1^{(m^{*})} \leq \text{Macro}F_1^{(\text{léx})}
+\qquad\qquad
+H_1:\ \text{Macro}F_1^{(m^{*})} > \text{Macro}F_1^{(\text{léx})}
+\label{eq:hipotesis}
+\end{equation}
+
+Se trabajará con un nivel de significancia $\alpha = 0{,}05$. Como todos los modelos se prueban con los mismos relatos, las comparaciones son pareadas: se usará la prueba de McNemar \citep{yang2023} y se calcularán intervalos de confianza del 95\,\% por remuestreo \textit{bootstrap} \citep{james2023}. $H_0$ se rechaza si $p < 0{,}05$ y el límite inferior del intervalo de la diferencia es mayor que cero.
+
+Como la prueba tendrá alrededor de 100 relatos, la prueba de McNemar se complementará con su versión sobre una \glslink{validacioncruzada}{validación cruzada} $5 \times 2$ por bloques en los datos de desarrollo, que, según sus autores, tiene más potencia que la prueba convencional \citep{yang2023}. Cuando haya varias comparaciones a la vez, los valores $p$ se ajustarán con el método de Holm \citep{james2023}. La Tabla~\ref{tab:hipotesis} resume los criterios para cada hipótesis.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Criterios de Contraste de las Hipótesis}
+\label{tab:hipotesis}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{1.91cm} L{5.94cm} L{7.76cm}@{}}
+\toprule
+\textbf{Hipótesis} & \textbf{Indicador} & \textbf{Criterio de decisión} \\
+\midrule
+General & Diferencia de macro F1 entre $m^{*}$ y la \glslink{lineabaselexica}{línea base léxica} & McNemar e \acrshort{ic} 95\,\% \textit{bootstrap}; se rechaza $H_0$ si $p < 0{,}05$ y el límite inferior del \acrshort{ic} es mayor que 0 \\
+HE1 & Kappa de Cohen antes de resolver desacuerdos, con su \acrshort{ic} 95\,\% \textit{bootstrap} & Se acepta si $\kappa \geq 0{,}61$, nivel sustancial en la escala de uso común \citep{mchugh2012}; si el límite inferior del \acrshort{ic} queda por debajo de 0,61, el resultado se informa como no concluyente \\
+HE2 & \glslink{exhaustividad}{Exhaustividad} de \acrshort{beto} con y sin tratamiento del desbalance & Se acepta si el límite inferior del \acrshort{ic} 95\,\% de la diferencia es mayor que 0 \\
+HE3 & \glslink{exhaustividad}{Exhaustividad} de $m^{*}$ y de la \glslink{lineabaselexica}{línea base léxica}, global y en relatos sin términos explícitos & McNemar sobre los relatos con acoso, con ajuste de Holm; $p < 0{,}05$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} \acrshort{ic}: intervalo de confianza. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Variables}
+\nivelcuatro{Identificación de variables} \textbf{Variable independiente:} modelo de clasificación, cuyo nivel principal es el modelo \acrshort{beto} y cuyos niveles de comparación son los clasificadores clásicos con \acrshort{tfidf}; se define por la forma de representar el texto, el algoritmo y el tratamiento del \glslink{desbalance}{desbalance de clases}.
+
+\textbf{Variable dependiente:} detección de acoso sexual en relatos de estudiantes de la \acrshort{unsaac}, medida por el desempeño del modelo en relatos que no se usaron para entrenarlo. \textbf{Variables de control:} calidad del \glslink{corpus}{corpus}, particiones y semillas comunes, y reproducibilidad del procedimiento.
+
+\nivelcuatro{Operacionalización de variables} La Tabla~\ref{tab:operacionalizacion} detalla las dimensiones, indicadores e instrumentos de cada variable. La matriz de consistencia está en el Anexo A.
+
+\begin{table}[!htbp]
+\begin{threeparttable}
+\caption{Matriz de Operacionalización de Variables}
+\label{tab:operacionalizacion}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{2.66cm} L{2.57cm} L{4.22cm} L{2.93cm} L{2.38cm}@{}}
+\toprule
+\textbf{Variable} & \textbf{Dimensión} & \textbf{Indicador} & \textbf{Instrumento} & \textbf{Escala} \\
+\midrule
+VI: Modelo de clasificación & Representación & Representación contextual de \acrshort{beto}; \acrshort{tfidf} con n-gramas en los modelos de comparación & Registro de experimentos & Nominal \\
+ & Algoritmo & \acrshort{beto} (propuesto); regresión logística, \acrshort{svm} lineal y Naïve Bayes (comparación); líneas base léxica, mayoritaria y de longitud & Registro de experimentos & Nominal \\
+ & Tratamiento del desbalance & Sin tratamiento, ponderación de clases y remuestreo & Registro de experimentos & Nominal \\
+VD: Detección de acoso sexual & Desempeño global & Macro F1 & Matriz de confusión & Razón [0, 1] \\
+ & Clase positiva & Precisión, \glslink{exhaustividad}{exhaustividad} y F1 de los relatos con acoso & Matriz de confusión e \acrshort{ic} 95\,\% & Razón [0, 1] \\
+ & Errores & Cantidad y tipo de falsos positivos y falsos negativos & Ficha de análisis de errores & Razón / nominal \\
+Control: calidad del \glslink{corpus}{corpus} & Acuerdo entre anotadores & Kappa de Cohen y acuerdo porcentual & Ficha de anotación & Razón \\
+ & Cobertura & Tasa de exclusión y proporción de clases & Registro de exclusiones & Razón \\
+Control: reproducibilidad & Reproducibilidad & Diferencia de métricas entre reejecuciones & Control de versiones & Razón \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} VI: variable independiente; VD: variable dependiente. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Metodología de Desarrollo}
+El modelo se desarrollará siguiendo \acrshort{crispdm} \citep{schroer2021}. Como se trabaja con relatos sensibles, a sus etapas se les añaden la autorización ética, la anotación y la documentación. Para que el trabajo responda directamente a los objetivos, las seis etapas de \acrshort{crispdm} se agrupan en las tres fases de la investigación, caracterización, diseño y validación, una por cada objetivo específico (Tabla~\ref{tab:crisp}).
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Relación entre Objetivos Específicos, Fases de la Investigación y CRISP-DM}
+\label{tab:crisp}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{1.49cm} L{4.10cm} L{4.29cm} L{5.31cm}@{}}
+\toprule
+\textbf{Objetivo} & \textbf{Fase de la investigación} & \textbf{Etapas de \acrshort{crispdm}} & \textbf{Producto} \\
+\midrule
+OE1 & Fase 1: Caracterización del \glslink{corpus}{corpus} & Comprensión del problema, comprensión y preparación de los datos & \glslink{corpus}{Corpus} anonimizado y anotado, con su kappa y su hoja de datos \\
+OE2 & Fase 2: Diseño del modelo \acrshort{beto} & Preparación de los datos y modelado & Configuración seleccionada de \acrshort{beto} con \glslink{ajustefino}{ajuste fino} y registro de experimentos \\
+OE3 & Fase 3: Implementación y validación & Evaluación y despliegue & Prototipo, métricas en la prueba, contraste de hipótesis, análisis de errores y ficha técnica del modelo \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Adaptado de \citet{schroer2021}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Arquitectura de la Solución}
+La solución tiene dos flujos, que se muestran en la Figura~\ref{fig:arquitectura}. En el flujo de entrenamiento, el \glslink{corpus}{corpus} anotado se convierte en un modelo \acrshort{beto} validado. En el flujo de inferencia, el prototipo usa ese modelo para analizar un relato nuevo.
+
+\begin{figure}[H]
+\caption{Arquitectura de la Solución}
+\label{fig:arquitectura}
+\centering
+\begin{tikzpicture}[execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}, node distance=0.45cm and 0.45cm,
+  caja/.style={draw, rounded corners=3pt, fill=tituloAzul!10, align=center, text width=3.1cm, minimum height=1.2cm, font=\small},
+  cajab/.style={draw, rounded corners=3pt, fill=tituloOro!12, align=center, text width=3.1cm, minimum height=1.2cm, font=\small},
+  flecha/.style={-{Stealth[length=2.3mm]}, thick}]
+\node[font=\small\bfseries, anchor=west] (t1) at (0,0) {Flujo de entrenamiento};
+\node[caja, below=0.3cm of t1.south west, anchor=north west] (a1) {Corpus anonimizado y anotado};
+\node[caja, right=of a1] (a2) {Preprocesamiento, deduplicación y partición};
+\node[caja, right=of a2] (a3) {Ajuste de BETO y modelos de comparación};
+\node[caja, right=of a3] (a4) {Selección y validación};
+\node[caja, below=0.5cm of a4, fill=tituloRojo!12] (m) {Modelo BETO validado};
+\node[font=\small\bfseries, anchor=west] (t2) at ($(a1.south west)+(0,-2.4)$) {Flujo de inferencia (prototipo)};
+\node[cajab, below=0.3cm of t2.south west, anchor=north west] (b1) {Relato nuevo};
+\node[cajab, right=of b1] (b2) {Revisión de datos personales};
+\node[cajab, right=of b2] (b3) {Predicción y probabilidad};
+\node[cajab, right=of b3] (b4) {Explicación SHAP y revisión humana};
+\draw[flecha] (a1)--(a2); \draw[flecha] (a2)--(a3); \draw[flecha] (a3)--(a4); \draw[flecha] (a4)--(m);
+\draw[flecha] (b1)--(b2); \draw[flecha] (b2)--(b3); \draw[flecha] (b3)--(b4);
+\draw[flecha, dashed] (m.west) -| (b3.north);
+\end{tikzpicture}
+
+\raggedright\textit{Nota.} Elaboración propia.
+\end{figure}
+
+\section{Fases del Desarrollo}
+La Figura~\ref{fig:etapas} resume las tres fases. Cada una corresponde a un objetivo específico y entrega un producto que la siguiente necesita.
+
+\begin{figure}[H]
+\caption{Fases del Desarrollo del Modelo}
+\label{fig:etapas}
+\centering
+\begin{tikzpicture}[execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}, node distance=0.4cm,
+  et/.style={draw, rounded corners=3pt, fill=tituloAzul!10, align=center, text width=4.3cm, minimum height=3.8cm, font=\small},
+  flecha/.style={-{Stealth[length=2.3mm]}, thick}]
+\node[et] (e1) {\textbf{Fase 1 (OE1)}\\Caracterización\\[3pt]\footnotesize Autorización, piloto, recolección, anonimización, anotación con guía y kappa};
+\node[et, right=of e1] (e2) {\textbf{Fase 2 (OE2)}\\Diseño\\[3pt]\footnotesize Ajuste fino de BETO para clasificación binaria, 14 configuraciones y validación cruzada};
+\node[et, right=of e2, fill=tituloOro!12] (e3) {\textbf{Fase 3 (OE3)}\\Implementación y validación\\[3pt]\footnotesize Prototipo, prueba única, hipótesis y análisis de errores};
+\draw[flecha] (e1)--(e2); \draw[flecha] (e2)--(e3);
+\end{tikzpicture}
+
+\raggedright\textit{Nota.} Elaboración propia.
+\end{figure}
+
+\subsection{Fase 1: Caracterización del corpus (OE1)}
+Primero se define para qué se usará el modelo y quién custodiará los datos, y se obtiene la aprobación del comité de ética y de la universidad. Los especialistas revisan la guía de anotación antes de empezar.
+
+Luego se aplica el formulario a unos 40 estudiantes para comprobar que las preguntas se entienden y que la anonimización y la anotación funcionan. Con los ajustes necesarios se abre la convocatoria principal, siempre voluntaria y sin acceder a conversaciones privadas ni a expedientes.
+
+A cada relato recibido se le quitan nombres, teléfonos, correos, códigos y cualquier detalle que permita reconocer a alguien, y se reemplazan por marcadores. Los enlaces, correos, menciones, números de DNI, de celular y códigos de estudiante se detectan de forma automática ([URL], [CORREO], [USUARIO], [DNI], [TELEFONO] y [CODIGO]). Los nombres de personas se detectan con una lista de nombres frecuentes y un emparejamiento tolerante a errores de escritura ([PERSONA]), y una revisión manual completa esa detección y reemplaza los nombres de cursos ([CURSO]). Luego se eliminan los relatos duplicados y casi idénticos, porque el formulario es anónimo y una misma persona puede enviar varias versiones de su relato. Después, dos anotadores etiquetan cada relato por separado y se calcula su acuerdo con el kappa de Cohen (Ecuación~\ref{eq:kappa}); un especialista resuelve los casos en que no coinciden. El kappa se reporta con su intervalo de confianza del 95\,\% por \textit{bootstrap}, junto con el acuerdo porcentual y la prevalencia de cada clase \citep{james2026}. Además, se conservan las etiquetas de ambos anotadores, y no solo la final, y se describe en qué tipo de relatos discrepan; esos relatos forman un grupo aparte en el análisis de errores del modelo \citep{plaza2023}.
+
+Con el \glslink{corpus}{corpus} etiquetado se caracterizan los relatos: la proporción de relatos con y sin acoso, su extensión, el vocabulario que distingue a cada clase y la frecuencia con que usan o no términos sexuales explícitos. Esta caracterización responde al primer problema específico. La fase termina con el \glslink{corpus}{corpus} anotado y su hoja de datos \citep{gebru2021}.
+
+Antes de la recolección, todo el procedimiento de las tres fases, desde la limpieza hasta el contraste de hipótesis, se programa y se valida con un \glslink{corpus}{corpus} simulado que reproduce la estructura del formulario y los problemas esperados en los datos reales. Así, cuando lleguen los relatos reales, el procedimiento ya estará probado y solo tendrá que ejecutarse de nuevo. Esa experimentación se presenta en el Capítulo~IV.
+
+\subsection{Fase 2: Diseño del modelo BETO (OE2)}
+Se reserva alrededor del 20\,\% de los relatos para la prueba final y el 80\,\% restante se usa para el desarrollo, manteniendo la proporción de relatos con y sin acoso. Como el formulario es anónimo, la partición se hace por relato; la eliminación previa de los casi duplicados evita que dos versiones de una misma historia queden en conjuntos distintos. Antes de entrenar cualquier modelo se define la lista de palabras de la \glslink{lineabaselexica}{línea base léxica} (Ecuación~\ref{eq:lexica}).
+
+Con los datos de desarrollo se realiza el \glslink{ajustefino}{ajuste fino} (\textit{fine-tuning}) del modelo \acrshort{beto} con su representación contextual (Ecuaciones~\ref{eq:atencion} y \ref{eq:cls}), sin tratamiento del desbalance y con ponderación de clases (Ecuación~\ref{eq:pesos}). En las mismas condiciones se entrenan los modelos de comparación con \acrshort{tfidf} (Ecuación~\ref{eq:tfidf}): la regresión logística, la \acrshort{svm} lineal y Naïve Bayes (Ecuaciones~\ref{eq:logistica} a \ref{eq:nb}), cada uno sin tratamiento, con ponderación de clases y con \acrshort{smote} (Ecuación~\ref{eq:smote}). Como referencia se usan tres líneas base: la léxica, la mayoritaria y una de longitud, que marca como acoso los relatos con más palabras que un umbral ajustado solo con los datos de entrenamiento. Esta última se incorporó después de la validación con el \glslink{corpus}{corpus} simulado, en la que la longitud resultó un atajo para adivinar la clase (Capítulo~IV).
+
+Los hiperparámetros se ajustan con \glslink{validacioncruzada}{validación cruzada} estratificada de cinco pliegues. Para \acrshort{beto} se prueba la grilla recomendada por sus autores \citep{canete2023}: tasa de aprendizaje de $2 \times 10^{-5}$, $3 \times 10^{-5}$ o $5 \times 10^{-5}$, de 2 a 4 épocas y lotes de 16 o 32 relatos, con y sin ponderación de clases. Para los modelos de comparación se prueba su hiperparámetro principal: la regularización $C$ en la regresión logística y la \acrshort{svm}, y el suavizado $\alpha$ en Naïve Bayes. De \acrshort{beto} se elige la configuración con mayor macro F1; si dos empatan, se prefiere la de mayor F1 en la clase positiva.
+
+Como el ajuste fino de \acrshort{beto} varía con la semilla aleatoria cuando hay pocos datos, la configuración elegida se entrena con cinco semillas distintas. En la prueba se reportan la media y la desviación estándar de cada métrica entre las cinco semillas, y las hipótesis se contrastan con cada una; la decisión se considera estable si coincide en las cinco. El Algoritmo~\ref{alg:entrenamiento} resume el procedimiento.
+
+\begin{algorithm}[H]
+\setstretch{1.5}% interlineado 1,5 en el código
+\caption{Ajuste, Selección y Validación del Modelo BETO}
+\label{alg:entrenamiento}
+\begin{algorithmic}[1]
+\Require \glslink{corpus}{Corpus} anotado y anonimizado $D$ con su etiqueta; configuraciones de \acrshort{beto} $\mathcal{C}_B$ y de comparación $\mathcal{C}_A$
+\Ensure Configuración seleccionada $m^{*}$ de \acrshort{beto} y sus métricas en la prueba
+\State Eliminar relatos duplicados y casi idénticos
+\State Dividir $D$ por relato, estratificado, en $D_{dev}$ (80\,\%) y $D_{test}$ (20\,\%) \Comment{$D_{test}$ no se toca}
+\State Crear 5 pliegues estratificados dentro de $D_{dev}$
+\ForAll{$c \in \mathcal{C}_B \cup \mathcal{C}_A$ y las tres líneas base}
+  \ForAll{pliegue $k$}
+    \State Ajustar la representación y el remuestreo solo con el entrenamiento del pliegue $k$
+    \State Entrenar $c$ y registrar macro F1 y F1 positivo en la validación del pliegue $k$
+  \EndFor
+  \State Calcular el promedio y la dispersión de las métricas de $c$
+\EndFor
+\State $m^{*} \gets$ configuración de \acrshort{beto} con mayor macro F1
+\State Reentrenar los modelos de comparación con todo $D_{dev}$, y $m^{*}$ con cinco semillas
+\State Evaluar una sola vez en $D_{test}$: $P$, $R$, $F_1$, macro $F_1$ y matriz de confusión
+\State Repetir la comparación con McNemar $5 \times 2$ por bloques en $D_{dev}$
+\State \Return $m^{*}$ y sus métricas con intervalos del 95\,\% y su variación entre semillas
+\end{algorithmic}
+\end{algorithm}
+\vspace{-6pt}
+{\setstretch{1.5}\noindent\textit{Nota.} Elaboración propia basada en las recomendaciones de \citet{kapoor2023} para evitar la \glslink{fuga}{fuga de información} y en el uso de \textit{pipelines} de scikit-learn e imbalanced-learn \citep{pedregosa2011, lemaitre2017}.\par}
+
+\subsection{Fase 3: Implementación y validación (OE3)}
+Con el modelo seleccionado se implementa el prototipo descrito más adelante: el servidor con FastAPI que carga el modelo \acrshort{beto} y calcula las explicaciones con \acrshort{shap} (Ecuación~\ref{eq:shap}), y la interfaz en React.
+
+El modelo \acrshort{beto} seleccionado, los modelos de comparación y las líneas base se prueban una sola vez con los relatos reservados. Se calculan la precisión, la \glslink{exhaustividad}{exhaustividad}, el F1 y el macro F1 (Ecuaciones~\ref{eq:prf} y \ref{eq:macrof1}), con sus intervalos de confianza por \textit{bootstrap}, y se contrastan las hipótesis con la prueba de McNemar (Ecuación~\ref{eq:mcnemar}) según los criterios de la Tabla~\ref{tab:hipotesis}, complementada con su versión $5 \times 2$ por bloques.
+
+Después se revisan uno por uno los relatos en los que el modelo se equivocó, para entender por qué: negaciones, citas, insinuaciones, falta de contexto, expresiones locales o ironía.
+
+Además, se verifica con relatos de ejemplo que el prototipo dé las mismas predicciones que el modelo y que cumpla cada requisito funcional. El modelo se documenta con una ficha técnica \citep{liang2024} y con una ficha de control de la \glslink{fuga}{fuga de información} que responde a cada uno de los tipos de fuga identificados por \citet{kapoor2023} (Anexo~D) y, por último, se vuelve a ejecutar todo el proceso desde cero para comprobar que se obtienen las mismas métricas.
+
+\section{Prototipo de Apoyo a la Revisión}
+El prototipo será una aplicación web que funciona en un equipo local. Tendrá un servicio en Python con FastAPI, que carga el modelo \acrshort{beto} validado, y una interfaz en React para quien revisa los relatos.
+
+El usuario pega un relato, el sistema le avisa si detecta posibles datos personales y luego muestra si el relato describe acoso, con qué probabilidad y qué palabras influyeron más en esa decisión según \acrshort{shap} \citep{lundberg2017}. Los relatos analizados no se guardan ni se envían a ningún servicio externo. Las Tablas~\ref{tab:rf} y \ref{tab:rnf} listan sus requisitos.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Requisitos Funcionales del Prototipo}
+\label{tab:rf}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{1.97cm} L{14.06cm}@{}}
+\toprule
+\textbf{Código} & \textbf{Requisito} \\
+\midrule
+RF01 & Recibir un relato en español a través de un campo de texto. \\
+RF02 & Avisar si el relato contiene posibles datos personales, como nombres, correos, teléfonos o códigos. \\
+RF03 & Clasificar el relato como con acoso sexual o sin acoso sexual con el modelo \acrshort{beto} validado. \\
+RF04 & Mostrar la probabilidad de que el relato describa acoso sexual. \\
+RF05 & Mostrar las palabras que más aumentan y disminuyen esa probabilidad. \\
+RF06 & Mostrar siempre un aviso de que el resultado es un apoyo a la revisión y no una decisión. \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Requisitos No Funcionales del Prototipo}
+\label{tab:rnf}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{1.97cm} L{14.06cm}@{}}
+\toprule
+\textbf{Código} & \textbf{Requisito} \\
+\midrule
+RNF01 & Privacidad: procesar los relatos en el equipo local, sin guardarlos ni enviarlos fuera. \\
+RNF02 & Fidelidad: dar las mismas predicciones que el modelo validado. \\
+RNF03 & Rendimiento: responder lo bastante rápido para usarse en una revisión interactiva en una computadora común. \\
+RNF04 & Mantenibilidad: código versionado, con las dependencias y la versión del modelo registradas. \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Resultados Esperados}
+Al terminar la investigación se espera contar con:
+\begin{itemize}
+    \item Una guía de anotación revisada por especialistas y un informe del acuerdo entre anotadores.
+    \item Un \glslink{corpus}{corpus} anonimizado de relatos, de acceso restringido, con su hoja de datos.
+    \item Un modelo \acrshort{beto} que detecte acoso sexual mejor que las líneas base, comparado con los clasificadores clásicos, con su ficha técnica y el análisis de sus errores.
+    \item El código del proceso completo, versionado y acompañado de datos de ejemplo.
+    \item Un prototipo funcional que apoye a las oficinas de orientación y atención de la universidad en la revisión de relatos, siempre bajo el criterio de su personal y dentro de los procedimientos que establece la normativa \citep{minedu2021}.
+\end{itemize}

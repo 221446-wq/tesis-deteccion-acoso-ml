@@ -1,0 +1,9 @@
+Objetivo / hipótesis,Resultado con el corpus simulado,Estado
+OE1 · Caracterizar los relatos,tasa de exclusión 46.7 % (1 070 832 respuestas → 571 217 relatos anonimizados); 39.3 % con acoso; 49.3 % de los relatos con acoso tiene algún término explícito,Procedimiento validado; la anotación real queda pendiente
+"HE1 · Acuerdo entre anotadores (κ ≥ 0,61)",No disponible (una sola etiqueta por relato),No contrastable
+OE2 · Diseñar el modelo BETO,"m* = BETO con ponderación de clases, elegido en validación cruzada de 5 pliegues entre 11 configuraciones; macro F1 de validación 0.9676",Cumplido con el corpus simulado
+HE2 · La ponderación aumenta la exhaustividad de BETO,"+0.0595  IC [+0.0572, +0.0617]",Se acepta
+OE3 · Medir la mejora frente a la línea léxica,macro F1 0.967 frente a 0.690; exhaustividad 0.999 frente a 0.492,Cumplido con el corpus simulado
+Hipótesis general · m* supera a la línea léxica,"+0.2771  IC [+0.2739, +0.2801]",Se rechaza H0
+HE3 · m* detecta acoso sin términos explícitos,0.999 vs 0.492 / 0.998 vs 0.000; macro F1 sin términos 0.948 vs 0.421,Se acepta
+Control · Reproducibilidad,"Reejecución completa: resultados idénticos salvo BETO en GPU (macro F1 ± 0,0001); ver capítulo IV",Comprobada

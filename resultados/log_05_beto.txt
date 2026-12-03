@@ -1,0 +1,205 @@
+[00:14:06] Entorno: {'gpu': 'NVIDIA GeForce RTX 3050 Laptop GPU', 'capacidad': (8, 6), 'fp16': True, 'torch': '2.6.0+cu124', 'modelo': 'dccuchile/bert-base-spanish-wwm-cased', 'lr': 2e-05, 'epocas': 2, 'micro_lote': 8, 'acumulacion': 2, 'calentamiento': 0.1, 'decaimiento': 0.01, 'max_length': 256, 'lote_inferencia': 64}
+[00:14:10] Modelado tokenizado: 50000 relatos | subpalabras mediana 61, p99 126, truncados a 256: 0
+[00:14:10] CV sin_tratamiento · pliegue 0
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[00:15:54]     paso 500/5000 | pérdida media 0.2125 | 102 s
+[00:17:37]     paso 1000/5000 | pérdida media 0.1337 | 206 s
+[00:19:22]     paso 1500/5000 | pérdida media 0.1097 | 311 s
+[00:21:07]     paso 2000/5000 | pérdida media 0.0958 | 415 s
+[00:22:52]     paso 2500/5000 | pérdida media 0.0857 | 520 s
+[00:22:52]     época 1 terminada | pérdida media 0.0857 | 520 s
+[00:24:37]     paso 3000/5000 | pérdida media 0.0478 | 625 s
+[00:26:22]     paso 3500/5000 | pérdida media 0.0459 | 731 s
+[00:28:07]     paso 4000/5000 | pérdida media 0.0460 | 836 s
+[00:29:53]     paso 4500/5000 | pérdida media 0.0447 | 941 s
+[00:31:38]     paso 5000/5000 | pérdida media 0.0441 | 1046 s
+[00:31:38]     época 2 terminada | pérdida media 0.0441 | 1046 s
+[00:31:57]   → macro F1 = 0.9660 | exhaustividad = 0.9282
+[00:31:57] CV sin_tratamiento · pliegue 1
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[00:33:43]     paso 500/5000 | pérdida media 0.2222 | 105 s
+[00:35:29]     paso 1000/5000 | pérdida media 0.1383 | 211 s
+[00:37:15]     paso 1500/5000 | pérdida media 0.1082 | 317 s
+[00:39:01]     paso 2000/5000 | pérdida media 0.0923 | 422 s
+[00:40:46]     paso 2500/5000 | pérdida media 0.0834 | 528 s
+[00:40:46]     época 1 terminada | pérdida media 0.0834 | 528 s
+[00:42:32]     paso 3000/5000 | pérdida media 0.0435 | 634 s
+[00:44:18]     paso 3500/5000 | pérdida media 0.0453 | 740 s
+[00:46:03]     paso 4000/5000 | pérdida media 0.0459 | 845 s
+[00:47:48]     paso 4500/5000 | pérdida media 0.0444 | 950 s
+[00:49:34]     paso 5000/5000 | pérdida media 0.0440 | 1056 s
+[00:49:34]     época 2 terminada | pérdida media 0.0440 | 1056 s
+[00:49:53]   → macro F1 = 0.9635 | exhaustividad = 0.9175
+[00:49:53] CV sin_tratamiento · pliegue 2
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[00:51:39]     paso 500/5000 | pérdida media 0.2227 | 105 s
+[00:53:25]     paso 1000/5000 | pérdida media 0.1392 | 211 s
+[00:55:11]     paso 1500/5000 | pérdida media 0.1076 | 317 s
+[00:56:56]     paso 2000/5000 | pérdida media 0.0934 | 422 s
+[00:58:41]     paso 2500/5000 | pérdida media 0.0843 | 527 s
+[00:58:41]     época 1 terminada | pérdida media 0.0843 | 527 s
+[01:00:26]     paso 3000/5000 | pérdida media 0.0461 | 632 s
+[01:02:12]     paso 3500/5000 | pérdida media 0.0461 | 737 s
+[01:03:56]     paso 4000/5000 | pérdida media 0.0472 | 842 s
+[01:05:42]     paso 4500/5000 | pérdida media 0.0451 | 948 s
+[01:07:28]     paso 5000/5000 | pérdida media 0.0446 | 1054 s
+[01:07:28]     época 2 terminada | pérdida media 0.0446 | 1054 s
+[01:07:48]   → macro F1 = 0.9708 | exhaustividad = 0.9562
+[01:07:48] CV sin_tratamiento · pliegue 3
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[01:09:35]     paso 500/5000 | pérdida media 0.2121 | 106 s
+[01:11:21]     paso 1000/5000 | pérdida media 0.1322 | 213 s
+[01:13:09]     paso 1500/5000 | pérdida media 0.1064 | 320 s
+[01:14:54]     paso 2000/5000 | pérdida media 0.0931 | 426 s
+[01:16:40]     paso 2500/5000 | pérdida media 0.0838 | 531 s
+[01:16:40]     época 1 terminada | pérdida media 0.0838 | 531 s
+[01:18:25]     paso 3000/5000 | pérdida media 0.0677 | 636 s
+[01:20:11]     paso 3500/5000 | pérdida media 0.0553 | 742 s
+[01:21:55]     paso 4000/5000 | pérdida media 0.0537 | 846 s
+[01:23:40]     paso 4500/5000 | pérdida media 0.0517 | 951 s
+[01:25:25]     paso 5000/5000 | pérdida media 0.0512 | 1056 s
+[01:25:25]     época 2 terminada | pérdida media 0.0512 | 1056 s
+[01:25:44]   → macro F1 = 0.9697 | exhaustividad = 0.9297
+[01:25:44] CV sin_tratamiento · pliegue 4
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[01:27:30]     paso 500/5000 | pérdida media 0.2153 | 104 s
+[01:29:15]     paso 1000/5000 | pérdida media 0.1410 | 209 s
+[01:31:00]     paso 1500/5000 | pérdida media 0.1096 | 315 s
+[01:32:44]     paso 2000/5000 | pérdida media 0.0943 | 419 s
+[01:34:30]     paso 2500/5000 | pérdida media 0.0855 | 525 s
+[01:34:30]     época 1 terminada | pérdida media 0.0855 | 525 s
+[01:36:15]     paso 3000/5000 | pérdida media 0.0479 | 630 s
+[01:38:01]     paso 3500/5000 | pérdida media 0.0469 | 736 s
+[01:39:46]     paso 4000/5000 | pérdida media 0.0466 | 840 s
+[01:41:31]     paso 4500/5000 | pérdida media 0.0459 | 945 s
+[01:43:16]     paso 5000/5000 | pérdida media 0.0456 | 1051 s
+[01:43:16]     época 2 terminada | pérdida media 0.0456 | 1051 s
+[01:43:36]   → macro F1 = 0.9677 | exhaustividad = 0.9233
+[01:43:36] CV ponderacion · pliegue 0
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[01:45:22]     paso 500/5000 | pérdida media 0.2234 | 106 s
+[01:47:08]     paso 1000/5000 | pérdida media 0.1425 | 211 s
+[01:48:55]     paso 1500/5000 | pérdida media 0.1142 | 318 s
+[01:50:40]     paso 2000/5000 | pérdida media 0.0993 | 424 s
+[01:52:27]     paso 2500/5000 | pérdida media 0.0893 | 530 s
+[01:52:27]     época 1 terminada | pérdida media 0.0893 | 530 s
+[01:54:12]     paso 3000/5000 | pérdida media 0.0499 | 636 s
+[01:55:58]     paso 3500/5000 | pérdida media 0.0487 | 741 s
+[01:57:43]     paso 4000/5000 | pérdida media 0.0505 | 846 s
+[01:59:29]     paso 4500/5000 | pérdida media 0.0490 | 953 s
+[02:01:15]     paso 5000/5000 | pérdida media 0.0481 | 1059 s
+[02:01:15]     época 2 terminada | pérdida media 0.0481 | 1059 s
+[02:01:35]   → macro F1 = 0.9661 | exhaustividad = 0.9944
+[02:01:35] CV ponderacion · pliegue 1
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[02:03:21]     paso 500/5000 | pérdida media 0.2311 | 105 s
+[02:05:08]     paso 1000/5000 | pérdida media 0.1444 | 212 s
+[02:06:54]     paso 1500/5000 | pérdida media 0.1137 | 318 s
+[02:08:39]     paso 2000/5000 | pérdida media 0.0970 | 423 s
+[02:10:24]     paso 2500/5000 | pérdida media 0.0873 | 528 s
+[02:10:24]     época 1 terminada | pérdida media 0.0873 | 528 s
+[02:12:09]     paso 3000/5000 | pérdida media 0.0448 | 633 s
+[02:13:56]     paso 3500/5000 | pérdida media 0.0493 | 740 s
+[02:15:41]     paso 4000/5000 | pérdida media 0.0502 | 845 s
+[02:17:27]     paso 4500/5000 | pérdida media 0.0488 | 951 s
+[02:19:13]     paso 5000/5000 | pérdida media 0.0480 | 1057 s
+[02:19:13]     época 2 terminada | pérdida media 0.0480 | 1057 s
+[02:19:32]   → macro F1 = 0.9686 | exhaustividad = 0.9990
+[02:19:32] CV ponderacion · pliegue 2
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[02:21:20]     paso 500/5000 | pérdida media 0.2321 | 106 s
+[02:23:06]     paso 1000/5000 | pérdida media 0.1459 | 213 s
+[02:24:53]     paso 1500/5000 | pérdida media 0.1130 | 320 s
+[02:26:39]     paso 2000/5000 | pérdida media 0.0971 | 425 s
+[02:28:25]     paso 2500/5000 | pérdida media 0.0887 | 531 s
+[02:28:25]     época 1 terminada | pérdida media 0.0887 | 531 s
+[02:30:11]     paso 3000/5000 | pérdida media 0.0522 | 637 s
+[02:31:58]     paso 3500/5000 | pérdida media 0.0516 | 744 s
+[02:33:44]     paso 4000/5000 | pérdida media 0.0513 | 850 s
+[02:35:30]     paso 4500/5000 | pérdida media 0.0488 | 956 s
+[02:37:16]     paso 5000/5000 | pérdida media 0.0488 | 1062 s
+[02:37:16]     época 2 terminada | pérdida media 0.0488 | 1062 s
+[02:37:36]   → macro F1 = 0.9658 | exhaustividad = 0.9995
+[02:37:36] CV ponderacion · pliegue 3
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[02:39:25]     paso 500/5000 | pérdida media 0.2254 | 105 s
+[02:41:11]     paso 1000/5000 | pérdida media 0.1451 | 210 s
+[02:42:56]     paso 1500/5000 | pérdida media 0.1150 | 316 s
+[02:44:41]     paso 2000/5000 | pérdida media 0.1001 | 421 s
+[02:46:27]     paso 2500/5000 | pérdida media 0.0903 | 527 s
+[02:46:27]     época 1 terminada | pérdida media 0.0903 | 527 s
+[02:48:13]     paso 3000/5000 | pérdida media 0.0509 | 632 s
+[02:49:59]     paso 3500/5000 | pérdida media 0.0488 | 738 s
+[02:51:44]     paso 4000/5000 | pérdida media 0.0497 | 843 s
+[02:53:30]     paso 4500/5000 | pérdida media 0.0493 | 949 s
+[02:55:16]     paso 5000/5000 | pérdida media 0.0493 | 1055 s
+[02:55:16]     época 2 terminada | pérdida media 0.0493 | 1055 s
+[02:55:35]   → macro F1 = 0.9704 | exhaustividad = 0.9982
+[02:55:35] CV ponderacion · pliegue 4
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[02:57:21]     paso 500/5000 | pérdida media 0.2273 | 105 s
+[02:59:08]     paso 1000/5000 | pérdida media 0.1459 | 212 s
+[03:00:54]     paso 1500/5000 | pérdida media 0.1138 | 318 s
+[03:02:40]     paso 2000/5000 | pérdida media 0.0996 | 424 s
+[03:04:26]     paso 2500/5000 | pérdida media 0.0901 | 530 s
+[03:04:26]     época 1 terminada | pérdida media 0.0901 | 530 s
+[03:06:11]     paso 3000/5000 | pérdida media 0.0570 | 635 s
+[03:07:57]     paso 3500/5000 | pérdida media 0.0516 | 741 s
+[03:09:42]     paso 4000/5000 | pérdida media 0.0510 | 846 s
+[03:11:28]     paso 4500/5000 | pérdida media 0.0498 | 952 s
+[03:13:14]     paso 5000/5000 | pérdida media 0.0498 | 1058 s
+[03:13:14]     época 2 terminada | pérdida media 0.0498 | 1058 s
+[03:13:33]   → macro F1 = 0.9674 | exhaustividad = 0.9997
+[03:13:33] Medias CV:
+                 macro_f1  f1_pos
+config                           
+ponderacion        0.9677  0.9617
+sin_tratamiento    0.9675  0.9598
+m* = BETO_ponderacion
+[03:13:48] FINAL sin_tratamiento: entrenamiento con 50000 relatos
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[03:15:34]     paso 500/6250 | pérdida media 0.2258 | 105 s
+[03:17:20]     paso 1000/6250 | pérdida media 0.1423 | 211 s
+[03:19:06]     paso 1500/6250 | pérdida media 0.1116 | 317 s
+[03:20:53]     paso 2000/6250 | pérdida media 0.0968 | 424 s
+[03:22:40]     paso 2500/6250 | pérdida media 0.0903 | 531 s
+[03:24:27]     paso 3000/6250 | pérdida media 0.0829 | 638 s
+[03:24:54]     época 1 terminada | pérdida media 0.0810 | 665 s
+[03:26:13]     paso 3500/6250 | pérdida media 0.0464 | 744 s
+[03:27:58]     paso 4000/6250 | pérdida media 0.0496 | 849 s
+[03:29:43]     paso 4500/6250 | pérdida media 0.0476 | 954 s
+[03:31:28]     paso 5000/6250 | pérdida media 0.0480 | 1059 s
+[03:33:14]     paso 5500/6250 | pérdida media 0.0475 | 1165 s
+[03:35:00]     paso 6000/6250 | pérdida media 0.0467 | 1271 s
+[03:35:52]     época 2 terminada | pérdida media 0.0464 | 1323 s
+[03:42:06]   prueba: {'precision': 0.9743955134687874, 'exhaustividad': 0.9451975385713012, 'f1_pos': 0.9595744680851064, 'macro_f1': 0.9670417442046907, 'exactitud': 0.9687335877595322} | entrenamiento 1323 s, predicción 217 s
+[03:42:07] FINAL ponderacion: entrenamiento con 50000 relatos
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at dccuchile/bert-base-spanish-wwm-cased and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[03:43:52]     paso 500/6250 | pérdida media 0.2395 | 104 s
+[03:45:37]     paso 1000/6250 | pérdida media 0.1535 | 210 s
+[03:47:23]     paso 1500/6250 | pérdida media 0.1213 | 315 s
+[03:49:09]     paso 2000/6250 | pérdida media 0.1033 | 421 s
+[03:50:55]     paso 2500/6250 | pérdida media 0.0961 | 527 s
+[03:52:40]     paso 3000/6250 | pérdida media 0.0884 | 633 s
+[03:53:06]     época 1 terminada | pérdida media 0.0864 | 659 s
+[03:54:25]     paso 3500/6250 | pérdida media 0.0465 | 737 s
+[03:56:10]     paso 4000/6250 | pérdida media 0.0487 | 842 s
+[03:57:54]     paso 4500/6250 | pérdida media 0.0480 | 947 s
+[03:59:39]     paso 5000/6250 | pérdida media 0.0488 | 1052 s
+[04:01:25]     paso 5500/6250 | pérdida media 0.0488 | 1157 s
+[04:03:11]     paso 6000/6250 | pérdida media 0.0481 | 1263 s
+[04:04:03]     época 2 terminada | pérdida media 0.0480 | 1315 s
+[04:10:17]   prueba: {'precision': 0.9253195135548077, 'exhaustividad': 0.9991973602069028, 'f1_pos': 0.9608404352253845, 'macro_f1': 0.9669109019909975, 'exactitud': 0.9680245789713245} | entrenamiento 1315 s, predicción 217 s
+[04:10:18] Listo.

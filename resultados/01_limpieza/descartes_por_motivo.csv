@@ -1,0 +1,13 @@
+codigo,motivo,textos,pct_del_total
+sin_consentimiento,No aceptó participar,25000,2.33
+menor_o_sin_edad,Menor de edad o sin respuesta de edad,12500,1.17
+no_matriculado,No matriculado o sin respuesta de matrícula,16666,1.56
+duplicado_fila,Duplicado exacto (doble envío),5,0.00
+texto_vacio,Relato vacío (nulo en el texto),0,0.00
+texto_prueba,Texto de prueba o relleno,7412,0.69
+ambiguo,Información insuficiente para etiquetar,47382,4.42
+etiqueta_nula,Sin etiqueta por otro motivo,0,0.00
+corrupto,Caracteres corruptos,0,0.00
+muy_corto,Menos de 5 palabras,0,0.00
+duplicado_texto,Relato duplicado tras anonimizar,100555,9.39
+etiqueta_contradictoria,Relato duplicado con etiquetas contradictorias,45,0.00

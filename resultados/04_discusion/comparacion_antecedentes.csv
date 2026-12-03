@@ -1,0 +1,8 @@
+Estudio,Textos,Idioma,Modelos,Evaluación,Resultado principal (no comparable)
+Gorissen et al. (2023),Mensajes públicos en redes,Neerlandés,Clasificador binario supervisado,"Revisión de falsos negativos; κ = 0,878 entre anotadores",2927 revelaciones identificadas
+Wijaya et al. (2022),Relatos de acoso académico (web),Inglés,Naïve Bayes y KNN con TF-IDF y SMOTE,SMOTE ubicado antes de separar la prueba,"AUC de 0,95 (tipo de acoso)"
+Mohammadi et al. (2024),Publicaciones de Gab y Reddit,Inglés,BERT + CNN frente a sus componentes y regresión logística,Métricas que parecen ponderadas por clase,"F1 de 0,76 (sexismo)"
+Kharitonova et al. (2025),Diálogos de un foro,Español,BETO frente a regresión logística y n-gramas,"McNemar sobre unos 200 diálogos; κ = 0,55 en sexismo","BETO con el mayor F1, sin diferencias significativas"
+Escobar et al. (2022),Tuits con #Cuéntalo,Español,Clasificador por frecuencia de palabras (WordStat) y LDA,No reporta la precisión del clasificador,32 % de mensajes con agresiones sexuales
+Imbaquinga y Lara (2025),Mensajes de chat (Perverted-Justice),Inglés,MiniLM + SMOTE + LightGBM; prototipo web,Etiqueta según el autor; división de datos no descrita,"F1 macro de 96,16 % (grooming)"
+Este estudio (corpus simulado),Relatos de estudiantes (formulario),Español,"BETO frente a RL, SVM y Naïve Bayes con TF-IDF, y tres líneas base",Casi duplicados eliminados antes de dividir; prueba única; McNemar + bootstrap + Holm,macro F1 de 0.967; empate con los modelos clásicos

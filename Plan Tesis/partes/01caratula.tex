@@ -1,0 +1,85 @@
+% ===== partes/01caratula.tex =====
+% Requiere en el preámbulo (ya los tienes cargados): geometry, setspace, graphicx,
+% tcolorbox [most], mathptmx. Usa tus macros: \tesista, \asesor, \anio.
+% IMPORTANTE: el papel debe ser A4 (en 00preambulo.tex: \usepackage[a4paper,...]{geometry}).
+
+% Requiere xcolor (ya lo tienes cargado, tcolorbox lo trae).
+% Colores tomados de tu captura (nombres propios para no chocar con los tuyos).
+\definecolor{caratulaRojo}{RGB}{204,28,28}
+\definecolor{caratulaCafe}{RGB}{124,76,28}
+\definecolor{caratulaVerde}{RGB}{20,124,44}
+
+% Título en tres colores, en negrita y Times (formato del modelo).
+% Si lo quieres todo en negro, cambia los tres \textcolor por texto plano.
+\newcommand{\tituloCaratula}{%
+  \textcolor{caratulaRojo}{MODELO BETO CON AJUSTE FINO}
+  \textcolor{caratulaCafe}{PARA LA CLASIFICACIÓN BINARIA DE ACOSO SEXUAL}
+  \textcolor{caratulaVerde}{EN RELATOS DE ESTUDIANTES DE LA UNSAAC}}
+
+\newgeometry{top=2.7cm,bottom=2.7cm,left=2.7cm,right=2.7cm}
+\begin{titlepage}
+\singlespacing
+\centering
+\fontfamily{ptm}\selectfont
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+
+% --- Cabecera: 14.4 pt, negrita ---
+{\fontsize{14.4}{23.5}\selectfont\bfseries
+UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\par}
+\vspace{8pt}
+{\fontsize{14.4}{23.5}\selectfont\bfseries
+FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\par}
+\vspace{7pt}
+{\fontsize{14.4}{23.5}\selectfont\bfseries
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+
+% --- Logo ---
+\vspace{12pt}
+\includegraphics[height=6.1cm]{imagenes/logo.png}\par
+
+% --- TESIS ---
+\vspace{10pt}
+{\fontsize{12}{14.4}\selectfont\bfseries TESIS\par}
+
+% --- Caja del título (negro, negrita, Times) ---
+\begin{tcolorbox}[
+  enhanced,
+  width=\textwidth,
+  colback=white,
+  colframe=black,
+  coltext=black,
+  boxrule=0.6pt,
+  arc=4mm,
+  boxsep=0pt,
+  left=7mm, right=7mm,
+  top=3.5mm, bottom=3.5mm,
+  before skip=20pt,
+  after skip=24pt,
+  halign=center,
+  fontupper=\fontfamily{ptm}\fontsize{14.4}{20}\selectfont\bfseries
+]
+\tituloCaratula
+\end{tcolorbox}
+
+% --- Bloque de autor / asesor ---
+\noindent\makebox[\textwidth][l]{%
+\hspace*{7cm}%
+\begin{minipage}[t]{9.2cm}
+\raggedright
+\fontfamily{ptm}\fontsize{12}{20}\selectfont
+{\bfseries PRESENTADO POR:\par}
+\MakeUppercase{\tesista}\par
+\vspace{16pt}
+{\bfseries PARA OPTAR AL TÍTULO PROFESIONAL DE INGENIERO INFORMÁTICO Y DE SISTEMAS\par}
+\vspace{15pt}
+{\bfseries ASESOR:\par}
+\MakeUppercase{\asesor}\par
+\end{minipage}}
+
+% --- Pie ---
+\vfill
+{\fontsize{12}{14.4}\selectfont\bfseries CUSCO - PERÚ\par}
+\vspace{10pt}
+{\fontsize{12}{14.4}\selectfont\bfseries \anio\par}
+\end{titlepage}
+\restoregeometry

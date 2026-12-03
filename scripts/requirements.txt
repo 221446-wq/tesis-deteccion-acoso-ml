@@ -1,0 +1,5 @@
+# Fase 1 (01_limpieza.py) funciona solo con la biblioteca estándar de Python >= 3.10.
+# Compatible con el entorno de referencia del profesor: Ubuntu 24.04, Python 3.12.3.
+#
+# Opcional, para la lematización del texto procesado (recomendado por el asesor):
+simplemma>=1.0

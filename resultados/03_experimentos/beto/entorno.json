@@ -1,0 +1,19 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "capacidad": [
+    8,
+    6
+  ],
+  "fp16": true,
+  "torch": "2.6.0+cu124",
+  "modelo": "dccuchile/bert-base-spanish-wwm-cased",
+  "lr": 2e-05,
+  "epocas": 2,
+  "micro_lote": 8,
+  "acumulacion": 2,
+  "calentamiento": 0.1,
+  "decaimiento": 0.01,
+  "max_length": 256,
+  "lote_inferencia": 64,
+  "m_estrella": "BETO_ponderacion"
+}

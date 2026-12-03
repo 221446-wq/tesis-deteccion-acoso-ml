@@ -1,0 +1,50 @@
+{
+  "vectorizacion_s": 16.156322479248047,
+  "n_caracteristicas": 39181,
+  "SVM_ponderacion": {
+    "entrenamiento_s": 1.7059974670410156,
+    "prediccion_prueba_s": 0.05352425575256348,
+    "hiperparametro": 0.1
+  },
+  "RL_ponderacion": {
+    "entrenamiento_s": 0.7559711933135986,
+    "prediccion_prueba_s": 0.05297970771789551,
+    "hiperparametro": 0.1
+  },
+  "SVM_sin_tratamiento": {
+    "entrenamiento_s": 1.6101288795471191,
+    "prediccion_prueba_s": 0.05217695236206055,
+    "hiperparametro": 0.1
+  },
+  "RL_smote": {
+    "entrenamiento_s": 2.610018730163574,
+    "prediccion_prueba_s": 0.050733327865600586,
+    "hiperparametro": 1.0
+  },
+  "SVM_smote": {
+    "entrenamiento_s": 1.511423110961914,
+    "prediccion_prueba_s": 0.0555264949798584,
+    "hiperparametro": 0.1
+  },
+  "NB_smote": {
+    "entrenamiento_s": 0.030371904373168945,
+    "prediccion_prueba_s": 0.07908463478088379,
+    "hiperparametro": 0.1
+  },
+  "RL_sin_tratamiento": {
+    "entrenamiento_s": 1.1504206657409668,
+    "prediccion_prueba_s": 0.05403399467468262,
+    "hiperparametro": 1.0
+  },
+  "NB_ponderacion": {
+    "entrenamiento_s": 0.026185989379882812,
+    "prediccion_prueba_s": 0.07842636108398438,
+    "hiperparametro": 0.1
+  },
+  "NB_sin_tratamiento": {
+    "entrenamiento_s": 0.018987178802490234,
+    "prediccion_prueba_s": 0.07509589195251465,
+    "hiperparametro": 0.1
+  },
+  "umbral_longitud": 49
+}

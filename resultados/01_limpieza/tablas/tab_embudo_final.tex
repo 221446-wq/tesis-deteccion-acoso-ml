@@ -1,0 +1,29 @@
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Resumen de la Limpieza}
+\label{tab:embudo}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{7.5cm} r r@{}}
+\toprule
+\textbf{Etapa} & \textbf{Eliminados} & \textbf{Registros restantes} \\
+\midrule
+Formulario original & -- & 1\,070\,832 \\
+Criterios de inclusión & 54\,166 & 1\,016\,666 \\
+Duplicados exactos de fila & 5 & 1\,016\,661 \\
+Relatos vacíos & 0 & 1\,016\,661 \\
+Textos de prueba & 7412 & 1\,009\,249 \\
+Sin etiqueta binaria & 47\,382 & 961\,867 \\
+Corruptos o muy cortos & 0 & 961\,867 \\
+Relatos duplicados & 100\,555 & 861\,312 \\
+Etiquetas contradictorias & 45 & 861\,267 \\
+Relatos casi duplicados & 278\,766 & 582\,501 \\
+Casi duplicados contradictorios & 11\,284 & 571\,217 \\
+\midrule
+\textbf{Corpus final} & & \textbf{571\,217} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Las dos últimas etapas corresponden a la eliminación de casi duplicados (coseno $\geq$ 0{,}85). Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

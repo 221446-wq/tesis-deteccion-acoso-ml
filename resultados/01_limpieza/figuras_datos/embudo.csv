@@ -1,0 +1,12 @@
+x,etapa,eliminados,restantes,rotulo
+0,Formulario original,0,1070832,1\thinspace 070\thinspace 832
+1,Criterios de inclusión,54166,1016666,$-$54\thinspace 166
+2,Duplicados exactos de fila,5,1016661,$-$5
+3,Relatos vacíos,0,1016661,$-$0
+4,Textos de prueba,7412,1009249,$-$7412
+5,Sin etiqueta binaria,47382,961867,$-$47\thinspace 382
+6,Corruptos o muy cortos,0,961867,$-$0
+7,Relatos duplicados,100555,861312,$-$100\thinspace 555
+8,Etiquetas contradictorias,45,861267,$-$45
+9,Relatos casi duplicados,278766,582501,$-$278\thinspace 766
+10,Casi duplicados contradictorios,11284,571217,$-$11\thinspace 284

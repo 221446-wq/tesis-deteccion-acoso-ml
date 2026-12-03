@@ -1,0 +1,639 @@
+% *******************************************************
+% **            CAPÍTULO IV: EXPERIMENTACIÓN             **
+% *******************************************************
+% Datos y figuras: scripts/01–05 y cuadernos notebooks/01_limpieza_y_EDA.ipynb y
+% notebooks/02_experimentacion.ipynb (carpeta imagenes/cap4, archivos fig4_*).
+\chapter{Experimentación}
+
+En este capítulo se describe el desarrollo experimental de la propuesta con un \glslink{corpus}{corpus} simulado, siguiendo las tres fases de la investigación y las etapas de \acrshort{crispdm} que agrupan (Tabla~\ref{tab:crisp}) \citep{schroer2021}. En la Fase~1 se caracteriza el \glslink{corpus}{corpus}: se describe el formulario, se limpian y anonimizan los relatos y se realiza el análisis exploratorio. En la Fase~2 se dividen los datos, se ajusta el modelo \acrshort{beto} y los modelos de comparación y se elige la configuración $m^{*}$ en la \glslink{validacioncruzada}{validación cruzada}. En la Fase~3 se evalúan todos los modelos una sola vez en la prueba, se contrastan las hipótesis y se analizan la robustez y los errores.
+
+\nivelcuatro{Corpus simulado} Como la recolección de relatos todavía no se ha realizado, el procedimiento completo se desarrolló y validó con un \glslink{corpus}{corpus} simulado. El \glslink{corpus}{corpus} reproduce la estructura del formulario de recolección (Anexo~C), con sus preguntas de consentimiento e inclusión, el relato y la etiqueta. Incluye además los problemas que se esperan en los datos reales: respuestas sin consentimiento, textos de prueba, datos personales, faltas de ortografía, relatos repetidos con pequeñas variaciones, frases de relleno, casos ambiguos y etiquetas contradictorias. Su tamaño, de más de un millón de respuestas, supera ampliamente la muestra prevista de 400 a 600 relatos y permite poner a prueba la escalabilidad de cada paso. Los resultados de este capítulo, por tanto, validan el procedimiento de limpieza, entrenamiento y evaluación, y muestran qué problemas puede detectar. No miden la prevalencia del acoso en la \acrshort{unsaac} ni el desempeño que el modelo tendrá con los relatos reales, que deberá medirse con el mismo procedimiento una vez concluida la recolección.
+
+Todo el procesamiento se programó en Python y se ejecutó en un equipo local, sin enviar los relatos a servicios externos, como se estableció en las consideraciones éticas del Capítulo I. Cada paso es un \textit{script} independiente que lee el resultado del anterior y fija la semilla aleatoria en 42, de modo que el proceso completo puede repetirse desde cero. Para comprobarlo, se volvió a ejecutar el entrenamiento y la evaluación de los modelos clásicos, y se obtuvieron exactamente las mismas predicciones. En \acrshort{beto}, el cálculo en \acrshort{gpu} puede introducir diferencias mínimas entre ejecuciones aun con la misma semilla. Los resultados y su interpretación se documentaron además en dos cuadernos de Jupyter, uno para la limpieza y el análisis exploratorio y otro para la experimentación.
+
+\section{Entorno de Experimentación}
+La Tabla~\ref{tab:entorno_exp} resume el equipo y las herramientas utilizadas. Las versiones exactas de cada biblioteca quedaron fijadas en un archivo de dependencias, compatible con el entorno de referencia del asesor (Ubuntu 24.04, Python 3.12 y una \acrshort{gpu} NVIDIA Quadro P2000 de 5 GB), para que el procedimiento pueda reproducirse en él.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Entorno Utilizado en la Experimentación}
+\label{tab:entorno_exp}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{4.23cm} L{11.80cm}@{}}
+\toprule
+\textbf{Componente} & \textbf{Especificación} \\
+\midrule
+Sistema operativo & Ubuntu 22.04 LTS \\
+Procesador y memoria & 12 núcleos lógicos y 8 GB de RAM \\
+GPU & NVIDIA GeForce RTX 3050 de 4 GB (CUDA 12.4), usada solo para BETO \\
+Lenguaje & Python 3.12 \\
+Datos y análisis & pandas 3.1, NumPy 2.5, SciPy 1.18 y statsmodels 0.15 \\
+Procesamiento del texto & simplemma 2.0 para la lematización \\
+Modelos clásicos & scikit-learn 1.9 e imbalanced-learn 0.14 (SMOTE) \\
+Modelo BETO & PyTorch 2.6 y Transformers 4.57; modelo \texttt{dccuchile/bert-base-spanish-wwm-cased} \citep{canete2023} \\
+Gráficos y documentación & Matplotlib 3.11, seaborn 0.13 y cuadernos de Jupyter \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Fase 1: Caracterización del Corpus}
+
+\subsection{Descripción del formulario}
+El \glslink{corpus}{corpus} simulado tiene la forma de la hoja de respuestas del formulario de recolección, con 1\,070\,832 respuestas, 10 variables y ninguna fila mal formada. La Tabla~\ref{tab:perfilado} resume cada variable. Además del relato y su etiqueta, el formulario registra el consentimiento, los criterios de inclusión y dos preguntas opcionales sobre el área de estudios y el semestre. La etiqueta simula la que asignan los anotadores, con tres opciones: «Con acoso sexual», «Sin acoso sexual» e «Información insuficiente».
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Variables del Formulario de Recolección}
+\label{tab:perfilado}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{3.2cm} L{5.4cm} r r r@{}}
+\toprule
+\textbf{Variable} & \textbf{Tipo} & \textbf{Nulos} & \textbf{\% nulos} & \textbf{Valores} \\
+\midrule
+fecha & Fecha y hora & 0 & 0,0 & -- \\
+consentimiento & Categórica & 0 & 0,0 & 2 \\
+mayor\_edad & Categórica & 25\,000 & 2,3 & 2 \\
+matriculado & Categórica & 37\,500 & 3,5 & 2 \\
+area & Categórica (opcional) & 176\,553 & 16,5 & 7 \\
+semestre & Categórica (opcional) & 176\,169 & 16,5 & 4 \\
+texto & Texto libre (relato) & 54\,166 & 5,1 & -- \\
+clave\_retiro & Texto corto (sensible, opcional) & 715\,464 & 66,8 & -- \\
+etiqueta\_texto & Categórica (variable objetivo) & 54\,166 & 5,1 & 3 \\
+etiqueta & Binaria (variable objetivo) & 108\,964 & 10,2 & 2 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} La clave de retiro permite que un participante solicite el retiro de su relato; se guarda en un archivo aparte de acceso restringido y no se usa en el análisis ni en el modelado. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Los nulos de \texttt{mayor\_edad}, \texttt{matriculado}, \texttt{texto} y \texttt{etiqueta\_texto} son estructurales: cada vacío aparece justo después de un «No» en la pregunta anterior (25\,000 respuestas no aceptaron participar, 12\,500 eran de menores de edad y 16\,666 de personas no matriculadas). No son datos perdidos y, por tanto, no se imputan, sino que se resuelven con los criterios de inclusión. Los 108\,964 nulos de la etiqueta binaria corresponden a los 54\,166 relatos vacíos y a los 54\,798 marcados como «Información insuficiente». Los únicos nulos no estructurales están en el área y el semestre, que eran opcionales, y se agruparon en la categoría explícita «No respondió».
+
+\subsection{Limpieza y anonimización de los relatos}
+La limpieza siguió la guía de preparación de datos de texto: verificar los criterios de inclusión, eliminar duplicados y registros inválidos, anonimizar, normalizar el texto y documentar cada exclusión con su motivo. Se generaron dos versiones de cada relato. La columna \texttt{texto} conserva el relato anonimizado con sus mayúsculas, tildes y puntuación, porque \acrshort{beto} se preentrenó con texto natural y aprovecha esa información \citep{canete2023}. La columna \texttt{texto\_procesado} es la entrada de los modelos \acrshort{tfidf}: el texto en minúsculas, sin tildes, signos ni palabras vacías y lematizado. En esta versión se conservaron las negaciones («no», «nunca», «nadie»), porque invierten el sentido de una frase como «no me molestó».
+
+\nivelcuatro{Criterios de inclusión y registros inválidos} Se retiraron 54\,166 respuestas sin consentimiento, de menores de edad o de personas no matriculadas, cifra que coincide exactamente con la de relatos vacíos. También se descartaron 7\,412 textos de prueba, como «hola hola prueba 123», que no describen ninguna situación. Los 47\,382 relatos marcados como «Información insuficiente» se apartaron del entrenamiento, pero se guardaron en un archivo propio para analizar después cómo los clasifica el modelo. No hubo textos corruptos ni demasiado cortos: el relato más breve tiene 30 palabras.
+
+\nivelcuatro{Anonimización} Los datos personales se reemplazaron por marcadores (Tabla~\ref{tab:anonimizacion}). Los nombres y apellidos se detectaron en dos pasadas: primero con una lista de nombres frecuentes y después con un emparejamiento tolerante a errores de escritura, porque un mismo apellido aparecía escrito de varias formas, como «Quispe», «Qiuspe» o «Quisspe». Los nombres que también son palabras comunes, como «Rosa» o «Flores», solo se reemplazaron cuando seguían a un título como «profesor» o «doctor». Los nombres de cursos no se reemplazaron por el marcador [CURSO] previsto en el Capítulo~III. En el \glslink{corpus}{corpus} simulado son unas quince asignaturas genéricas, como «Cálculo», «Derecho Civil» o «Psicología General», que se repiten en miles de relatos y no permiten reconocer a una persona. En los relatos reales se reemplazarán en la revisión manual, como establece el diseño, porque junto con otros datos podrían identificar a un docente.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Datos Personales Reemplazados en la Anonimización}
+\label{tab:anonimizacion}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{5.6cm} L{3.0cm} r@{}}
+\toprule
+\textbf{Dato personal} & \textbf{Marcador} & \textbf{Relatos} \\
+\midrule
+Números de celular & [TELEFONO] & 20\,302 \\
+Códigos de estudiante (6 dígitos) & [CODIGO] & 20\,304 \\
+Otros números largos & [NUMERO] & 1 \\
+Nombres y apellidos & [PERSONA] & 27\,907 \\
+Correos, enlaces, usuarios y DNI & -- & 0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} También se buscaron correos, enlaces, usuarios y números de DNI (marcadores [CORREO], [URL], [USUARIO] y [DNI]), sin encontrar ninguno. Se cuentan los relatos conservados y los ambiguos. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\nivelcuatro{Duplicados exactos} Se consideró duplicado un relato idéntico a otro después de pasarlo a minúsculas y quitarle tildes, signos y números. Se eliminaron 100\,555 relatos repetidos y 5 filas idénticas. En 45 grupos las copias tenían etiquetas opuestas; como no hay forma de saber cuál es la correcta, se eliminaron todas las copias de esos grupos.
+
+\nivelcuatro{Casi duplicados} La eliminación anterior no detecta las variantes de un mismo relato que difieren en el saludo, en una palabra o en la ortografía, como «el año pasado» frente a «hace unos meses». Si una variante queda en el entrenamiento y otra en la prueba, se produce una \glslink{fuga}{fuga de información} y la métrica mide memoria en lugar de comprensión \citep{kapoor2023}. Para detectarlas se representó cada relato con \acrshort{tfidf} de palabras y pares de palabras, y se midió la similitud coseno entre relatos \citep{jurafsky2025}:
+\begin{equation}
+\ecuacion{Similitud coseno entre dos relatos}
+\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a}\cdot\mathbf{b}}{\lVert\mathbf{a}\rVert\,\lVert\mathbf{b}\rVert}
+\label{eq:coseno}
+\end{equation}
+donde $\mathbf{a}$ y $\mathbf{b}$ son los vectores \acrshort{tfidf} de los dos relatos. Comparar todos los pares de 861\,267 relatos no es viable, así que los candidatos se buscaron con \textit{MinHash} y \textit{hashing} sensible a la localidad (63 permutaciones en 21 bandas de 3 filas), que agrupa los relatos que comparten muchas palabras. Solo los pares candidatos se verificaron con la Ecuación~\ref{eq:coseno}. Los pares con similitud de 0,85 o más se consideraron el mismo relato: se conservó la primera versión y se eliminaron las demás. Si las variantes tenían etiquetas distintas, se eliminó el grupo completo. El procedimiento se repitió en 12 pasadas, porque cada una todavía encontraba miles de variantes nuevas.
+
+Se eliminaron 278\,766 variantes y 11\,284 relatos con variantes contradictorias. Un mismo relato llegó a tener 447 variantes. Para validar el método se tomó una muestra de 20\,000 relatos y se compararon todos sus pares por fuerza bruta: antes de este paso, el 17,8\,\% tenía un casi duplicado dentro de la muestra; después, solo el 0,3\,\%.
+
+\nivelcuatro{Resultado de la limpieza} La Tabla~\ref{tab:embudo} y la Figura~\ref{fig:embudo} muestran el recorrido completo. De 1\,070\,832 respuestas quedaron 571\,217 relatos, el 53,3\,\%. Las mayores pérdidas se deben a la duplicación: entre duplicados exactos y casi duplicados suman 390\,605 relatos, lo que confirma que la simulación de relatos repetidos con pequeñas variaciones se detecta y se elimina. Cada exclusión quedó registrada con su motivo y, en el caso de los casi duplicados, con el identificador del relato del que era copia, como parte de la hoja de datos del \glslink{corpus}{corpus} \citep{gebru2021}.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Relatos Eliminados y Restantes en cada Etapa de la Limpieza}
+\label{tab:embudo}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{7.4cm} r r@{}}
+\toprule
+\textbf{Etapa} & \textbf{Eliminados} & \textbf{Restantes} \\
+\midrule
+Formulario original & -- & 1\,070\,832 \\
+Criterios de inclusión & 54\,166 & 1\,016\,666 \\
+Filas duplicadas & 5 & 1\,016\,661 \\
+Textos de prueba & 7\,412 & 1\,009\,249 \\
+Sin etiqueta binaria (información insuficiente) & 47\,382 & 961\,867 \\
+Relatos duplicados & 100\,555 & 861\,312 \\
+Duplicados con etiquetas contradictorias & 45 & 861\,267 \\
+Relatos casi duplicados & 278\,766 & 582\,501 \\
+Casi duplicados con etiquetas contradictorias & 11\,284 & 571\,217 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} No hubo relatos vacíos, corruptos ni demasiado cortos después de aplicar los criterios de inclusión. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[H]
+\caption{Embudo de Limpieza del Corpus}
+\label{fig:embudo}
+\centering
+\includegraphics[width=0.9\textwidth]{imagenes/cap4/fig4_embudo.pdf}
+
+\raggedright\textit{Nota.} Cada barra muestra los relatos que quedan después de la etapa; el número a la derecha es la cantidad eliminada en ella. Elaboración propia.
+\end{figure}
+
+El \glslink{corpus}{corpus} final tiene 346\,958 relatos sin acoso (60,7\,\%) y 224\,259 con acoso (39,3\,\%), una razón de 1,55 a 1 (Tabla~\ref{tab:clases_final}). La proporción casi no cambió con la limpieza (38,6\,\% antes de quitar los casi duplicados), de modo que la deduplicación no favoreció a ninguna clase. Es un \glslink{desbalance}{desbalance} moderado, pero suficiente para que un clasificador que siempre responde «sin acoso» acierte el 60,7\,\% de las veces sin detectar ningún caso; por eso la métrica principal es el macro F1. Como el desbalance ya existe de forma natural, no fue necesario simularlo reduciendo la clase positiva, como se había previsto.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Distribución de Clases del Corpus Final}
+\label{tab:clases_final}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{6.0cm} r r@{}}
+\toprule
+\textbf{Clase} & \textbf{Relatos} & \textbf{\%} \\
+\midrule
+0: sin acoso sexual & 346\,958 & 60,7 \\
+1: con acoso sexual & 224\,259 & 39,3 \\
+\midrule
+Total & 571\,217 & 100,0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Análisis exploratorio de datos}
+El análisis exploratorio corresponde a la etapa de comprensión de los datos de \acrshort{crispdm}. Su objetivo es conocer la extensión, el vocabulario y las relaciones entre las variables antes de entrenar los modelos, y detectar cualquier rasgo que un modelo pueda aprender como atajo en lugar del contenido del relato.
+
+\nivelcuatro{Longitud de los relatos} La longitud no sigue una distribución normal (prueba de Kolmogorov-Smirnov, $p < 0{,}001$), por lo que las clases se compararon con la prueba de Mann-Whitney. Los relatos con acoso son claramente más largos: su mediana es de 56 palabras, frente a 44 en los relatos sin acoso, con una correlación biserial por rangos de 0,657, que indica un efecto grande (Figura~\ref{fig:longitud_clase}). El 75\,\% de los relatos sin acoso tiene 48 palabras o menos, y el 75\,\% de los relatos con acoso tiene 49 o más.
+
+\begin{figure}[H]
+\caption{Longitud de los Relatos según la Clase}
+\label{fig:longitud_clase}
+\centering
+\includegraphics[width=\textwidth]{imagenes/cap4/fig4_longitud_clase.pdf}
+
+\raggedright\textit{Nota.} a) Histograma del número de palabras por relato, con la densidad en el eje vertical para comparar clases de distinto tamaño. b) Diagramas de caja; la línea central es la mediana. Elaboración propia.
+\end{figure}
+
+Esta diferencia es un posible atajo. Una regla que no lee el relato, «más de 49 palabras $\rightarrow$ acoso», ya alcanza un macro F1 de 0,763. Por ello se añadió una \glslink{lineabase}{línea base} de longitud a las previstas en el diseño, y los modelos se evaluaron también dentro de franjas de longitud parecida. Además, el 8,6\,\% de los relatos son atípicos por longitud (más de 77 palabras según el criterio del rango intercuartílico), y el 87,6\,\% de ellos tiene acoso. Eliminarlos habría borrado sobre todo casos positivos, así que se conservaron, y la longitud máxima de entrada de \acrshort{beto} se fijó en 256 subpalabras para no recortar los relatos largos.
+
+\nivelcuatro{Relación entre las variables} Como las variables son de distinto tipo, se construyó un mapa de calor mixto: correlación de Spearman entre variables numéricas, V de Cramér entre variables categóricas y razón de correlación $\eta$ entre una categórica y una numérica. Para la V de Cramér se usó su versión con corrección de sesgo. Las tres medidas van de 0 (sin asociación) a 1. La Figura~\ref{fig:mapa_mixto} muestra que el área, el semestre, el día de envío y los marcadores de anonimización no están asociados con la etiqueta (valores de 0,00 a 0,01). Las variables del formulario no aportan información sobre la clase y no permiten adivinarla, de modo que el modelo usa solo el texto y no hay fuga por metadatos. La única asociación relevante es la de la longitud ($\eta \approx 0{,}50$). Las dos medidas de longitud tienen $\rho = 0{,}86$, por encima del umbral de multicolinealidad de 0,85, así que basta con una de ellas, el número de palabras.
+
+\begin{figure}[H]
+\caption{Mapa de Calor de Asociación entre las Variables}
+\label{fig:mapa_mixto}
+\centering
+\includegraphics[width=0.85\textwidth]{imagenes/cap4/fig4_mapa_mixto.pdf}
+
+\raggedright\textit{Nota.} Spearman entre variables numéricas, V de Cramér entre categóricas y $\eta$ entre categórica y numérica, todas en escala de 0 a 1. Elaboración propia.
+\end{figure}
+
+\nivelcuatro{Análisis léxico} Para identificar los términos que distinguen las clases se calculó el logaritmo de la razón de probabilidades de cada término, estandarizado como puntaje $z$ \citep{jurafsky2025}. La Figura~\ref{fig:discriminativos} muestra que los términos más asociados con el acoso no son sexuales explícitos, sino verbos y sustantivos de interacción entre personas: «ir» (55,9\,\% de los relatos con acoso frente a 14,2\,\% sin acoso), «decir», «pensar», «chico», «mirar», «grupo» o «salón». Los términos de la clase sin acoso describen problemas académicos y administrativos y su resolución, como «carrera», «universidad», «examen», «pagar» o «arreglar». La clase positiva se reconoce más por quién hace qué a quién que por un vocabulario explícito.
+
+\begin{figure}[H]
+\caption{Términos más Discriminativos de cada Clase}
+\label{fig:discriminativos}
+\centering
+\includegraphics[width=\textwidth]{imagenes/cap4/fig4_terminos_discriminativos.pdf}
+
+\raggedright\textit{Nota.} a) Porcentaje de relatos de cada clase que contienen el término. b) Puntaje $z$ del logaritmo de la razón de probabilidades; los valores positivos indican términos más propios de los relatos con acoso. Elaboración propia.
+\end{figure}
+
+El análisis léxico también reveló frases que se repiten palabra por palabra en miles de relatos y que aparecen casi solo en una clase. En la clase sin acoso destacan cierres como «me dio mucha cólera pero ya pasó» (7,7\,\% frente a 0,3\,\%) o «igual sigo adelante con la carrera». En la clase con acoso aparecen frases como «me sentía culpable como si yo hubiera hecho algo mal» (5,1\,\% frente a 0,1\,\%). En total, el 59,9\,\% de los relatos sin acoso contiene alguna de estas frases plantilla, frente al 1,7\,\% de los relatos con acoso. Un modelo podría aprenderlas como atajo, por lo que se definieron 18 frases plantilla con los datos de desarrollo y se preparó una versión de la prueba sin ellas para comprobar la robustez de los modelos.
+
+\nivelcuatro{Términos sexuales explícitos} La tercera hipótesis específica plantea que el modelo debe reconocer el acoso aunque el relato no contenga términos sexuales explícitos. Para medirlo se usó la lista fija de 27 términos de la \glslink{lineabaselexica}{línea base léxica} (Ecuación~\ref{eq:lexica}), definida antes del entrenamiento: «acoso», «hostigamiento», «sexual», «tocar», «manosear», «beso», «desnudo», «pack», «violación», «abuso» y «cuerpo», entre otros. La Figura~\ref{fig:explicitos} muestra que solo el 49,3\,\% de los relatos con acoso del corpus final contiene alguno de ellos: uno de cada dos casos no tiene ninguno y no sería detectado por una búsqueda de palabras clave. A la vez, el 12,3\,\% de los relatos sin acoso sí contiene alguno, por ejemplo «tocar» en «me tocó un grupo».
+
+\begin{figure}[H]
+\caption{Relatos con Términos Sexuales Explícitos según la Clase}
+\label{fig:explicitos}
+\centering
+\includegraphics[width=0.8\textwidth]{imagenes/cap4/fig4_terminos_explicitos.pdf}
+
+\raggedright\textit{Nota.} Se considera explícito un relato que contiene al menos un término de la lista de la línea base léxica. Elaboración propia.
+\end{figure}
+
+\nivelcuatro{Acuerdo entre anotadores} El \glslink{corpus}{corpus} simulado tiene una sola etiqueta por relato, sin las anotaciones independientes de los dos anotadores previstas en el diseño. Por ello no es posible calcular el kappa de Cohen (Ecuación~\ref{eq:kappa}), y la primera hipótesis específica no puede contrastarse con estos datos; se contrastará con la doble anotación de los relatos reales. Como indicador indirecto de la consistencia de la anotación, se encontraron 45 grupos de duplicados exactos y 11\,284 relatos con casi duplicados que recibieron etiquetas opuestas, en su mayoría historias ambiguas como «me pasó algo feo con un profesor pero prefiero no dar detalles».
+
+\section{Fase 2: Diseño del Modelo BETO}
+
+\subsection{Partición de los datos}
+El formulario es anónimo y no registra un identificador de participante, de modo que, como establece el diseño, la partición se realizó por relato, estratificada por clase. La eliminación previa de casi duplicados hace que cada historia aparezca una sola vez, aunque una misma persona haya enviado varias versiones de ella. Se reservó el 20\,\% de los relatos para la prueba final y el 80\,\% restante se usó para el desarrollo (Tabla~\ref{tab:particion}).
+
+El tamaño del \glslink{corpus}{corpus} simulado obligó a una adaptación. Ajustar \acrshort{beto} con los 456\,973 relatos de desarrollo habría requerido unas 34 horas de \acrshort{gpu} en el equipo disponible para las dos configuraciones, frente a las 4 horas que tomó con la submuestra. Por ello, el ajuste, la selección y el reentrenamiento final, que el Algoritmo~\ref{alg:entrenamiento} prevé con todo el desarrollo, se realizaron con una submuestra estratificada de 50\,000 relatos de desarrollo, dividida en cinco pliegues estratificados de 10\,000. Con la muestra real de 400 a 600 relatos esta adaptación no será necesaria. Para que la comparación sea justa, los modelos clásicos se entrenaron con exactamente los mismos 50\,000 relatos y los mismos pliegues.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Partición de los Datos}
+\label{tab:particion}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{6.8cm} r r@{}}
+\toprule
+\textbf{Conjunto} & \textbf{Relatos} & \textbf{\% con acoso} \\
+\midrule
+Corpus final & 571\,217 & 39,26 \\
+Desarrollo (80\,\%) & 456\,973 & 39,26 \\
+\quad de ellos, submuestra de modelado (5 pliegues) & 50\,000 & 39,26 \\
+Prueba (20\,\%) & 114\,244 & 39,26 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Partición estratificada con semilla 42. Ningún relato está a la vez en el desarrollo y en la prueba. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Para verificar que la partición no tiene fuga, se tomaron 5\,000 relatos de prueba y se buscó, para cada uno, el relato más parecido de la submuestra de modelado. Solo el 1,06\,\% tiene un casi duplicado (coseno $\geq 0{,}85$) en el modelado, y la similitud mediana con el vecino más cercano es de 0,66. La prueba mide, por tanto, la generalización a relatos nuevos.
+
+\subsection{Líneas base y modelos de comparación}
+Antes de entrenar los modelos se fijaron tres \glslink{lineabase}{líneas base}. La mayoritaria clasifica todos los relatos como sin acoso. La léxica marca como acoso todo relato que contenga al menos uno de los 27 términos de la lista (Ecuación~\ref{eq:lexica}). La de longitud marca como acoso los relatos de más de $k$ palabras; el umbral se eligió en cada pliegue con los datos de entrenamiento y en el modelo final resultó $k = 49$.
+
+Los modelos de comparación usan \acrshort{tfidf} (Ecuación~\ref{eq:tfidf}) sobre el texto procesado, con palabras y pares de palabras, una frecuencia documental mínima de 2 y máxima del 95\,\%, y frecuencia de término sublineal, lo que da 39\,181 características en el modelo final. La representación y \acrshort{smote} se ajustaron solo con el entrenamiento de cada pliegue, para evitar la \glslink{fuga}{fuga de información} \citep{kapoor2023}. La Tabla~\ref{tab:hiperparametros} resume los valores probados y los elegidos.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Hiperparámetros de los Modelos de Comparación}
+\label{tab:hiperparametros}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{3.6cm} L{3.4cm} L{3.4cm} L{4.6cm}@{}}
+\toprule
+\textbf{Modelo} & \textbf{Hiperparámetro} & \textbf{Valores probados} & \textbf{Elegido (sin / ponderación / SMOTE)} \\
+\midrule
+Regresión logística & $C$ & 0,1; 1; 10 & 1 / 0,1 / 1 \\
+SVM lineal & $C$ & 0,01; 0,1; 1 & 0,1 / 0,1 / 0,1 \\
+Naïve Bayes multinomial & $\alpha$ & 0,1; 0,5; 1 & 0,1 / 0,1 / 0,1 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} La ponderación de clases usa pesos inversos a la frecuencia (Ecuación~\ref{eq:pesos}); en Naïve Bayes se aplica como peso de cada relato. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Ajuste fino de BETO}
+\acrshort{beto} se ajustó para la clasificación binaria con una capa lineal sobre la representación del \textit{token} [CLS] (Ecuación~\ref{eq:cls}), en dos configuraciones: sin tratamiento del desbalance y con ponderación de clases en la función de pérdida (Ecuación~\ref{eq:pesos}). La tasa de aprendizaje, las épocas y el tamaño de lote son una de las combinaciones de la grilla de los autores de \acrshort{beto}, y el decaimiento de los pesos de 0,01 y el calentamiento del 10\,\% de los pasos son los que ellos usaron \citep{canete2023}. La longitud máxima de 256 subpalabras se fijó según el análisis exploratorio, y el lote de 16 se formó con acumulación de gradientes para caber en la memoria de la \acrshort{gpu} (Tabla~\ref{tab:beto_config}). Los lotes se formaron con relatos de longitud parecida para reducir el relleno y acelerar el entrenamiento.
+
+Con el \glslink{corpus}{corpus} simulado no se hizo la búsqueda de hiperparámetros de \acrshort{beto} prevista en el Capítulo~III ni la repetición con cinco semillas. Cada ajuste con los 40\,000 relatos de entrenamiento de un pliegue tomó unos 18 minutos, de modo que la grilla completa, con 18 combinaciones, dos tratamientos y cinco pliegues, habría requerido más de 50 horas de \acrshort{gpu}. Se usó una sola combinación de la grilla: tasa de $2 \times 10^{-5}$, 2 épocas y lote de 16. Con los 400 a 600 relatos reales, cada ajuste tomará menos de un minuto y la grilla completa, con las cinco semillas, podrá ejecutarse en pocas horas.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Configuración del Ajuste Fino de BETO}
+\label{tab:beto_config}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{6.0cm} L{9.0cm}@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\
+\midrule
+Modelo base & \texttt{dccuchile/bert-base-spanish-wwm-cased} \\
+Entrada & Columna \texttt{texto}, hasta 256 subpalabras \\
+Tasa de aprendizaje & $2 \times 10^{-5}$ con optimizador AdamW \\
+Épocas & 2 \\
+Tamaño de lote & 16 (8 relatos con acumulación de 2 pasos) \\
+Calentamiento de la tasa & 10\,\% de los pasos, luego decaimiento lineal \\
+Decaimiento de los pesos & 0,01 \\
+Precisión numérica & Media precisión (FP16) en la RTX 3050; FP32 en la Quadro P2000 \\
+Configuraciones & Sin tratamiento y con ponderación de clases \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Validación cruzada y selección de la configuración}
+Cada una de las 11 configuraciones entrenables y las tres líneas base se evaluaron en los cinco pliegues, según el Algoritmo~\ref{alg:entrenamiento}. La Tabla~\ref{tab:cv} y la Figura~\ref{fig:cv} muestran el resultado.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Resultados de la Validación Cruzada de Cinco Pliegues}
+\label{tab:cv}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{4.6cm} r r r r r@{}}
+\toprule
+\textbf{Configuración} & \textbf{Macro F1} & \textbf{DE} & \textbf{F1 (acoso)} & \textbf{Exhaustividad} & \textbf{Precisión} \\
+\midrule
+SVM con ponderación & 0,9681 & 0,0020 & 0,9617 & 0,9801 & 0,9440 \\
+RL con ponderación & 0,9678 & 0,0019 & 0,9612 & 0,9723 & 0,9504 \\
+SVM sin tratamiento & 0,9678 & 0,0009 & 0,9609 & 0,9602 & 0,9615 \\
+RL con SMOTE & 0,9678 & 0,0017 & 0,9612 & 0,9747 & 0,9480 \\
+SVM con SMOTE & 0,9677 & 0,0019 & 0,9613 & 0,9813 & 0,9422 \\
+NB con SMOTE & 0,9677 & 0,0017 & 0,9608 & 0,9644 & 0,9574 \\
+RL sin tratamiento & 0,9676 & 0,0013 & 0,9607 & 0,9612 & 0,9602 \\
+\textbf{BETO con ponderación} & \textbf{0,9676} & 0,0020 & 0,9616 & \textbf{0,9987} & 0,9272 \\
+NB con ponderación & 0,9676 & 0,0016 & 0,9607 & 0,9639 & 0,9575 \\
+NB sin tratamiento & 0,9675 & 0,0016 & 0,9606 & 0,9603 & 0,9609 \\
+BETO sin tratamiento & 0,9671 & 0,0030 & 0,9595 & 0,9394 & 0,9810 \\
+\midrule
+Línea base de longitud & 0,7661 & 0,0091 & 0,7202 & 0,7371 & 0,7041 \\
+Línea base léxica & 0,6945 & 0,0049 & 0,5910 & 0,4980 & 0,7269 \\
+Línea base mayoritaria & 0,3779 & 0,0000 & 0,0000 & 0,0000 & 0,0000 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Promedio de los cinco pliegues; DE: desviación estándar del macro F1 entre pliegues; RL: regresión logística; NB: Naïve Bayes multinomial. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[H]
+\caption{Macro F1 de cada Configuración en los Cinco Pliegues}
+\label{fig:cv}
+\centering
+\includegraphics[width=\textwidth]{imagenes/cap4/fig4_validacion_cruzada.pdf}
+
+\raggedright\textit{Nota.} a) Todas las configuraciones; cada punto es un pliegue y la barra negra, la desviación estándar. b) Detalle de los modelos entrenados, con el eje horizontal ampliado. Rojo: \acrshort{beto}; azul: modelos clásicos; gris: líneas base. Elaboración propia.
+\end{figure}
+
+Todos los modelos entrenados quedan entre 0,9671 y 0,9681 de macro F1. Sus diferencias, de 0,0010 como máximo, no superan la variación entre pliegues (desviación estándar de 0,0009 a 0,0030), de modo que en la práctica están empatados. Lo que cambia entre configuraciones es el equilibrio entre precisión y \glslink{exhaustividad}{exhaustividad}: \acrshort{beto} con ponderación detecta el 99,9\,\% de los relatos con acoso a costa de una precisión de 0,927, mientras que sin tratamiento ocurre lo contrario. Las tres líneas base quedan muy por debajo. Según el criterio del diseño, se eligió como $m^{*}$ la configuración de \acrshort{beto} con mayor macro F1 medio: \textbf{\acrshort{beto} con ponderación de clases}.
+
+\section{Fase 3: Validación}
+
+\subsection{Desempeño en la prueba}
+Las 11 configuraciones se reentrenaron con los 50\,000 relatos de modelado y se evaluaron una sola vez en los 114\,244 relatos de prueba. Los intervalos de confianza del 95\,\% se calcularon con 1\,000 remuestreos \textit{bootstrap} pareados \citep{james2023}, tomando el relato como unidad de remuestreo, igual que en la partición. La Tabla~\ref{tab:prueba} y la Figura~\ref{fig:prueba} muestran los resultados.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Desempeño de los Modelos en la Prueba}
+\label{tab:prueba}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{4.3cm} r r r r L{2.5cm}@{}}
+\toprule
+\textbf{Configuración} & \textbf{Precisión} & \textbf{Exhaustividad} & \textbf{F1 (acoso)} & \textbf{Macro F1} & \textbf{IC 95\,\% macro F1} \\
+\midrule
+NB con SMOTE & 0,9562 & 0,9649 & 0,9605 & 0,9674 & [0,966; 0,968] \\
+NB sin tratamiento & 0,9601 & 0,9607 & 0,9604 & 0,9674 & [0,966; 0,968] \\
+NB con ponderación & 0,9561 & 0,9647 & 0,9604 & 0,9673 & [0,966; 0,968] \\
+SVM con SMOTE & 0,9402 & 0,9822 & 0,9608 & 0,9672 & [0,966; 0,968] \\
+RL sin tratamiento & 0,9594 & 0,9608 & 0,9601 & 0,9671 & [0,966; 0,968] \\
+SVM sin tratamiento & 0,9606 & 0,9595 & 0,9600 & 0,9671 & [0,966; 0,968] \\
+SVM con ponderación & 0,9401 & 0,9819 & 0,9605 & 0,9670 & [0,966; 0,968] \\
+RL con SMOTE & 0,9462 & 0,9749 & 0,9603 & 0,9670 & [0,966; 0,968] \\
+\textbf{BETO con ponderación ($m^{*}$)} & 0,9255 & \textbf{0,9990} & 0,9608 & 0,9669 & [0,966; 0,968] \\
+BETO sin tratamiento & 0,9798 & 0,9395 & 0,9593 & 0,9669 & [0,966; 0,968] \\
+RL con ponderación & 0,9485 & 0,9715 & 0,9599 & 0,9667 & [0,966; 0,968] \\
+\midrule
+Línea base de longitud & 0,6990 & 0,7306 & 0,7145 & 0,7615 & [0,759; 0,764] \\
+Línea base léxica & 0,7206 & 0,4916 & 0,5845 & 0,6898 & [0,687; 0,693] \\
+Línea base mayoritaria & 0,0000 & 0,0000 & 0,0000 & 0,3779 & [0,377; 0,379] \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} 114\,244 relatos de prueba, 44\,852 de ellos con acoso. \acrshort{ic}: intervalo de confianza \textit{bootstrap} con 1\,000 remuestreos. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[H]
+\caption{Macro F1 y Exhaustividad de los Modelos en la Prueba}
+\label{fig:prueba}
+\centering
+\includegraphics[width=\textwidth]{imagenes/cap4/fig4_resultados_prueba.pdf}
+
+\raggedright\textit{Nota.} a) Macro F1. b) \glslink{exhaustividad}{Exhaustividad} de la clase con acoso. Rojo: \acrshort{beto}; azul: modelos clásicos; gris: líneas base. Las barras de error son los intervalos de confianza del 95\,\% obtenidos por \textit{bootstrap}. Elaboración propia.
+\end{figure}
+
+La prueba confirma lo observado en la validación. Todas las configuraciones obtienen un macro F1 de 0,967, con intervalos que se superponen por completo. La diferencia está en la \glslink{exhaustividad}{exhaustividad}: \acrshort{beto} con ponderación detecta el 99,9\,\% de los relatos con acoso, frente al 94,0\,\% sin tratamiento y al 96,0--98,2\,\% de los modelos clásicos. Las matrices de confusión (Figura~\ref{fig:confusion}) muestran el costo de esa exhaustividad. $m^{*}$ deja sin detectar solo 45 relatos con acoso, pero marca como acoso 3\,607 relatos que no lo son. El mejor modelo clásico, Naïve Bayes con \acrshort{smote}, reparte sus errores de forma más equilibrada (1\,574 falsos negativos y 1\,982 falsos positivos).
+
+\begin{figure}[H]
+\caption{Matrices de Confusión en la Prueba}
+\label{fig:confusion}
+\centering
+\includegraphics[width=0.75\textwidth]{imagenes/cap4/fig4_matrices_confusion.pdf}
+
+\raggedright\textit{Nota.} a) Modelo elegido $m^{*}$. b) Mejor modelo clásico en la prueba. c) Línea base léxica. d) Línea base de longitud. Filas: clase real; columnas: clase predicha; 0: sin acoso; 1: con acoso. Elaboración propia.
+\end{figure}
+
+Las curvas de precisión y exhaustividad (Figura~\ref{fig:curvas_pr}) de las dos configuraciones de \acrshort{beto} y de Naïve Bayes con \acrshort{smote} son prácticamente idénticas, con una precisión media de 0,997 en los tres casos. Los modelos ordenan los relatos casi de la misma manera y solo difieren en el punto de corte que eligen. Que modelos tan distintos se detengan en el mismo techo indica que el error restante, alrededor del 3\,\%, no depende del modelo, sino de los datos.
+
+\begin{figure}[H]
+\caption{Curvas de Precisión y Exhaustividad en la Prueba}
+\label{fig:curvas_pr}
+\centering
+\includegraphics[width=0.7\textwidth]{imagenes/cap4/fig4_curvas_pr.pdf}
+
+\raggedright\textit{Nota.} AP: precisión media (área bajo la curva). Elaboración propia.
+\end{figure}
+
+\subsection{Contraste de las hipótesis}
+Las hipótesis se contrastaron con los criterios de la Tabla~\ref{tab:hipotesis}: prueba de McNemar (Ecuación~\ref{eq:mcnemar}) sobre las predicciones pareadas, intervalos \textit{bootstrap} de la diferencia y ajuste de Holm para las comparaciones múltiples. La Tabla~\ref{tab:comparaciones} compara $m^{*}$ con cada uno de los demás modelos, y la Tabla~\ref{tab:decision_hipotesis} resume la decisión sobre cada hipótesis. La versión $5 \times 2$ de McNemar prevista en el diseño no fue necesaria aquí: con 114\,244 relatos de prueba, la prueba de McNemar ordinaria ya tiene potencia suficiente. Se aplicará con los relatos reales, cuya prueba tendrá unos 100 relatos.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Comparación Pareada de BETO con Ponderación frente a los Demás Modelos}
+\label{tab:comparaciones}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{4.0cm} r l r r r@{}}
+\toprule
+\textbf{$m^{*}$ frente a} & \textbf{$\Delta$ macro F1} & \textbf{IC 95\,\% de $\Delta$} & \textbf{$b$} & \textbf{$c$} & \textbf{$p$ Holm} \\
+\midrule
+NB con SMOTE & $-$0,0005 & [$-$0,0016; +0,0005] & 1\,567 & 1\,663 & 0,946 \\
+NB sin tratamiento & $-$0,0005 & [$-$0,0017; +0,0006] & 1\,750 & 1\,851 & 0,946 \\
+NB con ponderación & $-$0,0004 & [$-$0,0015; +0,0006] & 1\,573 & 1\,657 & 1,000 \\
+SVM con SMOTE & $-$0,0003 & [$-$0,0011; +0,0005] & 827 & 880 & 1,000 \\
+RL sin tratamiento & $-$0,0002 & [$-$0,0013; +0,0009] & 1\,751 & 1\,820 & 1,000 \\
+SVM sin tratamiento & $-$0,0002 & [$-$0,0014; +0,0009] & 1\,805 & 1\,875 & 1,000 \\
+SVM con ponderación & $-$0,0001 & [$-$0,0009; +0,0007] & 836 & 869 & 1,000 \\
+RL con SMOTE & $-$0,0001 & [$-$0,0010; +0,0008] & 1\,142 & 1\,183 & 1,000 \\
+BETO sin tratamiento & +0,0000 & [$-$0,0013; +0,0014] & 2\,677 & 2\,749 & 1,000 \\
+RL con ponderación & +0,0002 & [$-$0,0008; +0,0011] & 1\,291 & 1\,299 & 1,000 \\
+\midrule
+Línea base de longitud & +0,2055 & [+0,2028; +0,2082] & 25\,562 & 3\,020 & $<$ 0,001 \\
+Línea base léxica & +0,2771 & [+0,2739; +0,2801] & 31\,271 & 3\,572 & $<$ 0,001 \\
+Línea base mayoritaria & +0,5890 & [+0,5875; +0,5906] & 44\,807 & 3\,607 & $<$ 0,001 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} $b$: relatos que $m^{*}$ clasifica bien y el otro modelo mal; $c$: el caso inverso. $\Delta$ positivo favorece a $m^{*}$. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Decisión sobre las Hipótesis de la Investigación}
+\label{tab:decision_hipotesis}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{1.7cm} L{5.0cm} L{5.2cm} L{3.1cm}@{}}
+\toprule
+\textbf{Hipótesis} & \textbf{Indicador} & \textbf{Resultado} & \textbf{Decisión} \\
+\midrule
+General & $\Delta$ macro F1 ($m^{*}$ $-$ léxica) & +0,2771; IC [+0,274; +0,280]; $p < 0{,}001$ & Se rechaza $H_0$ \\
+HE1 & Kappa de Cohen entre anotadores & Una sola etiqueta por relato & No contrastable \\
+HE2 & $\Delta$ exhaustividad de BETO (ponderación $-$ sin tratamiento) & +0,0595; IC [+0,057; +0,062]; $p < 0{,}001$ & Se acepta \\
+HE3 & Exhaustividad de $m^{*}$ y de la línea léxica (global / sin términos explícitos) & 0,999 frente a 0,492 / 0,998 frente a 0,000; $p < 0{,}001$ & Se acepta \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Decisiones obtenidas con el \glslink{corpus}{corpus} simulado; deberán confirmarse con los relatos reales. Valores $p$ de McNemar ajustados con el método de Holm. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\nivelcuatro{Hipótesis general} $m^{*}$ supera a la \glslink{lineabaselexica}{línea base léxica} en 0,277 de macro F1, con un intervalo que no contiene el cero y $p < 0{,}001$; por tanto, se rechaza $H_0$ (Ecuación~\ref{eq:hipotesis}). También supera ampliamente a las líneas base de longitud y mayoritaria. Frente a los modelos clásicos, en cambio, la diferencia es nula: todos los intervalos contienen el cero y los valores $p$ ajustados son de 0,9 o más. \acrshort{beto} es claramente mejor que las reglas simples, pero no mejor que \acrshort{tfidf} con un clasificador lineal en este \glslink{corpus}{corpus}.
+
+\nivelcuatro{HE1} No puede contrastarse porque el formulario contiene una sola etiqueta por relato, sin las anotaciones independientes necesarias para calcular el kappa de Cohen.
+
+\nivelcuatro{HE2} La ponderación de clases aumenta la \glslink{exhaustividad}{exhaustividad} de \acrshort{beto} de 0,940 a 0,999, una diferencia de 6,0 puntos cuyo intervalo no contiene el cero, por lo que se acepta la hipótesis. El macro F1 no cambia, porque la ponderación solo traslada errores de falsos negativos a falsos positivos. En un sistema de apoyo a la revisión, donde no detectar un caso real es más grave que revisar uno de más, este intercambio es conveniente.
+
+\nivelcuatro{HE3} $m^{*}$ detecta el 99,9\,\% de los relatos con acoso, frente al 49,2\,\% de la línea léxica, y el 99,8\,\% de los relatos con acoso que no contienen términos explícitos. Se acepta la hipótesis. Conviene precisar que la línea léxica obtiene 0\,\% en este último grupo por construcción, ya que esos relatos se definen por no contener los términos de su lista. El resultado informativo es que \acrshort{beto} mantiene casi la misma exhaustividad con y sin vocabulario explícito. Como la hipótesis también se refiere al macro F1, se calculó como complemento en los 83\,647 relatos de prueba sin términos explícitos, que incluyen ambas clases: $m^{*}$ obtiene 0,948 y la línea léxica 0,421, una diferencia de +0,527 con IC 95\,\% [+0,525; +0,529].
+
+\subsection{Pruebas de robustez}
+Como el análisis exploratorio identificó dos posibles atajos, la longitud y las frases plantilla, se comprobó si los modelos dependen de ellos. También se analizó cómo clasifica $m^{*}$ los relatos ambiguos que quedaron fuera del entrenamiento.
+
+\nivelcuatro{Longitud} La prueba se dividió en cinco franjas de longitud parecida y se calculó el macro F1 dentro de cada una (Tabla~\ref{tab:por_longitud} y Figura~\ref{fig:por_longitud}). Dentro de cada franja, la regla de longitud cae a valores de 0,40 a 0,53, porque deja de servir cuando todos los relatos miden casi lo mismo. \acrshort{beto} y Naïve Bayes, en cambio, mantienen entre 0,88 y 0,99. Los modelos no dependen del atajo de longitud. Su desempeño es algo menor en los relatos más cortos, donde además solo el 7,9\,\% tiene acoso.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Macro F1 en la Prueba por Franja de Longitud}
+\label{tab:por_longitud}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{2.8cm} r r r r r r@{}}
+\toprule
+\textbf{Palabras} & \textbf{Relatos} & \textbf{\% acoso} & \textbf{$m^{*}$} & \textbf{NB con SMOTE} & \textbf{Léxica} & \textbf{Longitud} \\
+\midrule
+30 a 41 & 25\,129 & 7,9 & 0,897 & 0,880 & 0,624 & 0,479 \\
+42 a 45 & 24\,313 & 18,0 & 0,917 & 0,911 & 0,645 & 0,451 \\
+46 a 50 & 21\,272 & 34,4 & 0,952 & 0,953 & 0,688 & 0,531 \\
+51 a 60 & 21\,959 & 67,7 & 0,988 & 0,988 & 0,606 & 0,404 \\
+61 a 159 & 21\,571 & 75,7 & 0,983 & 0,984 & 0,568 & 0,431 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Franjas definidas por los quintiles del número de palabras en la prueba. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[H]
+\caption{Macro F1 dentro de Franjas de Longitud Parecida}
+\label{fig:por_longitud}
+\centering
+\includegraphics[width=0.9\textwidth]{imagenes/cap4/fig4_por_longitud.pdf}
+
+\raggedright\textit{Nota.} Las líneas discontinuas son las líneas base léxica y de longitud. Elaboración propia.
+\end{figure}
+
+\nivelcuatro{Frases plantilla} Se prepararon dos versiones de la prueba: una sin las frases plantilla de la clase sin acoso (40\,453 relatos modificados) y otra sin las de ambas clases (55\,909). Cada texto modificado se volvió a procesar con la misma función de limpieza. La Tabla~\ref{tab:robustez} muestra que el macro F1 de los modelos casi no cambia, con caídas de 0,0007 como máximo, y que el de \acrshort{beto} cambia 0,0001 como máximo. Los modelos se apoyan en el núcleo narrativo del relato y no en las fórmulas de cierre. Como contraste, la regla de longitud sube a 0,801 al quitar las plantillas de la clase sin acoso, lo que muestra que esas frases alargaban artificialmente los relatos negativos.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Macro F1 en la Prueba sin las Frases Plantilla}
+\label{tab:robustez}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{5.2cm} >{\raggedleft\arraybackslash}p{2.4cm} >{\raggedleft\arraybackslash}p{3.4cm} >{\raggedleft\arraybackslash}p{3.4cm}@{}}
+\toprule
+\textbf{Configuración} & \textbf{Original} & \textbf{a) Sin plantillas de la clase 0} & \textbf{b) Sin plantillas de ambas clases} \\
+\midrule
+BETO con ponderación ($m^{*}$) & 0,9669 & 0,9669 & 0,9669 \\
+BETO sin tratamiento & 0,9669 & 0,9668 & 0,9668 \\
+SVM sin tratamiento & 0,9671 & 0,9671 & 0,9672 \\
+RL sin tratamiento & 0,9671 & 0,9671 & 0,9670 \\
+NB con SMOTE & 0,9674 & 0,9669 & 0,9668 \\
+SVM con ponderación & 0,9670 & 0,9665 & 0,9664 \\
+RL con ponderación & 0,9667 & 0,9663 & 0,9662 \\
+\midrule
+Línea base de longitud & 0,7615 & 0,8012 & 0,7362 \\
+Línea base léxica & 0,6898 & 0,6898 & 0,6898 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Se muestran las dos configuraciones de \acrshort{beto}, las de regresión logística y \acrshort{svm} sin tratamiento y con ponderación, y Naïve Bayes con \acrshort{smote}, el mejor modelo clásico en la prueba. Las cuatro configuraciones clásicas restantes caen entre 0,0004 y 0,0007. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\nivelcuatro{Relatos ambiguos} Se aplicó $m^{*}$ a una muestra de 5\,000 relatos marcados como «Información insuficiente». Su confianza media, entendida como la probabilidad de la clase elegida, es de 0,58, frente a 0,97 en la prueba, y el 98,4\,\% de los relatos ambiguos recibe una confianza menor de 0,8, frente al 6,2\,\% de la prueba (Figura~\ref{fig:ambiguos}). El 70\,\% de las probabilidades de los ambiguos está entre 0,5 y 0,6. El modelo refleja su incertidumbre en lugar de forzar una decisión segura, lo que permite derivar a revisión humana los relatos con probabilidad intermedia.
+
+\begin{figure}[H]
+\caption{Probabilidad de Acoso Asignada por BETO a los Relatos de Prueba y a los Ambiguos}
+\label{fig:ambiguos}
+\centering
+\includegraphics[width=0.85\textwidth]{imagenes/cap4/fig4_ambiguos.pdf}
+
+\raggedright\textit{Nota.} El eje vertical está en escala logarítmica. Elaboración propia.
+\end{figure}
+
+\subsection{Análisis de errores}
+$m^{*}$ deja sin detectar 45 relatos con acoso (0,10\,\%) y marca como acoso 3\,607 relatos que no lo son (5,2\,\% de los relatos sin acoso). La Tabla~\ref{tab:errores} muestra que los falsos positivos se concentran en los relatos sin términos explícitos y en los que contienen frases plantilla de la clase con acoso.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Errores de BETO con Ponderación según el Tipo de Relato}
+\label{tab:errores}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{5.6cm} r r r r@{}}
+\toprule
+\textbf{Grupo} & \textbf{Relatos} & \textbf{\% error} & \textbf{\% FN} & \textbf{\% FP} \\
+\midrule
+Con términos explícitos & 30\,597 & 0,11 & 0,00 & 0,41 \\
+Sin términos explícitos & 83\,647 & 4,32 & 0,20 & 5,87 \\
+\midrule
+Con plantilla de la clase 0 & 40\,431 & 2,04 & 1,73 & 2,05 \\
+Con plantilla de la clase 1 & 15\,425 & 2,35 & 0,03 & 98,90 \\
+Sin plantilla & 58\,388 & 4,22 & 0,10 & 8,30 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} \% FN: falsos negativos sobre los relatos con acoso del grupo; \% FP: falsos positivos sobre los relatos sin acoso del grupo. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+La lectura de los errores con mayor confianza aclara su origen. Narraciones casi idénticas, como «me pasó algo feo con un profesor pero prefiero no dar detalles, solo quería decir que no me sentí bien» o «un profesor me invitó un café para hablar de mi nota, fui y no pasó nada pero me sentí rara», aparecen etiquetadas como acoso en unos relatos y como no acoso en otros. Entre los falsos negativos predominan relatos como «un compañero siempre me abraza aunque no me gusta mucho, pero creo que es su forma de ser», que describen situaciones de la zona gris. Cuando la frase plantilla «le dije que pare y se rio, como si fuera broma» aparece en un relato etiquetado sin acoso, el modelo lo clasifica como acoso en el 98,9\,\% de los casos. Además, el 54\,\% de los errores de $m^{*}$ los comete también Naïve Bayes con \acrshort{smote}.
+
+En conjunto, estos resultados indican que el techo común de alrededor de 0,967 se debe sobre todo a la inconsistencia de las etiquetas en situaciones ambiguas, que ningún modelo puede resolver a partir del texto, y no a una limitación de \acrshort{beto}. En el \glslink{corpus}{corpus} simulado esa inconsistencia forma parte de la simulación. Con los relatos reales, el techo dependerá de la calidad de la anotación, y este análisis de errores permitirá detectar los casos que conviene revisar.
+
+\subsection{Costo computacional}
+La Tabla~\ref{tab:costo} compara el tiempo de entrenamiento y de predicción. Con el mismo macro F1, los modelos clásicos se entrenan entre 70 y 80 veces más rápido y no requieren \acrshort{gpu}. La ventaja práctica de $m^{*}$ es su exhaustividad del 99,9\,\%, superior al 98,2\,\% del mejor modelo clásico en esa métrica, y una probabilidad que refleja la incertidumbre en los relatos ambiguos. El empate coincide con lo que encontraron \citet{kharitonova2025} en diálogos en español: \acrshort{beto} obtuvo el mayor F1, pero la prueba de McNemar no encontró diferencias significativas frente a la regresión logística ni frente al modelo de n-gramas. Las causas probables son distintas: los autores lo atribuyen al tamaño moderado de sus datos, mientras que aquí, con 114\,244 relatos de prueba, el empate se explica por el techo común que imponen las etiquetas inconsistentes. En ambos casos, la ventaja de \acrshort{beto} no se puede dar por supuesta y debe comprobarse con los datos de cada tarea.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Costo Computacional de los Modelos}
+\label{tab:costo}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{4.4cm} L{3.4cm} r r@{}}
+\toprule
+\textbf{Modelo} & \textbf{Hardware} & \textbf{Entrenamiento} & \textbf{Predicción de la prueba} \\
+\midrule
+BETO (cada configuración) & GPU RTX 3050 & 22 min & 3,6 min (527 relatos/s) \\
+Modelos clásicos TF-IDF & CPU & 16--19 s & $<$ 0,1 s \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Entrenamiento con 50\,000 relatos; predicción de 114\,244 relatos. El tiempo de los modelos clásicos incluye la representación \acrshort{tfidf} y \acrshort{smote}. La validación cruzada completa de \acrshort{beto} (dos configuraciones por cinco pliegues) tomó unas 3 horas. Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Reproducibilidad}
+Como prevé el Capítulo~III, todo el procedimiento se volvió a ejecutar desde cero, desde la limpieza hasta los cuadernos. La limpieza, la eliminación de casi duplicados, la partición, las líneas base y los nueve modelos clásicos produjeron exactamente los mismos resultados. En \acrshort{beto}, el cálculo en \acrshort{gpu} no es idéntico entre ejecuciones: el macro F1 en la prueba cambió como máximo 0,0001, y la precisión y la \glslink{exhaustividad}{exhaustividad} de la configuración sin tratamiento, hasta 0,006. La configuración elegida y las decisiones sobre las hipótesis no cambiaron. Las cifras de este capítulo corresponden a la segunda ejecución.
+
+\section{Síntesis de la Experimentación}
+Los resultados de las tres fases con el \glslink{corpus}{corpus} simulado permiten extraer las siguientes conclusiones:
+\begin{itemize}
+    \item El procedimiento completo funciona de principio a fin y puede repetirse con los relatos reales. Con ellos ya no hará falta la submuestra de modelado, y se añadirán la búsqueda de hiperparámetros de \acrshort{beto}, las cinco semillas y la prueba de McNemar $5 \times 2$, que con el \glslink{corpus}{corpus} simulado no eran viables o no eran necesarias.
+    \item La limpieza redujo el formulario de 1\,070\,832 respuestas a 571\,217 relatos anonimizados, con cada exclusión documentada. La eliminación de casi duplicados fue decisiva para que la prueba mida generalización y no memoria.
+    \item \acrshort{beto} con ponderación de clases clasifica los relatos simulados con un macro F1 de 0,967 y detecta el 99,9\,\% de los casos de acoso. Supera ampliamente a las líneas base léxica, de longitud y mayoritaria, por lo que se rechaza la hipótesis nula general.
+    \item \acrshort{beto} no supera a los modelos clásicos con \acrshort{tfidf}: las 11 configuraciones empatan estadísticamente, y los clásicos tienen un costo computacional mucho menor.
+    \item La ponderación de clases aumenta la exhaustividad de \acrshort{beto} sin reducir el macro F1 (HE2 aceptada), y \acrshort{beto} detecta el acoso aunque el relato no contenga términos sexuales explícitos (HE3 aceptada).
+    \item El desempeño no depende de los atajos de longitud ni de las frases plantilla identificados en el análisis exploratorio.
+    \item El techo común de los modelos proviene de etiquetas inconsistentes en situaciones casi idénticas. Para mejorar se necesitaría una anotación más consistente, con doble anotación independiente, que además permitiría contrastar HE1, que no fue contrastable con los datos disponibles.
+    \item El prototipo descrito en el Capítulo~III no se construyó con el \glslink{corpus}{corpus} simulado. Se implementará con el modelo entrenado con los relatos reales, y la verificación de sus requisitos completará la Fase~3.
+    \item Estos valores describen el \glslink{corpus}{corpus} simulado, cuyos relatos se construyen a partir de situaciones y frases que se repiten. Con relatos reales, más variados y menos numerosos, es esperable un desempeño menor y una diferencia distinta entre \acrshort{beto} y los modelos clásicos. Las hipótesis deberán contrastarse de nuevo, con el mismo procedimiento, una vez concluida la recolección.
+\end{itemize}

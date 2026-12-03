@@ -1,0 +1,10 @@
+{
+  "config": "ponderacion",
+  "pliegue": 1,
+  "segundos_entrenamiento": 1054.0439643859863,
+  "precision": 0.9294006159677801,
+  "exhaustividad": 0.9992358634742741,
+  "f1_pos": 0.9630538848655947,
+  "macro_f1": 0.9688297349747699,
+  "exactitud": 0.9699
+}

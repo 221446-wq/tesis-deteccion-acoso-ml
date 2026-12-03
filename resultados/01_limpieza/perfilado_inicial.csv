@@ -1,0 +1,11 @@
+variable,tipo,nulos,pct_nulos,valores_distintos
+fecha,Fecha y hora,0,0.0,-
+consentimiento,Categórica,0,0.0,2
+mayor_edad,Categórica,25000,2.3,2
+matriculado,Categórica,37500,3.5,2
+area,Categórica,176553,16.5,7
+semestre,Categórica,176169,16.5,4
+texto,Texto libre,54166,5.1,-
+clave_retiro,Texto corto (sensible),715464,66.8,-
+etiqueta_texto,Categórica (variable objetivo),54166,5.1,3
+etiqueta,Binaria (variable objetivo),108964,10.2,2

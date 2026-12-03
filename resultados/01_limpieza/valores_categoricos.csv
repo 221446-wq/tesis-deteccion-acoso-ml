@@ -1,0 +1,29 @@
+variable,valor,frecuencia
+consentimiento,Acepto,1045832
+consentimiento,No acepto,25000
+mayor_edad,Sí,1033332
+mayor_edad,(vacío),25000
+mayor_edad,No,12500
+matriculado,Sí,1016666
+matriculado,(vacío),37500
+matriculado,No,16666
+area,Ingenierías,267773
+area,(vacío),176553
+area,Sociales y humanidades,134936
+area,Salud,134251
+area,Empresariales,107217
+area,Prefiero no responder,89853
+area,Educación,88708
+area,Ciencias básicas,71541
+semestre,7.º a 10.º o más,268872
+semestre,1.º a 3.º,268431
+semestre,4.º a 6.º,267835
+semestre,(vacío),176169
+semestre,Prefiero no responder,89525
+etiqueta_texto,Sin acoso sexual,608520
+etiqueta_texto,Con acoso sexual,353348
+etiqueta_texto,Información insuficiente,54798
+etiqueta_texto,(vacío),54166
+etiqueta,0,608520
+etiqueta,1,353348
+etiqueta,(vacío),108964

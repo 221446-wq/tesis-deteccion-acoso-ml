@@ -1,0 +1,486 @@
+% *******************************************************
+% **            CAPÍTULO II: MARCO TEÓRICO              **
+% *******************************************************
+\chapter{Marco Teórico}
+
+\section{Antecedentes}
+Se revisaron estudios que usan técnicas computacionales para analizar o clasificar textos sobre acoso, sexismo y violencia sexual, en inglés y en español; revisiones sobre cómo se mide este fenómeno, y trabajos sobre acoso sexual en universidades. Se priorizaron publicaciones de los últimos cinco años. La Tabla~\ref{tab:antecedentes} resume los más cercanos a esta investigación.
+
+% Tabla en página horizontal (apaisada) por su ancho
+\begin{landscape}
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Resumen de los Antecedentes Más Cercanos}
+\label{tab:antecedentes}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{2.9cm} L{3.1cm} L{3.1cm} L{3.0cm} L{2.6cm} L{3.1cm} L{3.4cm}@{}}
+\toprule
+\textbf{Autor y año} & \textbf{Objetivo} & \textbf{Método} & \textbf{Datos} & \textbf{Métricas} & \textbf{Resultados} & \textbf{Limitaciones} \\
+\midrule
+\citet{gorissen2023} & Identificar revelaciones de victimización sexual en línea & Clasificación binaria supervisada & 599\,591 mensajes públicos en neerlandés & Kappa; revisión de falsos negativos & 2927 revelaciones; $\kappa = 0{,}878$ & Victimización sexual en general; detalles del modelo en material suplementario \\
+\citet{wijaya2022} & Clasificar el tipo de acoso & \acrshort{tfidf}, Naïve Bayes, \acrshort{knn} y \acrshort{smote} & 2053 relatos en inglés del sitio theprofessorisin.com & AUC, precisión, \glslink{exhaustividad}{exhaustividad}, F1 & AUC de 0,95 con Naïve Bayes & Clasifica tipos, no presencia de acoso; \acrshort{smote} antes de separar la prueba \\
+\citet{mohammadi2024} & Detectar sexismo con explicaciones & \acrshort{bert}, \acrshort{cnn} y \acrshort{shap} & 14\,000 publicaciones en inglés & Exactitud, precisión, \glslink{exhaustividad}{exhaustividad}, F1 & F1 de 0,76 & Sexismo, no acoso; la exhaustividad coincide con la exactitud, señal de métricas ponderadas \\
+\citet{kharitonova2025} & Detectar racismo y sexismo en diálogos en español & Regresión logística, n-gramas y \acrshort{beto}; McNemar & Unos 1000 diálogos de tres turnos por categoría, de un foro en español & Precisión, \glslink{exhaustividad}{exhaustividad}, F1, ROC-AUC & \acrshort{beto}: ROC-AUC de 0,87 en sexismo y 0,94 en racismo; diferencias no significativas & Evaluación con unos 200 diálogos; $\kappa = 0{,}55$ en sexismo; no trata acoso sexual \\
+\citet{escobar2022} & Analizar los testimonios de \#Cuéntalo & Clasificación supervisada por frecuencia de palabras (WordStat) y \acrshort{lda} & 52\,411 tuits originales con la etiqueta \#Cuéntalo & No reportadas & 32\,\% de mensajes con agresiones sexuales & Tuits breves; no reporta la precisión del clasificador \\
+\citet{imbaquinga2025} & Detectar cibergrooming y cibersexting & MiniLM, \acrshort{smote} y LightGBM; prototipo web & 1,37 millones de mensajes de chat en inglés & Exactitud, precisión, \glslink{exhaustividad}{exhaustividad}, F1 macro & F1 macro de 96,16\,\% & Corpus en inglés; etiqueta según el autor del mensaje, no su contenido \\
+\citet{gutierrez2022} & Medir la prevalencia del hostigamiento sexual & Encuesta transversal & 151 estudiantes de la \acrshort{unsaac} & Proporciones & 77,5\,\% de prevalencia; menos del 1\,\% denunció & Muestra pequeña de voluntarios en la \acrshort{unsaac}; no analiza textos \\
+\citet{aguirre2022} & Detectar ciberacoso en Twitter & Clasificación binaria con \acrshort{bert} & Publicaciones de Twitter & No reportadas en el texto & Gráficos del entrenamiento & Sin conjunto de prueba independiente \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\scriptsize
+\item \textit{Nota.} Elaboración propia a partir de los estudios citados.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\end{landscape}
+
+\subsection{Antecedentes internacionales}
+
+\nivelcuatro{Antecedente 1}
+\begin{hangparas}{1.27cm}{1}
+Gorissen, M., van den Berg, C. J. W., Ruiter, S., y Bijleveld, C. C. J. H. (2023). Sharing unwanted sexual experiences online: A cross-platform analysis of disclosures before, during and after the \#MeToo movement. \textit{Computers in Human Behavior}, \textit{144}, Artículo 107724. \url{https://doi.org/10.1016/j.chb.2023.107724}
+\end{hangparas}
+
+\noindent\textbf{Institución:} Vrije Universiteit Amsterdam, Netherlands Institute for the Study of Crime and Law Enforcement y Utrecht University, Países Bajos.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Reunieron 599\,591 mensajes públicos en neerlandés publicados entre 2017 y 2018 y plantearon la identificación de revelaciones de victimización sexual como una clasificación binaria supervisada, con un modelo para Twitter y otro para las demás plataformas.
+	\item Etiquetaron a mano 100\,000 mensajes para el entrenamiento. Un segundo anotador codificó 150 mensajes y el acuerdo alcanzó un kappa de 0,878. Al final identificaron 2927 revelaciones, el 80,4\,\% en Twitter.
+	\item Los mensajes de Twitter fueron los más cortos y con menos información, incluso después de controlar la longitud del texto.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Es el estudio más parecido a esta tesis en lo técnico, porque entrena un modelo que separa textos con y sin una experiencia personal de victimización sexual. También es útil su forma de etiquetar: solo contaban como revelación los relatos de una experiencia propia, escritos por la víctima con sus palabras; las noticias, los recuerdos de experiencias ajenas, los mensajes con solo una etiqueta y los que no daban contexto suficiente se codificaron como negativos. Sin embargo, trabaja con publicaciones públicas en neerlandés, tomadas sin consentimiento de sus autores, y su tema es la victimización sexual en general. De este estudio se toma el criterio de «información insuficiente» para la guía de anotación.
+
+\nivelcuatro{Antecedente 2}
+\begin{hangparas}{1.27cm}{1}
+Wijaya, I. D., Putrada, A. G., y Oktaria, D. (2022). Overcoming data imbalance problems in sexual harassment classification with SMOTE. \textit{International Journal on Information and Communication Technology}, \textit{8}(1), 20--29. \url{https://doi.org/10.21108/ijoict.v8i1.622}
+\end{hangparas}
+
+\noindent\textbf{Institución:} Telkom University, Indonesia.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Clasificaron 2053 relatos de acoso sexual descargados del sitio theprofessorisin.com en dos tipos: ambiente hostil (1842 relatos, 90\,\%) e intercambio condicionado (211 relatos, 10\,\%), usando \acrshort{tfidf}, \acrshort{smote}, Naïve Bayes y \acrshort{knn}.
+	\item Naïve Bayes superó a \acrshort{knn}, con un AUC de 0,95 frente a 0,92.
+	\item Con \acrshort{smote}, la precisión de la clase minoritaria en Naïve Bayes subió de 74\,\% a 90\,\%.
+\end{itemize}
+
+\noindent\textbf{Comentario:} El estudio respalda el uso de clasificadores clásicos con \acrshort{tfidf} como modelos de comparación y la importancia de tratar el \glslink{desbalance}{desbalance de clases}. Pero su evaluación deja una duda: el diagrama metodológico ubica \acrshort{smote} antes de dividir los datos en entrenamiento y prueba, lo que sugiere que el conjunto de prueba pudo incluir ejemplos sintéticos y que las métricas estarían sobrestimadas. Su matriz de confusión apunta en la misma dirección: la prueba tiene casi tantos aciertos en una clase como en la otra (397 y 411), aunque en los datos originales la clase minoritaria es solo el 10\,\%. En esta tesis, el remuestreo se hará siempre después de separar la prueba y solo con los datos de entrenamiento.
+
+\nivelcuatro{Antecedente 3}
+\begin{hangparas}{1.27cm}{1}
+Mohammadi, H., Giachanou, A., y Bagheri, A. (2024). A transparent pipeline for identifying sexism in social media: Combining explainability with model prediction. \textit{Applied Sciences}, \textit{14}(19), Artículo 8620. \url{https://doi.org/10.3390/app14198620}
+\end{hangparas}
+
+\noindent\textbf{Institución:} Utrecht University, Países Bajos.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Combinaron versiones de \acrshort{bert} con una red convolucional y usaron \acrshort{shap} para mostrar qué palabras pesan más cuando un texto se clasifica como sexista.
+	\item Trabajaron con 14\,000 publicaciones de Gab y Reddit del conjunto \acrshort{edos}, de las cuales el 24\,\% eran sexistas.
+	\item Su mejor modelo alcanzó un F1 de 0,76, por encima de los modelos que lo componen por separado y de la regresión logística.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Aporta dos ideas que esta tesis retoma: comparar un modelo basado en \textit{transformers} con modelos más sencillos sobre los mismos datos y mostrar las palabras que explican cada predicción, algo que tendrá el prototipo. Hay que tener en cuenta que el sexismo no es lo mismo que el acoso sexual. Además, el artículo no indica cómo promedia las métricas entre clases, pero en todos los modelos la exhaustividad es idéntica a la exactitud, lo que solo ocurre con un promedio ponderado por el tamaño de cada clase; por eso su F1 no es comparable con un macro F1 y no sirve como meta para esta investigación.
+
+\nivelcuatro{Antecedente 4}
+\begin{hangparas}{1.27cm}{1}
+Kharitonova, K., Pérez-Fernández, D., Gutiérrez-Hernando, J., Gutiérrez-Fandiño, A., Callejas, Z., y Griol, D. (2025). EsCorpiusBias: The contextual annotation and transformer-based detection of racism and sexism in Spanish dialogue. \textit{Future Internet}, \textit{17}(8), Artículo 340. \url{https://doi.org/10.3390/fi17080340}
+\end{hangparas}
+
+\noindent\textbf{Institución:} Universidad de Granada, Universidad Autónoma de Madrid y LHF Labs (Bilbao), España.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Construyeron un \glslink{corpus}{corpus} de unos 1000 diálogos de tres turnos por categoría, tomados del foro español Mediavida y anotados con su contexto para detectar racismo y sexismo. El acuerdo entre anotadores fue moderado en sexismo ($\kappa = 0{,}55$) y sustancial en racismo ($\kappa = 0{,}79$).
+	\item Compararon la regresión logística con \acrshort{tfidf}, un modelo de bolsa de n-gramas y \acrshort{beto}, con y sin el contexto del diálogo. \acrshort{beto} obtuvo el mayor F1 en todas las configuraciones; su mejor ROC-AUC fue de 0,87 en sexismo, con contexto, y de 0,94 en racismo, sin contexto.
+	\item Sin embargo, su propia prueba de McNemar sobre los unos 200 diálogos de desarrollo no encontró diferencias significativas entre \acrshort{beto} y las líneas base ($p > 0{,}20$ en sexismo), y los autores atribuyen esto al tamaño moderado de los datos. También observaron que los modelos dependen mucho de las palabras explícitas.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Es el antecedente más cercano para elegir \acrshort{beto}, porque lo compara con una regresión logística sobre textos en español. Pero también muestra el riesgo de esta comparación: con pocos datos de evaluación, una ventaja en F1 puede no ser estadísticamente significativa. Por eso esta tesis contrasta las diferencias con la prueba de McNemar, la complementa con su versión $5 \times 2$ por bloques y compara con una \glslink{lineabaselexica}{línea base léxica}, que mide justamente cuánto se puede lograr solo con palabras explícitas. Su tema es el sesgo en diálogos en línea y no el acoso sexual, por lo que la ventaja de \acrshort{beto} debe comprobarse con relatos universitarios.
+
+\nivelcuatro{Antecedente 5}
+\begin{hangparas}{1.27cm}{1}
+Hasan, M. T., Hossain, M. A. E., Mukta, M. S. H., Akter, A., Ahmed, M., y Islam, S. (2023). A review on deep-learning-based cyberbullying detection. \textit{Future Internet}, \textit{15}(5), Artículo 179. \url{https://doi.org/10.3390/fi15050179}
+\end{hangparas}
+
+\noindent\textbf{Institución:} United International University (Bangladés) y Edith Cowan University (Australia).
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Revisaron los trabajos de detección de ciberacoso basados en aprendizaje profundo y resumieron los conjuntos de datos, las arquitecturas y las tareas de cada estudio.
+	\item Señalaron, con base en estudios previos, que el aprendizaje profundo supera a los modelos tradicionales de aprendizaje automático cuando hay muchos datos, y que extrae las características del texto de forma automática en lugar de manual.
+	\item Identificaron retos abiertos relacionados con los datos disponibles y con la generalización de los modelos.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Este trabajo justifica comparar un modelo de aprendizaje profundo como \acrshort{beto} con clasificadores tradicionales, y orienta la construcción del \glslink{corpus}{corpus} y el análisis de errores. Su tema es el ciberacoso en general, no el acoso sexual en relatos.
+
+\nivelcuatro{Antecedente 6}
+\begin{hangparas}{1.27cm}{1}
+Dutta, A., Banducci, S., y Camargo, C. Q. (2025). Divided by discipline? A systematic literature review on the quantification of online sexism and misogyny using a semi-automated approach. \textit{Scientometrics}, \textit{130}(9), 4915--4971. \url{https://doi.org/10.1007/s11192-025-05410-2}
+\end{hangparas}
+
+\noindent\textbf{Institución:} University of Exeter, Reino Unido.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Hicieron una revisión sistemática guiada por PRISMA que partió de 1745 registros e incluyó 48 estudios publicados entre 2012 y 2022.
+	\item Encontraron que las ciencias sociales y las ciencias de la computación definen y miden el sexismo de formas distintas.
+	\item En 36 de los estudios revisados los datos estaban en inglés y solo en 7 en español.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Muestra por qué hace falta una definición clara y una guía de anotación antes de entrenar un modelo, y confirma que hay pocos recursos en español.
+
+\nivelcuatro{Antecedente 7}
+\begin{hangparas}{1.27cm}{1}
+Ríos-Albert, E., Cerdán-Torregrosa, A., Espinar-Ruiz, E., Jaskulska, S., Jankowiak, B., Del Piccolo, L., Donisi, V., Dal Maso, F., Avery, S., Sousa, M., Silva, E., Neves, S., Stifter, V., Wallner, M., y Vives-Cases, C. (2026). «Sexual harassment definitely involves a hierarchical transgression»: Key informants' discourses on sexual harassment in European universities. \textit{PLOS ONE}, \textit{21}(8), Artículo e0355556. \url{https://doi.org/10.1371/journal.pone.0355556}
+\end{hangparas}
+
+\noindent\textbf{Institución:} Universidad de Alicante (España), junto con otras cinco universidades europeas.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Realizaron 90 entrevistas a representantes estudiantiles, personal y unidades de igualdad de seis universidades europeas.
+	\item Los entrevistados definieron el acoso sexual con cuatro elementos: transgresión de límites, ausencia de consentimiento, desequilibrio de poder e impacto en el bienestar. También describieron «zonas grises» de conductas sutiles que suelen normalizarse.
+	\item Aunque predominó la idea de un agresor con más jerarquía, también se mencionó el acoso entre pares.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Sus cuatro elementos se usan como referencia en la guía de anotación. Como también documenta acoso entre pares, la guía no exigirá que el agresor tenga más jerarquía para etiquetar un relato como acoso.
+
+\nivelcuatro{Antecedente 8}
+\begin{hangparas}{1.27cm}{1}
+Bull, A., y Bradley, A. (2026). Who is experiencing faculty/staff-student sexual misconduct in UK higher education? \textit{Journal of Gender-Based Violence}. Publicación anticipada en línea. \url{https://doi.org/10.1332/23986808Y2025D000000120}
+\end{hangparas}
+
+\noindent\textbf{Institución:} University of York y University of Portsmouth, Reino Unido.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Analizaron una encuesta a 1768 estudiantes del Reino Unido sobre conductas sexuales inapropiadas del personal universitario.
+	\item Adaptaron el \acrshort{seq} para no preguntar si la persona rechazó la conducta, porque una relación de poder puede impedir que alguien se niegue.
+	\item Las mujeres y algunos grupos de estudiantes vivieron más incidentes que el resto.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Respalda una regla importante de la guía de anotación: que la persona no se haya negado no significa que haya consentido.
+
+\nivelcuatro{Antecedente 9}
+\begin{hangparas}{1.27cm}{1}
+Escobar Mercado, M., Gil, E., y Calvo López, C. (2022). Análisis de la dinámica, la estructura y el contenido de los mensajes de Twitter: Violencia sexual en \#Cuéntalo. \textit{EMPIRIA. Revista de Metodología de Ciencias Sociales}, (53), 89--119. \url{https://doi.org/10.5944/empiria.53.2022.32614}
+\end{hangparas}
+
+\noindent\textbf{Institución:} Universidad de Salamanca, España.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Analizaron los mensajes publicados en Twitter con la etiqueta \#Cuéntalo entre el 26 y el 28 de abril de 2018: 491\,258 intervenciones, de las cuales 52\,411 fueron tuits originales.
+	\item Dos codificadores clasificaron a mano una muestra de unos 10\,000 mensajes según tuvieran o no contenido de acoso sexual; con ella obtuvieron un clasificador supervisado basado en la frecuencia de las palabras (WordStat) y lo aplicaron al resto del \glslink{corpus}{corpus}. El 32\,\% de los mensajes describía agresiones, el 56\,\% no y el 12\,\% quedó sin definir.
+	\item Con \acrshort{lda} agruparon los mensajes en 20 temas; los dos más numerosos trataban de los peligros de volver sola a casa (7\,\% de los mensajes) y de escenas vividas en el colegio durante la infancia (casi 5\,\%).
+\end{itemize}
+
+\noindent\textbf{Comentario:} Es un antecedente en español muy cercano a esta tesis, porque separa automáticamente testimonios con y sin agresiones sexuales y demuestra que la tarea es posible en nuestro idioma. Sin embargo, trabaja con tuits breves y públicos, no informa la precisión de su clasificador y no se ocupa del ámbito universitario.
+
+\nivelcuatro{Antecedente 10}
+\begin{hangparas}{1.27cm}{1}
+Imbaquinga Guaña, J. R., y Lara Anago, N. A. (2025). \textit{Modelo para la detección y prevención de cibergrooming y cibersexting utilizando algoritmos de procesamiento de lenguaje natural y técnicas de clasificación en aprendizaje automático} [Tesis de grado, Universidad de las Fuerzas Armadas ESPE]. Repositorio Institucional ESPE. \url{https://repositorio.espe.edu.ec/handle/21000/61636}
+\end{hangparas}
+
+\noindent\textbf{Institución:} Universidad de las Fuerzas Armadas ESPE, Ecuador.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Desarrollaron un modelo para detectar mensajes de cibergrooming y cibersexting dirigidos a niños y adolescentes.
+	\item Usaron el corpus Perverted-Justice, con conversaciones en inglés entre agresores y voluntarios que se hacían pasar por menores, y etiquetaron cada mensaje según su autor: 1 si lo escribió el agresor y 0 si lo escribió el voluntario.
+	\item Representaron los mensajes con all-MiniLM-L6-v2, una versión reducida de \acrshort{bert}, equilibraron las clases con \acrshort{smote} y clasificaron con LightGBM. Obtuvieron una exactitud de 97,24\,\% (que reportan como precisión), una \glslink{exhaustividad}{exhaustividad} macro de 97,09\,\% y un F1 macro de 96,16\,\%.
+	\item Integraron el modelo en un prototipo con una \acrshort{api} en Flask y una interfaz en React, que asigna niveles de alerta según la probabilidad.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Es un antecedente latinoamericano de una carrera de software con una propuesta muy parecida a la de esta tesis: un modelo de lenguaje, un clasificador y un prototipo web. La diferencia está en el fenómeno y en los datos: trata mensajes de acoso hacia menores, en inglés, no relatos de estudiantes universitarios en español. Su evaluación deja además tres lecciones. La etiqueta depende de quién escribe y no de lo que dice, de modo que un saludo del agresor cuenta como grooming. No describe cómo se dividieron los datos, así que no se puede descartar que mensajes de una misma conversación queden a la vez en entrenamiento y prueba, lo que produciría \glslink{fuga}{fuga de información}. Y el umbral de decisión se ajusta sin indicar con qué datos. En esta tesis la etiqueta se asigna por el contenido del relato, los relatos casi idénticos se eliminan antes de dividir y no se ajusta ningún umbral con la prueba.
+
+\nivelcuatro{Antecedente 11}
+\begin{hangparas}{1.27cm}{1}
+Becerra, K., Becerra, J., Cavada, G., y Pantoja, L. (2023). Acoso sexual en estudiantes de la Facultad de Medicina, Universidad de Chile: Un estudio observacional transversal. \textit{Revista Española de Educación Médica}, \textit{4}(2), 44--56. \url{https://doi.org/10.6018/edumed.568921}
+\end{hangparas}
+
+\noindent\textbf{Institución:} Universidad de Chile, Chile.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Encuestaron a 550 estudiantes de la Facultad de Medicina entre 2021 y 2022, seleccionados por conveniencia según su carrera.
+	\item La prevalencia de acoso sexual autopercibido fue del 14\,\%, en su mayoría mujeres acosadas por estudiantes varones.
+	\item Además de la prevalencia, describieron el conocimiento y el uso del protocolo de actuación de la facultad.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Es un antecedente latinoamericano reciente que confirma que el acoso entre estudiantes es frecuente, lo mismo que se observó en la \acrshort{unsaac}. No analiza textos, pero respalda que la guía de anotación considere el acoso entre pares.
+
+\subsection{Antecedentes nacionales}
+
+\nivelcuatro{Antecedente 12}
+\begin{hangparas}{1.27cm}{1}
+Aguirre Soto, J., Ávila Gonzales, H., y Bravo Saines, V. (2022). Uso de una herramienta de NLP aplicada a la detección del ciberacoso en Twitter. \textit{Innovación y Software}, \textit{3}(2), 81--90. \url{https://n2t.net/ark:/42411/s9/a65}
+\end{hangparas}
+
+\noindent\textbf{Institución:} Universidad La Salle, Arequipa, Perú.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Propusieron clasificar publicaciones de Twitter como ciberacoso o contenido neutral con un modelo \acrshort{bert}.
+	\item Usaron un etiquetado con cuatro niveles de confianza que luego agruparon en dos clases.
+	\item Presentaron los resultados del entrenamiento principalmente con gráficos.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Es un antecedente peruano de una facultad de Ingeniería que muestra interés local por aplicar modelos \acrshort{bert} al acoso. Se diferencia de esta tesis en que trata ciberacoso en Twitter y no describe un conjunto de prueba independiente ni métricas por clase.
+
+\nivelcuatro{Antecedente 13}
+\begin{hangparas}{1.27cm}{1}
+Hoces, Z. (2023). Percepción del hostigamiento sexual en estudiantes en una universidad pública peruana. \textit{Revista Innova Educación}, \textit{5}(2), 79--90. \url{https://doi.org/10.35622/j.rie.2023.02.005}
+\end{hangparas}
+
+\noindent\textbf{Institución:} Universidad Nacional de Huancavelica, Perú.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Estudió una población de 3603 estudiantes de 19 carreras matriculados en 2021, de la que se extrajo una muestra probabilística.
+	\item El 28\,\% de los estudiantes había sufrido acoso u hostigamiento sexual, en su mayoría mujeres; las formas más comunes fueron las exigencias de relaciones sexuales y los comentarios ofensivos.
+	\item La universidad informaba sobre las acciones ante estas conductas, pero en las carreras de ingeniería se observó un pensamiento más patriarcal.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Aporta evidencia peruana y reciente sobre la magnitud del hostigamiento sexual en una universidad pública de la sierra. Al igual que los demás estudios de prevalencia, mide cuánto ocurre, pero no analiza cómo se cuenta.
+
+\subsection{Antecedentes regionales}
+
+\nivelcuatro{Antecedente 14}
+\begin{hangparas}{1.27cm}{1}
+Gutiérrez de Alarcón, R. D., Cuadra Moreno, M. L., Solano Coello, M. E., Paz Muro, E. S., Tapia Sánchez, C. D., Gutiérrez Alarcón, H. R., y Valencia Blanco, D. S. (2022). Prevalencia, reacciones y efectos del hostigamiento sexual en dos universidades públicas del Perú. \textit{Revista de Investigación Estadística}, \textit{4}(1), 36--46. \url{https://revistas.unitru.edu.pe/index.php/REDIES/article/view/4382}
+\end{hangparas}
+
+\noindent\textbf{Institución:} Universidad Nacional de Trujillo y Universidad Nacional de San Antonio Abad del Cusco, Perú.
+
+\noindent\textbf{Conclusiones:}
+\begin{itemize}
+	\item Con una encuesta aplicada en 2019, compararon la Universidad Nacional de Trujillo (2297 estudiantes) y la \acrshort{unsaac} (151 estudiantes).
+	\item En la \acrshort{unsaac}, el 77,5\,\% reportó al menos una manifestación de hostigamiento sexual y el 17,2\,\% se identificó como víctima de hostigamiento virtual. El miedo y la inseguridad fueron más frecuentes en la \acrshort{unsaac} (60,7\,\%) que en Trujillo (36,5\,\%).
+	\item Solo una de las 117 personas afectadas en la \acrshort{unsaac} denunció el hecho. Los estudiantes fueron señalados como autores en el 72,6\,\% de los casos y los docentes en el 16,8\,\%.
+\end{itemize}
+
+\noindent\textbf{Comentario:} Es el antecedente más cercano al ámbito de esta tesis y muestra, con datos de la propia \acrshort{unsaac}, cuán pocas experiencias llegan a denunciarse y que buena parte de los casos ocurre entre estudiantes. La muestra es pequeña y el estudio no analiza el lenguaje de los relatos.
+
+\subsection{Análisis comparativo de los antecedentes}
+Leídos en conjunto, los antecedentes muestran un camino claro. Los primeros clasificadores usaron modelos clásicos basados en la frecuencia de las palabras, como \citet{wijaya2022}, que separaron tipos de acoso con \acrshort{tfidf} y Naïve Bayes, y \citet{escobar2022}, que distinguieron tuits con y sin agresiones sexuales.
+
+Después se pasó a tareas binarias a gran escala, como la de \citet{gorissen2023}, y más recientemente a los modelos de aprendizaje profundo, que varios estudios encuentran superiores cuando hay muchos datos \citep{hasan2023}, combinados con técnicas de explicabilidad \citep{mohammadi2024}.
+
+En español, \citet{kharitonova2025} obtuvieron con \acrshort{beto} un F1 mayor que con la regresión logística al detectar sexismo en diálogos, aunque la diferencia no fue significativa con sus datos, y en Ecuador \citet{imbaquinga2025} integraron un modelo de lenguaje en un prototipo web, aunque entrenado con conversaciones en inglés. Estos estudios confirman que la tarea es posible en nuestro idioma y que tiene sentido llevar el modelo a una herramienta concreta, que es justamente lo que propone esta tesis.
+
+La comparación también deja ver tres límites comunes. Primero, casi todos trabajan con publicaciones de redes sociales, mensajes o diálogos, que son breves y públicos; ninguno usa relatos de estudiantes universitarios aportados con consentimiento. Segundo, varios no informan bien cómo evaluaron sus modelos: \citet{escobar2022} y \citet{aguirre2022} no reportan métricas por clase, y \citet{wijaya2022} parecen haber aplicado \acrshort{smote} antes de separar la prueba.
+
+Tercero, en el Perú la evidencia sobre acoso en universidades viene de encuestas \citep{gutierrez2022, hoces2023}, que miden cuánto ocurre pero no analizan cómo se cuenta. Esta tesis toma lo que funcionó en esos trabajos, como \acrshort{beto} para el español, los clasificadores clásicos como punto de comparación y \acrshort{shap} para explicar, y lo aplica a relatos universitarios con una evaluación que evita esos problemas.
+
+\section{Bases Teóricas}
+\subsection{Acoso sexual y hostigamiento sexual}
+En el Perú, la Ley N.° 27942, Ley de Prevención y Sanción del Hostigamiento Sexual, y su reglamento se aplican a las relaciones laborales, educativas y formativas, incluidas las universitarias. Según la ley, el hostigamiento sexual es «una conducta de naturaleza o connotación sexual o sexista no deseada por la persona contra la que se dirige, que puede crear un ambiente intimidatorio, hostil o humillante; o que puede afectar la actividad o situación laboral, docente, formativa o de cualquier otra índole de la víctima, aunque no necesariamente se requiere de dichas consecuencias» (Ley N.° 27942, citada por \citealp{gutierrez2022}, p.~37).
+
+El reglamento de la ley exige a cada universidad contar con documentos normativos internos de prevención e intervención, que deben elaborarse según los lineamientos aprobados por el Ministerio de Educación \citep{minedu2021}. En esta tesis se usa el término acoso sexual, más común en la literatura internacional, como equivalente del hostigamiento sexual que describe la norma.
+
+Para etiquetar los relatos, se considera que uno describe acoso sexual cuando cuenta, de forma explícita o clara por el contexto, conductas de naturaleza sexual no deseadas, presiones o condicionamientos sexuales, o expresiones sexualizadas que afectan la dignidad de la persona.
+
+Sexismo, misoginia, violencia sexual y acoso sexual están relacionados, pero no son lo mismo \citep{bull2026, dutta2025}. La guía de anotación toma los cuatro elementos que identificaron \citet{rios2026}: transgresión de límites, falta de consentimiento, desequilibrio de poder e impacto en el bienestar.
+
+Que una persona no se haya negado de forma verbal no se interpreta como consentimiento, porque una relación de poder puede impedir esa respuesta \citep{bull2026}: los docentes y otras figuras de autoridad pueden limitar la capacidad de los estudiantes para dar, negar o retirar su consentimiento \citep{rios2026}. Tampoco se suponen hechos que el relato no cuenta: si la situación es ambigua, se etiqueta como información insuficiente (Anexo B).
+
+\subsection{Relatos y mensajes}
+Un relato cuenta una experiencia y suele incluir cuándo pasó, qué consecuencias tuvo o por qué se vivió de cierta forma. Un mensaje, en cambio, puede ser una broma, una cita o parte de una conversación más larga. Por eso, un modelo entrenado con relatos no necesariamente funcionará con mensajes de chat. \citet{gorissen2023} encontraron que el medio cambia el contenido: las revelaciones en Twitter eran más cortas y daban menos información que las publicadas en blogs.
+
+\subsection{Desarrollo de modelos con CRISP-DM}
+Desarrollar un modelo de aprendizaje automático no se reduce a entrenarlo. \acrshort{crispdm}, considerado el estándar de facto para estos proyectos, organiza el proceso en seis etapas: comprensión del problema, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue \citep{schroer2021}.
+
+Las etapas no son rígidas: si la evaluación muestra un problema, se vuelve a una etapa anterior. En esta tesis, las seis etapas se agrupan en las tres fases del Capítulo III, una por cada objetivo específico.
+
+\subsection{Representación de los textos}
+Un algoritmo no puede trabajar directamente con palabras; primero hay que convertir cada relato en un vector de números. La representación \acrshort{tfidf} da a cada término un peso que crece cuando aparece mucho en un relato y se reduce cuando aparece en casi todos \citep{jurafsky2025}:
+\begin{equation}
+\ecuacion{Ponderación TF-IDF de un término}
+\mathrm{tfidf}(t,d) = \mathrm{tf}(t,d) \cdot \log\frac{N}{\mathrm{df}(t)}
+\label{eq:tfidf}
+\end{equation}
+donde $\mathrm{tf}(t,d)$ es la frecuencia del término $t$ en el relato $d$, $N$ el número de relatos y $\mathrm{df}(t)$ el número de relatos que contienen el término. Además de palabras sueltas se usan n-gramas, es decir, secuencias de dos o más palabras o de caracteres, que capturan expresiones como «me tocó» y variaciones de escritura.
+
+Así, cada relato queda representado por un vector $\mathbf{x} \in \mathbb{R}^m$, donde $m$ es el tamaño del vocabulario. Esta representación la usan los modelos de comparación; \acrshort{beto} construye su propia representación contextual, descrita más adelante.
+
+\subsection{Clasificadores supervisados de comparación}
+En el aprendizaje supervisado se dispone de $n$ relatos etiquetados $\{(\mathbf{x}_i, y_i)\}_{i=1}^{n}$, con $y_i = 1$ si el relato describe acoso y $y_i = 0$ si no. El objetivo es aprender una función que prediga $y$ para relatos nuevos \citep{james2023}. Esta tesis compara el modelo \acrshort{beto} con tres clasificadores clásicos: la \acrshort{svm} y Naïve Bayes, frecuentes en la detección de ciberacoso \citep{hasan2023}, y la regresión logística, que \citet{mohammadi2024} y \citet{kharitonova2025} usaron como modelo de comparación.
+
+\nivelcuatro{Regresión logística} La regresión logística combina linealmente los pesos de las palabras y transforma el resultado en una probabilidad mediante la función sigmoide \citep{jurafsky2025}:
+\begin{equation}
+\ecuacion{Regresión logística}
+P(y=1 \mid \mathbf{x}) = \sigma(\mathbf{w}^{\top}\mathbf{x} + b) = \frac{1}{1 + e^{-(\mathbf{w}^{\top}\mathbf{x} + b)}}
+\label{eq:logistica}
+\end{equation}
+Los pesos $\mathbf{w}$ y el sesgo $b$ se ajustan minimizando la entropía cruzada, a la que se suma una penalización $\lambda\lVert\mathbf{w}\rVert^2$ para evitar el \glslink{sobreajuste}{sobreajuste}:
+\begin{equation}
+\ecuacion{Función de pérdida de la regresión logística}
+\mathcal{L}(\mathbf{w},b) = -\frac{1}{n}\sum_{i=1}^{n}\Big[y_i \log \hat{p}_i + (1-y_i)\log(1-\hat{p}_i)\Big] + \lambda\lVert\mathbf{w}\rVert^2
+\label{eq:perdida}
+\end{equation}
+Su ventaja es que cada peso indica cuánto empuja una palabra hacia la clase de acoso, lo que facilita interpretar el modelo.
+
+\nivelcuatro{Máquina de vectores de soporte lineal} La \acrshort{svm} busca el hiperplano que separa las dos clases con el mayor margen posible \citep{james2023}. Con etiquetas $y_i \in \{-1,+1\}$, el entrenamiento resuelve:
+\begin{equation}
+\ecuacion{Problema de optimización de la SVM lineal}
+\min_{\mathbf{w},b}\ \frac{1}{2}\lVert\mathbf{w}\rVert^2 + C\sum_{i=1}^{n}\max\big(0,\ 1 - y_i(\mathbf{w}^{\top}\mathbf{x}_i + b)\big)
+\label{eq:svm}
+\end{equation}
+El primer término amplía el margen y el segundo, llamado pérdida \textit{hinge}, penaliza los relatos que quedan del lado equivocado o demasiado cerca de la frontera. El parámetro $C$ regula el equilibrio entre ambos.
+
+\nivelcuatro{Naïve Bayes multinomial} Naïve Bayes aplica el teorema de Bayes suponiendo que las palabras son independientes entre sí dentro de cada clase \citep{wijaya2022}. La clase elegida es la de mayor probabilidad:
+\begin{equation}
+\ecuacion{Clasificación con Naïve Bayes multinomial}
+\hat{c} = \arg\max_{c\in\{0,1\}}\ \log P(c) + \sum_{t\in d}\mathrm{tf}(t,d)\log P(t\mid c), \qquad P(t\mid c) = \frac{N_{tc}+\alpha}{N_c + \alpha\lvert V\rvert}
+\label{eq:nb}
+\end{equation}
+donde $N_{tc}$ es el número de veces que aparece el término $t$ en los relatos de la clase $c$, $N_c$ el total de términos de esa clase, $\lvert V\rvert$ el tamaño del vocabulario y $\alpha$ el suavizado que evita probabilidades nulas. Aunque su supuesto de independencia es poco realista, es un clasificador sencillo y rápido, y su desempeño mejora cuando hay más datos de entrenamiento \citep{wijaya2022}.
+
+\subsection{Modelo BETO}
+Los modelos anteriores tratan cada palabra por separado. Un \textit{transformer}, en cambio, representa cada palabra según las que la rodean, gracias al mecanismo de atención \citep{jurafsky2025}:
+\begin{equation}
+\ecuacion{Mecanismo de atención}
+\mathrm{Atención}(Q,K,V) = \mathrm{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V
+\label{eq:atencion}
+\end{equation}
+donde $Q$, $K$ y $V$ son proyecciones de las palabras del relato y $d_k$ su dimensión. Cada palabra calcula cuánta atención debe prestar a las demás, de modo que «me tocó» se representa distinto en «me tocó exponer» y en «me tocó la pierna».
+
+\acrshort{bert} apila varias capas de atención y se preentrena con grandes volúmenes de texto \citep{jurafsky2025}. Para clasificar, se toma la representación del token especial [CLS], $\mathbf{h}_{\mathrm{CLS}}$, y se le añade una capa de salida:
+\begin{equation}
+\ecuacion{Capa de clasificación sobre BETO}
+\hat{\mathbf{p}} = \mathrm{softmax}(W\mathbf{h}_{\mathrm{CLS}} + \mathbf{b})
+\label{eq:cls}
+\end{equation}
+Todo el modelo se ajusta luego con los relatos etiquetados minimizando la entropía cruzada, proceso llamado \glslink{ajustefino}{ajuste fino}. \acrshort{beto} es una versión de \acrshort{bert} preentrenada solo con textos en español, que superó a los modelos multilingües en la mayoría de tareas evaluadas \citep{canete2023}. Para su \glslink{ajustefino}{ajuste fino}, sus autores eligieron los hiperparámetros entre tamaños de lote de 16 y 32, tasas de aprendizaje de $2 \times 10^{-5}$, $3 \times 10^{-5}$ y $5 \times 10^{-5}$ y de 2 a 4 épocas, con decaimiento de los pesos de 0,01 y un calentamiento del 10\,\% de los pasos \citep{canete2023}. Como el resultado del ajuste fino también depende de la semilla aleatoria, sobre todo cuando hay pocos datos de entrenamiento, conviene repetirlo con varias semillas y reportar la variación.
+
+En español también existen recursos para tareas cercanas, como las tareas compartidas \acrshort{exist} de identificación de sexismo en redes sociales \citep{rodriguez2021exist, plaza2023}, y estudios recientes en los que \acrshort{beto} obtuvo mejores métricas que la regresión logística en la detección de sexismo \citep{kharitonova2025}.
+
+\subsection{Líneas base}
+Una \glslink{lineabase}{línea base} es un modelo sencillo que sirve de punto de comparación. La \glslink{lineabase}{línea base} mayoritaria asigna a todos los relatos la clase más frecuente y marca el mínimo que cualquier modelo debería superar. La \glslink{lineabaselexica}{línea base léxica} usa una lista $L$ de términos sexuales definida antes del entrenamiento:
+\begin{equation}
+\ecuacion{Regla de la línea base léxica}
+\hat{y}_{\text{léx}}(d) =
+\begin{cases}
+1 & \text{si existe } t \in L \text{ tal que } t \in d\\
+0 & \text{en otro caso}
+\end{cases}
+\label{eq:lexica}
+\end{equation}
+Esta regla explica por qué se espera que el modelo \acrshort{beto} la supere, que es lo que plantea la hipótesis. Si un relato describe acoso sin usar ningún término de la lista, por ejemplo «el profesor me dijo que si salía con él aprobaba», la regla siempre falla, mientras que un modelo entrenado puede aprender la relación entre «profesor», «salir» y «aprobar». Por último, la línea base de longitud marca como acoso todo relato con más de $k$ palabras, donde $k$ es el umbral que mejor separa las clases en los datos de entrenamiento. No lee el contenido: si alcanza un desempeño alto, la longitud es un atajo que el modelo también podría aprovechar, y ese atajo puede hacer que una métrica parezca mejor de lo que es \citep{kapoor2023}.
+
+Del mismo modo, la regla marca como acoso cualquier relato que mencione un término sexual aunque no describa acoso, y el modelo puede aprender a distinguir esos casos por el contexto.
+
+\subsection{Desbalance de clases y fuga de información}
+Hay \glslink{desbalance}{desbalance de clases} cuando una clase tiene muchos más ejemplos que la otra. Un modelo puede acertar casi siempre prediciendo la clase mayoritaria y aun así no detectar ningún caso de acoso. Hay dos formas de corregirlo. La primera es ponderar las clases, dando más peso a los errores en la clase minoritaria:
+\begin{equation}
+\ecuacion{Peso de cada clase}
+w_c = \frac{n}{K \cdot n_c}
+\label{eq:pesos}
+\end{equation}
+donde $n$ es el número de relatos de entrenamiento, $K=2$ el número de clases y $n_c$ los relatos de la clase $c$. La segunda es \acrshort{smote}, que crea ejemplos sintéticos de la clase minoritaria interpolando entre un ejemplo $\mathbf{x}_i$ y uno de sus vecinos más cercanos $\mathbf{x}_{nn}$ \citep{wijaya2022}:
+\begin{equation}
+\ecuacion{Generación de ejemplos con SMOTE}
+\mathbf{x}_{\text{nuevo}} = \mathbf{x}_i + \lambda(\mathbf{x}_{nn} - \mathbf{x}_i), \qquad \lambda \sim U(0,1)
+\label{eq:smote}
+\end{equation}
+Los ejemplos sintéticos no son relatos reales, así que nunca deben llegar al conjunto de prueba.
+
+La \glslink{fuga}{fuga de información} ocurre cuando datos que deberían reservarse para la evaluación terminan influyendo en el entrenamiento, y hace que el modelo parezca mejor de lo que es. \citet{kapoor2023} la encontraron en 294 estudios de 17 disciplinas. Se evita separando primero la prueba, después de eliminar los textos casi idénticos, y ajustando la vectorización y el remuestreo solo con los datos de entrenamiento de cada pliegue.
+
+En la \glslink{validacioncruzada}{validación cruzada} agrupada, los relatos se reparten en $k$ pliegues de modo que todos los de un mismo participante queden en el mismo pliegue. Cuando los datos son anónimos y no se sabe quién escribió cada texto, la alternativa es eliminar los textos casi idénticos antes de dividir y usar pliegues estratificados por clase. Documentar el \glslink{corpus}{corpus} con una hoja de datos \citep{gebru2021} y el modelo con una ficha técnica \citep{liang2024} permite que otros revisen cómo se obtuvieron los resultados.
+
+\subsection{Métricas de evaluación}
+La precisión indica qué proporción de los relatos que el modelo marcó como acoso realmente lo eran; la \glslink{exhaustividad}{exhaustividad}, qué proporción de los relatos con acoso logró encontrar; y F1 combina ambas \citep{jurafsky2025}:
+\begin{equation}
+\ecuacion{Precisión, exhaustividad y F1}
+P = \frac{VP}{VP+FP} \qquad R = \frac{VP}{VP+FN} \qquad F_1 = 2\cdot\frac{P\cdot R}{P+R}
+\label{eq:prf}
+\end{equation}
+donde \acrshort{vp} son los verdaderos positivos, \acrshort{fp} los falsos positivos y \acrshort{fn} los falsos negativos, que se obtienen de la matriz de confusión. El macro F1 promedia el F1 de las dos clases con el mismo peso, así que no se infla cuando una clase es mucho más numerosa:
+\begin{equation}
+\ecuacion{Macro F1 para dos clases}
+\text{Macro}\,F_1 = \frac{F_1^{(0)} + F_1^{(1)}}{2}
+\label{eq:macrof1}
+\end{equation}
+
+Para medir cuánto coinciden los anotadores se usa el coeficiente kappa de Cohen, donde $p_o$ es el acuerdo observado y $p_e$ el acuerdo esperado por azar. En la escala de interpretación de uso común, un valor de 0,61 a 0,80 se considera un acuerdo sustancial \citep{mchugh2012}, aunque estos umbrales son convenciones que no se aceptan de forma universal \citep{james2026}:
+\begin{equation}
+\ecuacion{Coeficiente kappa de Cohen}
+\kappa = \frac{p_o - p_e}{1 - p_e}
+\label{eq:kappa}
+\end{equation}
+
+Un solo valor de kappa no basta para juzgar la anotación. El kappa depende de la prevalencia de las clases: con clases desbalanceadas, el acuerdo esperado por azar es alto y el kappa puede ser bajo aunque los anotadores coincidan en casi todo. Por eso se recomienda reportarlo junto con su intervalo de confianza, el acuerdo porcentual y la prevalencia de cada clase, describir cómo se organizó la anotación y analizar en qué casos discrepan los anotadores \citep{james2026}. Los desacuerdos no son solo ruido: suelen concentrarse en los casos ambiguos y, si se conservan, permiten estudiar cómo se comporta el modelo en ellos \citep{plaza2023}.
+
+\subsection{Pruebas estadísticas para comparar modelos}
+Como todos los modelos se prueban con los mismos relatos, sus resultados están pareados. La prueba de McNemar compara dos clasificadores fijándose solo en los relatos en que discrepan, y es la prueba habitual para comparar dos clasificadores evaluados sobre el mismo conjunto de prueba \citep{yang2023}. Si $n_{01}$ es el número de relatos que el modelo A clasifica mal y el B bien, y $n_{10}$ el caso contrario, el estadístico es:
+\begin{equation}
+\ecuacion{Estadístico de McNemar}
+\chi^2 = \frac{(\lvert n_{01} - n_{10}\rvert - 1)^2}{n_{01} + n_{10}}
+\label{eq:mcnemar}
+\end{equation}
+que sigue una distribución $\chi^2$ con un grado de libertad.
+
+La prueba de McNemar convencional suele tener poca potencia, porque se basa en una sola división de los datos, que da una estimación muy variable del error \citep{yang2023}. \citet{yang2023} proponen aplicarla sobre una \glslink{validacioncruzada}{validación cruzada} $5 \times 2$ por bloques: los datos se dividen cinco veces en dos mitades, cada modelo se entrena con una mitad y se evalúa con la otra, y las diez tablas de contingencia resultantes se combinan en una tabla efectiva sobre la que se calcula el estadístico. Con ello la prueba conserva el error de tipo I y gana potencia.
+
+Para estimar la incertidumbre de una métrica se usa el remuestreo \textit{bootstrap} \citep{james2023}: se generan $B$ muestras con reemplazo de los relatos de prueba, se calcula la métrica en cada una y el intervalo de confianza al 95\,\% queda definido por los percentiles 2,5 y 97,5 de esos $B$ valores.
+
+En esta tesis el remuestreo se hace por relato, que es la unidad de la partición; la eliminación previa de los relatos casi idénticos reduce la dependencia entre ellos. Cuando se hacen varias comparaciones a la vez, el método de Holm ordena los $m$ valores $p$ de menor a mayor y rechaza la hipótesis $k$-ésima solo si $p_{(k)} \leq \alpha/(m-k+1)$ \citep{james2023}.
+
+\subsection{Explicabilidad}
+\acrshort{shap} explica una predicción repartiéndola entre las características del texto. El valor de Shapley de la característica $i$ es su aporte promedio a la predicción, considerando todas las combinaciones posibles de las demás \citep{lundberg2017, mohammadi2024}:
+\begin{equation}
+\ecuacion{Valor de Shapley de una característica}
+\phi_i = \sum_{S \subseteq F\setminus\{i\}} \frac{\lvert S\rvert!\,(\lvert F\rvert - \lvert S\rvert - 1)!}{\lvert F\rvert!}\Big[f(S\cup\{i\}) - f(S)\Big]
+\label{eq:shap}
+\end{equation}
+donde $F$ es el conjunto de características y $f(S)$ la predicción usando solo las de $S$. La suma de todos los $\phi_i$ más el valor base da exactamente la predicción del modelo, propiedad llamada precisión local \citep{lundberg2017}. Aplicado a textos, permite ver qué palabras empujaron al modelo a clasificar un relato como acoso y cuáles lo alejaron de esa decisión \citep{mohammadi2024}. Estas explicaciones ayudan a quien revisa el caso a entender la predicción, pero no prueban que los hechos hayan ocurrido.
+
+\subsection{Arquitectura cliente-servidor para el prototipo}
+El prototipo sigue una arquitectura cliente-servidor. El servidor carga el modelo y lo expone mediante una interfaz de programación de aplicaciones (\acrshort{api}) de estilo \acrshort{rest}, un estilo muy usado para construir los servicios de las aplicaciones web actuales, en el que cada operación es una petición HTTP independiente \citep{golmohammadi2023}.
+
+El cliente es una aplicación web que envía el relato, recibe la predicción y la muestra. Separar ambas partes permite cambiar el modelo sin tocar la interfaz y, como ambas funcionan en el mismo equipo, ningún relato sale de él.
+
+\section{Tecnologías y Entornos de Desarrollo}
+Las herramientas se eligieron por tres razones técnicas: que permitan ejecutar todo en un equipo local, que incluyan mecanismos para evitar la \glslink{fuga}{fuga de información} y que su rendimiento sea suficiente para un \glslink{corpus}{corpus} de cientos de relatos. La Tabla~\ref{tab:tecnologias} resume la elección.
+
+\begin{table}[H]
+\begin{threeparttable}
+\caption{Tecnologías Seleccionadas y Criterio Técnico de Elección}
+\label{tab:tecnologias}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{2.87cm} L{3.64cm} L{9.10cm}@{}}
+\toprule
+\textbf{Tecnología} & \textbf{Uso en la tesis} & \textbf{Criterio técnico} \\
+\midrule
+Python & Lenguaje base & Concentra las bibliotecas de aprendizaje automático y procesamiento del lenguaje, y permite reproducir todo el proceso con un archivo de dependencias \\
+PyTorch y Transformers & \glslink{ajustefino}{Ajuste fino} de \acrshort{beto} & Dan acceso a modelos preentrenados en español y permiten entrenar en una \acrshort{gpu} local \citep{paszke2019, wolf2020} \\
+scikit-learn & \acrshort{tfidf}, clasificadores de comparación y \glslink{validacioncruzada}{validación cruzada} & Sus \textit{pipelines}, junto con los de imbalanced-learn, encadenan vectorización, remuestreo y modelo, de modo que todo se ajusta solo con los datos de entrenamiento de cada pliegue \citep{pedregosa2011, lemaitre2017, kapoor2023} \\
+\acrshort{shap} & Explicación de predicciones & Calcula los valores de Shapley de las predicciones de cualquier modelo, incluidos los \textit{transformers} \citep{lundberg2017, mohammadi2024} \\
+FastAPI & Servidor del prototipo & Expone el modelo como \acrshort{api} \acrshort{rest} con validación automática de los datos de entrada y atención asíncrona de peticiones \\
+React & Interfaz del prototipo & Construye la interfaz con componentes reutilizables que se actualizan sin recargar la página \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Nota.} Elaboración propia.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Bibliotecas de aprendizaje automático}
+Para \acrshort{beto} se usa PyTorch, que calcula los gradientes de forma automática y aprovecha la \acrshort{gpu} \citep{paszke2019}, junto con la biblioteca Transformers de Hugging Face, que carga el modelo preentrenado y su tokenizador con una interfaz común \citep{wolf2020}. Para los modelos de comparación se usa scikit-learn, que reúne en una interfaz consistente la vectorización, los clasificadores y las herramientas de validación \citep{pedregosa2011}, y para \acrshort{smote}, imbalanced-learn, que es compatible con ella \citep{lemaitre2017}.
+
+Su característica más importante para esta tesis es el \textit{pipeline}: un objeto que encadena todos los pasos y que, dentro de la \glslink{validacioncruzada}{validación cruzada}, se ajusta de nuevo en cada pliegue usando solo sus datos de entrenamiento. Así se evita, por diseño, que el vocabulario de \acrshort{tfidf} o los ejemplos de \acrshort{smote} se construyan con relatos de validación.
+
+\subsection{Tecnologías del prototipo}
+El servidor se implementa con FastAPI, un marco de Python para construir APIs \acrshort{rest}. Valida automáticamente que cada petición tenga el formato esperado, atiende peticiones de forma asíncrona y genera la documentación de la \acrshort{api}. Como está escrito en Python, carga el mismo modelo entrenado sin necesidad de convertirlo.
+
+La interfaz se construye con React, una biblioteca de JavaScript que organiza la página en componentes, como el campo del relato, el resultado y la lista de palabras influyentes, que se actualizan cuando llega una respuesta del servidor.

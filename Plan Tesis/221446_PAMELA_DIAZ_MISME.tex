@@ -1,0 +1,47 @@
+% !TeX program = pdflatex
+% Compilar: pdfLaTeX -> BibTeX -> pdfLaTeX -> pdfLaTeX
+\PassOptionsToPackage{table}{xcolor} % tcolorbox carga xcolor antes; así no hay choque de opciones
+\documentclass[12pt]{report}
+\input{partes/00preambulo}
+\input{partes/glosario_defs}
+
+%====================================
+%       DATOS DE LA TESIS
+%====================================
+% Título = [Tecnología] + [Proceso] + [Contexto]  (18 palabras)
+\newcommand{\tituloUNO}{Modelo BETO con ajuste fino}                                   % rojo: tecnología/método
+\newcommand{\tituloDOS}{para la clasificación binaria de acoso sexual}             % café: proceso/acción
+\newcommand{\tituloTRES}{en relatos de estudiantes de la UNSAAC}       % verde: contexto/aplicación
+\newcommand{\tituloPlan}{%
+  \textcolor{colorTecnologia}{\MakeUppercase{\tituloUNO}}
+  \textcolor{colorProceso}{\MakeUppercase{\tituloDOS}}
+  \textcolor{colorContexto}{\MakeUppercase{\tituloTRES}}}
+
+\newcommand{\tesista}{ Pamela Diaz Misme}
+\newcommand{\codigo}{221446}
+\newcommand{\orcidUNO}{0009-0006-8710-4858}
+\newcommand{\asesor}{Mgt. Raúl Huillca Huallparimachi}
+\newcommand{\orcidAsesor}{0000-000X-XXXX-XXXX}   % completar
+\newcommand{\anio}{2026}
+
+\hypersetup{pdftitle={Modelo BETO con ajuste fino para la clasificación binaria de acoso sexual en relatos de estudiantes de la UNSAAC},pdfauthor={Pamela Diaz Misme}}
+
+\begin{document}
+	\input{partes/01caratula}
+	\pagenumbering{roman}\paginaromanatrue
+	\setcounter{page}{1}
+	\input{partes/01a_dedicatoria_agradecimientos}
+	\input{partes/02resumen}
+	\input{partes/03indices}
+	\newpage
+	\pagenumbering{arabic}\paginaromanafalse
+	\input{partes/04introduccion}
+	\input{partes/05capitulo1}
+	\input{partes/06capitulo2}
+	\input{partes/07capitulo3}
+	\input{partes/07a_capitulo4}
+	\input{partes/07b_capitulo5}
+	\input{partes/08conclusiones}
+	\input{partes/09bibliografia}
+	\input{partes/10anexos}
+\end{document}

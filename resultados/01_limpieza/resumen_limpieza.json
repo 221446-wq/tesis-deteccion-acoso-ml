@@ -1,0 +1,217 @@
+{
+  "fecha_ejecucion": "2026-12-03T00:21:22",
+  "python": "3.10.12",
+  "lematizacion": true,
+  "entrada": "corpus/formulario_etiquetado.csv",
+  "filas_originales": 1070832,
+  "columnas": 10,
+  "filas_mal_formadas": 0,
+  "fechas": [
+    "2026-12-01 09:00:00",
+    "2026-12-13 23:39:00"
+  ],
+  "fechas_ordenadas": true,
+  "conservados": 861267,
+  "pct_conservado": 80.43,
+  "descartes": {
+    "menor_o_sin_edad": 12500,
+    "ambiguo": 47382,
+    "sin_consentimiento": 25000,
+    "no_matriculado": 16666,
+    "texto_prueba": 7412,
+    "duplicado_texto": 100555,
+    "duplicado_fila": 5,
+    "etiqueta_contradictoria": 45
+  },
+  "ambiguos_guardados": 47382,
+  "etiquetas_contradictorias_en_duplicados": 49,
+  "anonimizacion": {
+    "correo": [
+      0,
+      0
+    ],
+    "url": [
+      0,
+      0
+    ],
+    "usuario": [
+      0,
+      0
+    ],
+    "telefono": [
+      20302,
+      20302
+    ],
+    "dni": [
+      0,
+      0
+    ],
+    "codigo": [
+      20304,
+      20304
+    ],
+    "numero_largo": [
+      1,
+      1
+    ],
+    "persona": [
+      27907,
+      27907
+    ]
+  },
+  "nombres_detectados": [
+    "Brayan",
+    "Carla",
+    "Codnori",
+    "Condori",
+    "Conndori",
+    "Coondori",
+    "Diego",
+    "Floers",
+    "Flore",
+    "Flores",
+    "Florse",
+    "Fores",
+    "Gutierez",
+    "Gutierre",
+    "Gutierreez",
+    "Gutierrez",
+    "Gutierrrez",
+    "Guttierrez",
+    "Huaman",
+    "Huamman",
+    "Jhon",
+    "Kevin",
+    "Lucia",
+    "Maamani",
+    "Maman",
+    "Mamani",
+    "Mamnai",
+    "Mmaani",
+    "Qiuspe",
+    "Quipse",
+    "Quise",
+    "Quisep",
+    "Quisp",
+    "Quispe",
+    "Quisspe",
+    "Quuispe",
+    "Ramiirez",
+    "Ramirez",
+    "Ramirezz",
+    "Rosa",
+    "Vaargas",
+    "Varga",
+    "Vargas",
+    "Yessica"
+  ],
+  "nombres_solo_con_contexto": [
+    "Flore",
+    "Flores",
+    "Fores",
+    "Lucia",
+    "Maman",
+    "Quise",
+    "Rosa"
+  ],
+  "emojis": {
+    "relatos": 75645,
+    "eliminados": 75645
+  },
+  "categoricas_sin_respuesta": {
+    "area": 103602,
+    "semestre": 103329
+  },
+  "clases": {
+    "antes_dedup": {
+      "0": 608519,
+      "1": 353348
+    },
+    "final": {
+      "0": 528605,
+      "1": 332662
+    }
+  },
+  "longitud_palabras": {
+    "n": 861267,
+    "min": 30,
+    "q1": 42.0,
+    "mediana": 46.0,
+    "q3": 55.0,
+    "max": 159,
+    "media": 50.63,
+    "desv": 13.69,
+    "iqr": 13.0,
+    "lim_inf": 22.5,
+    "lim_sup": 74.5,
+    "p99": 98
+  },
+  "longitud_tokens_procesados": {
+    "n": 861267,
+    "min": 13,
+    "q1": 21.0,
+    "mediana": 23.0,
+    "q3": 27.0,
+    "max": 74,
+    "media": 25.08,
+    "desv": 6.55,
+    "iqr": 6.0,
+    "lim_inf": 12.0,
+    "lim_sup": 36.0,
+    "p99": 47
+  },
+  "atipicos_longitud": {
+    "altos": 64549,
+    "bajos": 0
+  },
+  "descartes_por_area": {
+    "Ciencias básicas|ambiguo": 3320,
+    "Ciencias básicas|duplicado_texto": 7045,
+    "Ciencias básicas|texto_prueba": 542,
+    "Educación|ambiguo": 4147,
+    "Educación|duplicado_texto": 8780,
+    "Educación|texto_prueba": 631,
+    "Empresariales|ambiguo": 5096,
+    "Empresariales|duplicado_texto": 10658,
+    "Empresariales|texto_prueba": 793,
+    "Ingenierías|ambiguo": 12420,
+    "Ingenierías|duplicado_fila": 1,
+    "Ingenierías|duplicado_texto": 26428,
+    "Ingenierías|texto_prueba": 1937,
+    "No respondió|ambiguo": 5721,
+    "No respondió|duplicado_fila": 1,
+    "No respondió|duplicado_texto": 12168,
+    "No respondió|menor_o_sin_edad": 12500,
+    "No respondió|no_matriculado": 16666,
+    "No respondió|sin_consentimiento": 25000,
+    "No respondió|texto_prueba": 886,
+    "Prefiero no responder|ambiguo": 4180,
+    "Prefiero no responder|duplicado_fila": 1,
+    "Prefiero no responder|duplicado_texto": 8729,
+    "Prefiero no responder|texto_prueba": 649,
+    "Salud|ambiguo": 6278,
+    "Salud|duplicado_fila": 1,
+    "Salud|duplicado_texto": 13237,
+    "Salud|texto_prueba": 977,
+    "Sociales y humanidades|ambiguo": 6220,
+    "Sociales y humanidades|duplicado_fila": 1,
+    "Sociales y humanidades|duplicado_texto": 13510,
+    "Sociales y humanidades|texto_prueba": 997
+  },
+  "parametros": {
+    "min_palabras": 5,
+    "min_frec_nombre": 3,
+    "negaciones_conservadas": [
+      "contra",
+      "jamás",
+      "nada",
+      "nadie",
+      "ni",
+      "no",
+      "nunca",
+      "sin",
+      "tampoco"
+    ]
+  },
+  "segundos": 137.8
+}

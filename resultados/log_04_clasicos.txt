@@ -1,0 +1,26 @@
+Modelado: 50000 | prueba: 114244 | variantes de robustez: 96362
+Pliegue 0: TF-IDF (40000, 35349), SMOTE (48592, 35349) (8 s)
+Pliegue 1: TF-IDF (40000, 35390), SMOTE (48592, 35390) (9 s)
+Pliegue 2: TF-IDF (40000, 35185), SMOTE (48592, 35185) (7 s)
+Pliegue 3: TF-IDF (40000, 35279), SMOTE (48592, 35279) (7 s)
+Pliegue 4: TF-IDF (40000, 35315), SMOTE (48592, 35315) (7 s)
+modelo     tratamiento  valor  macro_f1   f1_pos
+   SVM     ponderacion    0.1  0.968087 0.961713
+    RL     ponderacion    0.1  0.967839 0.961224
+   SVM sin_tratamiento    0.1  0.967787 0.960852
+    RL           smote    1.0  0.967762 0.961195
+   SVM           smote    0.1  0.967750 0.961349
+    NB           smote    0.1  0.967689 0.960843
+    RL sin_tratamiento    1.0  0.967632 0.960693
+    NB     ponderacion    0.1  0.967581 0.960703
+    NB sin_tratamiento    0.1  0.967538 0.960558
+SVM_ponderacion: {'precision': 0.9400627548080002, 'exhaustividad': 0.9819183091055026, 'f1_pos': 0.960534781518195, 'macro_f1': 0.9670387944743628, 'exactitud': 0.9683221875984734}
+RL_ponderacion: {'precision': 0.9485370950888192, 'exhaustividad': 0.9714616962454294, 'f1_pos': 0.9598625368991497, 'macro_f1': 0.9666996054139902, 'exactitud': 0.9681033577255699}
+SVM_sin_tratamiento: {'precision': 0.9605615570038389, 'exhaustividad': 0.9595335770980112, 'f1_pos': 0.960047291871152, 'macro_f1': 0.967123161897314, 'exactitud': 0.9686460558103708}
+RL_smote: {'precision': 0.9462442381354281, 'exhaustividad': 0.9748729153660929, 'f1_pos': 0.9603452630654177, 'macro_f1': 0.9670347474196888, 'exactitud': 0.9683922131578026}
+SVM_smote: {'precision': 0.9402010371982842, 'exhaustividad': 0.9822304468028181, 'f1_pos': 0.9607563052699298, 'macro_f1': 0.9672218932676644, 'exactitud': 0.9684972514967963}
+NB_smote: {'precision': 0.956208572691118, 'exhaustividad': 0.9649068046018014, 'f1_pos': 0.9605379971590909, 'macro_f1': 0.9674199496115163, 'exactitud': 0.9688736388781906}
+RL_sin_tratamiento: {'precision': 0.9593508603993678, 'exhaustividad': 0.9608267189868902, 'f1_pos': 0.9600882225167924, 'macro_f1': 0.9671291417165297, 'exactitud': 0.9686373026154547}
+NB_ponderacion: {'precision': 0.9561163160685876, 'exhaustividad': 0.9647284402033354, 'f1_pos': 0.9604030718693124, 'macro_f1': 0.967309499513208, 'exactitud': 0.9687686005391968}
+NB_sin_tratamiento: {'precision': 0.9601372579602933, 'exhaustividad': 0.9607152412378489, 'f1_pos': 0.9604261626416735, 'macro_f1': 0.9674173304758343, 'exactitud': 0.9689174048527712}
+Listo: /home/pame/Descargas/tesis/resultados/03_experimentos/clasicos

@@ -1,0 +1,42 @@
+\chapter*{Introducción}
+\addcontentsline{toc}{chapter}{Introducción}
+
+El acoso sexual en las universidades es un problema conocido, pero poco denunciado. Según una revisión mundial reciente, citada por \citet{rios2026}, el 43,7\,\% de las universitarias ha vivido acoso sexual, y las relaciones de jerarquía y de dependencia académica, junto con la normalización de ciertas conductas, favorecen una cultura de silencio \citep{rios2026}.
+
+La \acrshort{unsaac} no es ajena a esta realidad: en una encuesta aplicada a sus estudiantes, el 77,5\,\% reportó haber vivido al menos una manifestación de hostigamiento sexual, y menos del 1\,\% de quienes lo vivieron presentó una denuncia \citep{gutierrez2022}. La normativa peruana obliga a las universidades a prevenir y atender estos casos \citep{gutierrez2022, minedu2021}, pero difícilmente se puede atender lo que no llega a conocerse.
+
+Una parte de estas experiencias sí se cuenta, aunque no por la vía formal: aparece en testimonios, en conversaciones con tutores o en mensajes a las oficinas de orientación. Leer esos relatos y reconocer cuándo describen acoso no es sencillo, porque el significado de una situación depende del contexto y de la relación entre las personas, y muchas veces no hay una sola palabra que lo delate \citep{dutta2025, hasan2023}.
+
+La forma más intuitiva de automatizar esa lectura sería buscar palabras clave, pero ese enfoque falla justo donde más importa: no reconoce el acoso que se cuenta sin términos explícitos y marca como acoso cualquier texto que los mencione. El aprendizaje automático ofrece otra salida.
+
+Un modelo entrenado con ejemplos etiquetados aprende qué combinaciones de palabras y qué contextos acompañan a un relato de acoso, y puede aplicar ese aprendizaje a relatos nuevos.
+
+Entre estos modelos, \acrshort{beto}, una versión de \acrshort{bert} preentrenada solo con textos en español, representa el significado de cada palabra según la oración en que aparece \citep{canete2023, jurafsky2025}; en tareas cercanas, como la detección de sexismo en diálogos en español, obtuvo mejores métricas que la regresión logística y otros modelos de referencia, aunque con pocos datos de evaluación la diferencia no fue significativa \citep{kharitonova2025}.
+
+Por eso esta tesis propone desarrollar un modelo \acrshort{beto} y comprobar su desempeño frente a clasificadores clásicos y líneas base, en igualdad de condiciones.
+
+Esta idea ya se ha probado en otros contextos. \citet{gorissen2023} identificaron revelaciones de victimización sexual en mensajes en neerlandés; \citet{wijaya2022} clasificaron relatos de acoso académico según su tipo, y \citet{mohammadi2024} detectaron sexismo en redes sociales con modelos \textit{transformers}.
+
+En español también hay avances: \citet{escobar2022} clasificaron automáticamente los testimonios de violencia sexual publicados con la etiqueta \#Cuéntalo y, en el Perú, \citet{aguirre2022} aplicaron \acrshort{bert} para detectar ciberacoso en Twitter. En Ecuador, \citet{imbaquinga2025} integraron un detector de cibergrooming en un prototipo web, aunque lo entrenaron con conversaciones en inglés.
+
+Sin embargo, todos estos trabajos usan publicaciones de redes sociales o mensajes, no relatos de estudiantes universitarios, y algunos se evaluaron de una manera que puede inflar los resultados \citep{kapoor2023}. En los antecedentes revisados no se encontró un modelo entrenado con relatos de estudiantes universitarios peruanos para detectar acoso sexual.
+
+Esta tesis propone desarrollar ese modelo. La idea es simple de enunciar: dado un relato escrito por un estudiante, el modelo \acrshort{beto} debe indicar si describe o no una situación de acoso sexual. Para lograrlo se construirá un \glslink{corpus}{corpus} de 400 a 600 relatos aportados voluntariamente por estudiantes de la \acrshort{unsaac}, anonimizados y etiquetados con una guía revisada por especialistas.
+
+Con ese \glslink{corpus}{corpus} se ajustará el modelo \acrshort{beto} y se entrenarán, en las mismas condiciones, los clasificadores clásicos de comparación; luego el modelo se probará una sola vez con relatos que no intervinieron en el entrenamiento. Antes de la recolección, todo el procedimiento se prueba con un \glslink{corpus}{corpus} simulado que reproduce la estructura del formulario.
+
+Su desempeño se medirá con el macro F1, la precisión y la \glslink{exhaustividad}{exhaustividad}, y se comparará con una \glslink{lineabaselexica}{línea base léxica} que solo busca palabras clave. Finalmente, el modelo se integrará en un prototipo que sirva de apoyo a las personas encargadas de revisar estos casos.
+
+En ese marco, la investigación responde al siguiente problema general: ¿cómo automatizar la clasificación binaria de acoso sexual mediante el modelo \acrshort{beto} con \glslink{ajustefino}{ajuste fino} en relatos de estudiantes de la \acrshort{unsaac}? El objetivo general es automatizar esa clasificación mediante el modelo \acrshort{beto} con \glslink{ajustefino}{ajuste fino}.
+
+Para alcanzarlo, el trabajo se divide en tres fases, cada una con su objetivo específico: en la caracterización se describirán los relatos de acoso sexual mediante una anotación con guía especializada; en el diseño se construirá un modelo de clasificación binaria con \glslink{ajustefino}{ajuste fino} de \acrshort{beto}, comparado con clasificadores clásicos; y en la validación se determinará en qué medida la implementación del modelo mejora la \glslink{exhaustividad}{exhaustividad} y el macro F1 frente a una \glslink{lineabaselexica}{línea base léxica}.
+
+La hipótesis general sostiene que el modelo \acrshort{beto} con \glslink{ajustefino}{ajuste fino} automatiza la clasificación binaria de acoso sexual en relatos de estudiantes de la \acrshort{unsaac} con un desempeño significativamente superior al de una \glslink{lineabaselexica}{línea base léxica}.
+
+El valor de este trabajo es de tres tipos. En lo científico, aporta evidencia sobre qué tan bien aprende un modelo de lenguaje en español a reconocer el acoso en relatos y en qué casos se equivoca.
+
+En lo metodológico, deja un procedimiento para recolectar, anonimizar, etiquetar y evaluar textos sensibles sin que los datos de prueba se filtren en el entrenamiento. En lo tecnológico, entrega un modelo validado y un prototipo que la universidad podría usar como apoyo en sus oficinas de orientación.
+
+El documento se organiza en cinco capítulos. El primero presenta los aspectos generales: el problema, la justificación, los objetivos, la delimitación y la metodología. El segundo reúne el marco teórico: los antecedentes internacionales, nacionales y regionales que muestran el vacío, las bases teóricas de los modelos y las métricas, y las tecnologías que se usarán.
+
+El tercero presenta las hipótesis y las variables, y describe cómo se desarrollará la propuesta en tres fases, caracterización, diseño y validación, una por cada objetivo específico. El cuarto presenta la experimentación con el \glslink{corpus}{corpus} simulado: el entorno utilizado, la limpieza y anonimización de los textos, el análisis exploratorio, el ajuste y la comparación de los modelos, el contraste de las hipótesis y el análisis de la robustez y de los errores. El quinto organiza los resultados por objetivo e hipótesis, los discute frente a los antecedentes y presenta los aportes y las limitaciones de la investigación. Al final se incluyen las conclusiones, las recomendaciones, la bibliografía y los anexos.

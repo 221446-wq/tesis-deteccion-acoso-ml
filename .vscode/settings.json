@@ -1,0 +1,22 @@
+{
+    // Compilar solo al guardar (no cada vez que cambia un archivo), para evitar compilaciones encadenadas
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    // Ignorar el comentario "% !TeX program" y usar siempre la receta, que sí ejecuta BibTeX
+    "latex-workshop.latex.build.forceRecipeUsage": true,
+    "latex-workshop.latex.recipe.default": "first",
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "pdflatex ➞ bibtex ➞ pdflatex × 2 (latexmk)",
+            "tools": ["latexmk"]
+        }
+    ],
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-pdf", "-outdir=%OUTDIR%", "%DOC%"]
+        }
+    ],
+    // Abrir el PDF en una pestaña de VS Code
+    "latex-workshop.view.pdf.viewer": "tab"
+}

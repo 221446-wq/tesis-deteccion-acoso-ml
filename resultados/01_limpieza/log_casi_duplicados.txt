@@ -1,0 +1,18 @@
+[00:21:25] Entrada: corpus/limpio/corpus_limpio.csv (861267 relatos)
+[00:21:46] TF-IDF: 861267 x 4194304 (no nulos: 41148297)
+[00:21:49] Validación antes: 17.78 % de una muestra de 20000 tiene un casi duplicado dentro de la muestra
+[00:22:28] Pasada 1: 34306463 candidatos, 445985 verificados, 163451 eliminados
+[00:22:50] Pasada 2: 30021221 candidatos, 120472 verificados, 54460 eliminados
+[00:23:10] Pasada 3: 28246673 candidatos, 49925 verificados, 25194 eliminados
+[00:23:28] Pasada 4: 27434178 candidatos, 21043 verificados, 12208 eliminados
+[00:23:46] Pasada 5: 27331821 candidatos, 17722 verificados, 10098 eliminados
+[00:24:04] Pasada 6: 26850334 candidatos, 9340 verificados, 5729 eliminados
+[00:24:22] Pasada 7: 27067858 candidatos, 7781 verificados, 5042 eliminados
+[00:24:40] Pasada 8: 26644867 candidatos, 5629 verificados, 3686 eliminados
+[00:24:58] Pasada 9: 26296204 candidatos, 3819 verificados, 2625 eliminados
+[00:25:15] Pasada 10: 26787177 candidatos, 2695 verificados, 1948 eliminados
+[00:25:33] Pasada 11: 26663673 candidatos, 2413 verificados, 1726 eliminados
+[00:25:49] Pasada 12: 26284650 candidatos, 1489 verificados, 1116 eliminados
+[00:25:49] Eliminados por casi duplicado: 278766; por etiqueta contradictoria: 11284; conservados: 571217
+[00:25:52] Validación después: 0.30 % de una muestra de 20000 tiene un casi duplicado dentro de la muestra
+[00:26:03] Archivos: corpus/limpio/corpus_final.csv, corpus/limpio/descartes_casi_duplicados.csv (279 s)

@@ -1,0 +1,214 @@
+\usepackage[spanish]{babel}   % español
+\usepackage[utf8]{inputenc}   % acentos sin codigo
+\usepackage[T1]{fontenc}      % tildes correctas en el PDF (copiar/buscar)
+\usepackage[letterpaper,margin=2.54cm,headheight=15pt]{geometry} % APA 7: hoja carta, márgenes de 2,54 cm
+\usepackage{mathptmx}         % APA 7: fuente tipo Times New Roman de 12 pt
+\usepackage{indentfirst}      % APA 7: sangría también en el primer párrafo
+\usepackage{fancyhdr}         % APA 7: número de página arriba a la derecha
+\usepackage{amssymb, amsmath} % Paquetes matemáticos de la American Mathematical Society
+\usepackage{graphicx}		  % para imagenes
+\usepackage{float} 		      % para imagenes en lugar solicitado H
+\usepackage{listings}	      % para codigo fuente
+\usepackage{enumitem}         % listas con etiquetas personalizadas (PE1, OE1, HE1)
+\usepackage{setspace}         % interlineado (APA 7: doble espacio)
+\usepackage{titlesec}         % formato de capítulos
+\usepackage[round,sort]{natbib} % citas autor-fecha APA (varias citas en orden alfabético)
+\usepackage{xurl}			  % referencias bibliograficas WEB
+\usepackage{ragged2e}         % alineacion de texto
+\usepackage{subcaption}	      % para imagenes multiples
+\usepackage{booktabs}         % Líneas elegantes en tablas
+\usepackage{threeparttable}   % Notas al pie en tablas
+\usepackage{array}            % columnas p{} con formato
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\leavevmode}p{#1}} % columna alineada a la izquierda
+\usepackage{longtable}        % tablas largas (abreviaturas, glosario)
+\usepackage{hanging}          % sangría francesa en las referencias de los antecedentes
+\usepackage{pdflscape}        % páginas horizontales (matriz de consistencia)
+\usepackage{multirow}         % celdas combinadas
+\usepackage{pifont}           % símbolos de verificación
+\usepackage[absolute,overlay]{textpos}
+\usepackage[most]{tcolorbox}
+\usepackage{orcidlink}
+\usepackage{csquotes}         % para uso de comillas
+\usepackage[table]{xcolor}    % tablas de colores
+\usepackage{tikz}             % diagramas
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, babel}
+\usepackage{pgfgantt}         % diagrama de Gantt (cronograma)
+\usepackage{algorithm}        % algoritmos
+\usepackage{algpseudocode}
+\usepackage[titles]{tocloft}  % índices personalizados (ecuaciones y anexos)
+\usepackage{hyperref} 		  % para generar marcadores en el PDF ponerlo antes del \begin{document}
+% Abreviaturas y glosario enlazados (sin paquetes externos):
+% - en el texto: \acrshort{clave} y \glslink{clave}{texto}
+% - al hacer clic en ellos se va a su definición en el listado
+% - en los listados solo aparecen las entradas usadas en el contenido
+\makeatletter
+\newcommand{\abbr@lista}{}
+\newcommand{\glos@lista}{}
+\newcommand{\nuevaabrev}[3]{%
+  \expandafter\def\csname abbr@s@#1\endcsname{#2}%
+  \expandafter\def\csname abbr@l@#1\endcsname{#3}%
+  \g@addto@macro\abbr@lista{\abbr@item{#1}}}
+\newcommand{\nuevotermino}[3]{%
+  \expandafter\def\csname glos@n@#1\endcsname{#2}%
+  \expandafter\def\csname glos@d@#1\endcsname{#3}%
+  \g@addto@macro\glos@lista{\glos@item{#1}}}
+\newcommand{\abbrusado}[1]{\expandafter\gdef\csname abbr@u@#1\endcsname{}}
+\newcommand{\glosusado}[1]{\expandafter\gdef\csname glos@u@#1\endcsname{}}
+% Registro de páginas: cada aparición deja un ancla propia en el texto y escribe
+% (clave, página, ancla) en el .aux. Al compilar de nuevo se arma la lista
+% "3, 5, 12" sin repetir páginas y cada número es un enlace al lugar exacto.
+\newcounter{ocurrencia}
+\newcommand{\registrapagina}[4]{% #1 prefijo, #2 clave, #3 página, #4 ancla
+  \expandafter\ifx\csname #1@pp@#2\endcsname\relax
+    \expandafter\gdef\csname #1@pp@#2\endcsname{\paglink{#4}{#3}}%
+    \expandafter\xdef\csname #1@pg@#2\endcsname{#3}%
+  \else
+    \edef\reg@tmp{\noexpand\in@{, #3,}{, \csname #1@pg@#2\endcsname,}}\reg@tmp
+    \ifin@\else
+      \expandafter\xdef\csname #1@pg@#2\endcsname{\csname #1@pg@#2\endcsname, #3}%
+      \expandafter\g@addto@macro\csname #1@pp@#2\endcsname{, \paglink{#4}{#3}}%
+    \fi
+  \fi}
+\newcommand{\paglink}[2]{\hyperlink{occ.#1}{#2}}% número de página clicable
+\newif\ifpaginaromana
+\def\pagina@txt{\ifpaginaromana\@Roman\c@page\else\number\c@page\fi}
+% Lectura del .aux (\abbrpagina/\glospagina de versiones anteriores se ignoran)
+\newcommand{\abbrpagina}[2]{}
+\newcommand{\glospagina}[2]{}
+\newcommand{\abbrocc}[3]{\abbrusado{#1}\registrapagina{abbr}{#1}{#2}{#3}}
+\newcommand{\glosocc}[3]{\glosusado{#1}\registrapagina{glos}{#1}{#2}{#3}}
+% Marca la aparición en el texto: ancla única + registro en el .aux
+\newcommand{\marcaocc}[2]{% #1 = \abbrocc | \glosocc, #2 clave
+  \edef\marca@tmp{\noexpand\protected@write\noexpand\@auxout{}%
+    {\noexpand\string\noexpand#1{#2}{\noexpand\pagina@txt}{\arabic{ocurrencia}}}}%
+  \marca@tmp}
+\DeclareRobustCommand{\acrshort}[1]{%
+  \stepcounter{ocurrencia}%
+  \hypertarget{occ.\arabic{ocurrencia}}{\hyperlink{abbr.#1}{\csname abbr@s@#1\endcsname}}%
+  \marcaocc{\abbrocc}{#1}}
+\DeclareRobustCommand{\glslink}[2]{%
+  \stepcounter{ocurrencia}%
+  \hypertarget{occ.\arabic{ocurrencia}}{\hyperlink{glos.#1}{#2}}%
+  \marcaocc{\glosocc}{#1}}
+\newcommand{\abbr@filas}{}
+\newcommand{\abbr@fila}[1]{\leavevmode\hypertarget{abbr.#1}{\csname abbr@s@#1\endcsname} & \csname abbr@l@#1\endcsname & \csname abbr@pp@#1\endcsname \\}
+\newcommand{\glos@fila}[1]{\leavevmode\hypertarget{glos.#1}{\csname glos@n@#1\endcsname} & \csname glos@d@#1\endcsname. & \csname glos@pp@#1\endcsname \\}
+\newcommand{\imprimirabreviaturas}{%
+  \gdef\abbr@filas{}%
+  \def\abbr@item##1{\ifcsname abbr@u@##1\endcsname\g@addto@macro\abbr@filas{\abbr@fila{##1}}\fi}%
+  \abbr@lista
+  \begin{longtable}{@{}L{2.6cm} L{8.9cm} L{4.1cm}@{}}\textbf{Abreviatura} & \textbf{Significado} & \textbf{Páginas} \\[4pt]\endhead \abbr@filas\end{longtable}}
+\newcommand{\imprimirglosario}{%
+  \gdef\abbr@filas{}%
+  \def\glos@item##1{\ifcsname glos@u@##1\endcsname\g@addto@macro\abbr@filas{\glos@fila{##1}}\fi}%
+  \glos@lista
+  \begin{longtable}{@{}L{3.6cm} L{8.4cm} L{3.6cm}@{}}\textbf{Término} & \textbf{Definición} & \textbf{Páginas} \\[4pt]\endhead \abbr@filas\end{longtable}}
+\makeatother
+
+% símbolos para la matriz del estado del arte
+\newcommand{\cumple}{\textcolor{green!50!black}{\ding{51}}}
+\newcommand{\nocumple}{\textcolor{red!70!black}{\ding{55}}}
+\newcommand{\parcial}{\textcolor{orange}{$\sim$}}
+
+% nivel 4 APA: sangrado, negrita y con punto; el texto continúa en la misma línea
+\newcommand{\nivelcuatro}[1]{\par\textbf{#1.}\ }
+
+% colores del título de la carátula
+\definecolor{tituloAzul}{RGB}{58,98,150}
+\definecolor{tituloRojo}{RGB}{186,74,52}
+\definecolor{tituloOro}{RGB}{46,125,70}   % verde: [C] Contexto
+% colores de la matriz de consistencia: [P] azul, [T] rojo, [C] verde
+
+
+% Colores estandarizados por el docente para las tres partes del título:
+% proceso/acción (café), tecnología/método (rojo), contexto/aplicación (verde)
+\definecolor{colorProceso}{RGB}{125,75,30}
+\definecolor{colorTecnologia}{RGB}{200,25,25}
+\definecolor{colorContexto}{RGB}{20,125,45}
+\newcommand{\Pp}[1]{\textcolor{colorProceso}{#1}}
+\newcommand{\Tt}[1]{\textcolor{colorTecnologia}{#1}}
+\newcommand{\Cc}[1]{\textcolor{colorContexto}{#1}}
+
+%para imagenes y tablas estilo APA7
+\captionsetup[figure]{font={normalsize,doublespacing}, labelfont={bf}, textfont={it} ,labelformat={default}, labelsep=newline, name={Figura }, justification=raggedright,singlelinecheck=false} %-----formato del caption figure
+\captionsetup[table]{font={normalsize,doublespacing}, labelfont={bf}, textfont={it} ,labelformat={default}, labelsep=newline, name={Tabla },justification=raggedright,singlelinecheck=false} %-----formato del caption table
+
+% algoritmos en español
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\listalgorithmname}{Índice de algoritmos}
+\renewcommand{\thealgorithm}{\arabic{algorithm}}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Salida:}}
+
+% índice de ecuaciones
+\newcommand{\listequationsname}{Índice de ecuaciones}
+\newlistof{ecuaciones}{equ}{\listequationsname}
+\newcommand{\ecuacion}[1]{%
+  \addcontentsline{equ}{ecuaciones}{\protect\numberline{\theequation}#1}}
+\setlength{\cftecuacionesnumwidth}{2.5em}
+
+% índice de anexos
+\newcommand{\listanexosname}{Índice de anexos}
+\newlistof{anexos}{anx}{\listanexosname}
+\setlength{\cftanexosnumwidth}{2.5em}
+\newcommand{\anexo}[2]{% \anexo{letra}{título}
+  \newpage
+  \phantomsection
+  \section*{Anexo #1. #2}
+  \addcontentsline{anx}{anexos}{\protect\numberline{#1}#2}
+  \addcontentsline{toc}{chapter}{Anexo #1. #2}}
+
+\hypersetup{hidelinks, % enlaces sin color propio: heredan el color del texto (café/rojo/verde)
+		pdfstartview=Fit,
+		breaklinks=true
+	}	%para quitar marco rojo
+
+% capítulos en números romanos (Capítulo I) y secciones 1.1, 1.1.1
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+% numeración continua de tablas, figuras y ecuaciones (APA 7)
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{equation}{chapter}
+
+% formato de los títulos de capítulo
+% APA 7 - nivel 1: centrado y negrita; nivel 2: izquierda y negrita; nivel 3: izquierda, negrita y cursiva
+\titleformat{\chapter}[display]{\normalfont\bfseries\centering\normalsize}{CAPÍTULO \Roman{chapter}}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{name=\chapter,numberless}[block]{\normalfont\bfseries\centering\normalsize}{}{0pt}{}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{12pt}
+\titleformat{\section}{\normalfont\bfseries\normalsize}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\bfseries\itshape\normalsize}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\itshape\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{0pt}
+\titlespacing*{\subsection}{0pt}{12pt}{0pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{0pt}
+
+% APA 7: número de página en la esquina superior derecha, sin línea
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% índice general: "Capítulo I. Generalidades"
+\renewcommand{\cftchappresnum}{\chaptername\ }
+\renewcommand{\cftchapaftersnum}{.}
+\setlength{\cftchapnumwidth}{7.5em}
+
+\urlstyle{same} % APA 7: URL y DOI en la misma fuente del texto
+% referencias APA 7: sangría francesa de 1,27 cm
+\setlength{\bibhang}{1.27cm}
+\setlength{\bibsep}{0pt}
+
+% APA 7: doble interlineado, alineado a la izquierda (sin justificar), sangría de 1,27 cm y sin espacio adicional entre párrafos
+\doublespacing
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.27cm}
+\setlength{\RaggedRightParindent}{1.27cm}
+\AtBeginDocument{\RaggedRight}
+\widowpenalty=10000
+\clubpenalty=10000
+
+% evita desbordes de línea con títulos largos en inglés
+\setlength{\emergencystretch}{3em}

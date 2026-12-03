@@ -1,0 +1,5 @@
+Hipótesis,Indicador,Resultado,p (Holm),Decisión
+General,Δ macro F1 (m* − léxica),"+0.2771  IC [+0.2739, +0.2801]",0.0e+00,Se rechaza H0
+HE1,κ de Cohen entre anotadores,No disponible (una sola etiqueta por relato),—,No contrastable
+HE2,Δ exhaustividad BETO (ponderación − sin),"+0.0595  IC [+0.0572, +0.0617]",0.0e+00,Se acepta
+HE3,Exhaustividad m* vs léxica (global / sin términos explícitos),0.999 vs 0.492 / 0.998 vs 0.000,0.0e+00,Se acepta

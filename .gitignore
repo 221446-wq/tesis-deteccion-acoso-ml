@@ -1,35 +1,53 @@
-# Datos sensibles: nunca se suben
-datos/**
-!datos/README.md
+# ============================================================
+#  .gitignore de la tesis: qué NO se sube al repositorio
+# ============================================================
 
-# Modelos entrenados y salidas pesadas
-*.pt
-*.bin
-*.safetensors
+# --- Datos sensibles: NUNCA subir --------------------------------
+# Claves de retiro de los participantes (archivo de acceso restringido)
+claves_retiro.csv
+**/claves_retiro.csv
+
+# --- Datos y modelos: demasiado grandes para git (límite de GitHub: 100 MB por archivo)
+# Se entregan aparte en Entrega_Datos_y_Modelo.zip
+corpus/
 modelos/
+*.zip
+*.safetensors
 
-# Python
+# --- Entornos de Python: se recrean con requirements.txt ---------
+.venv/
+.vendor_py310/
 __pycache__/
 *.pyc
-.venv/
 .ipynb_checkpoints/
 
-# Node
-node_modules/
+# --- Copias de seguridad y duplicados ------------------------------
+respaldo_corrida_*/
+Plan Tesis/respaldo/
+# La carpeta de entrega es una copia de scripts/, notebooks/, resultados/ y la tesis
+Entrega_Tesis_Pamela_Diaz_Misme/
 
-# LaTeX
+# --- Artículos de terceros (PDF con derechos de autor) -------------
+# Se conserva solo la lista de artículos (LEEME_articulos.md)
+articulos_bibliografia/*.pdf
+
+# --- Archivos auxiliares de LaTeX (se regeneran al compilar) -------
 *.aux
+*.anx
 *.bbl
-*.bcf
 *.blg
+*.equ
 *.fdb_latexmk
 *.fls
-*.log
-*.out
-*.run.xml
-*.toc
+*.loa
 *.lof
 *.lot
-*.loa
-*.equ
-*.anx
+*.out
+*.toc
+*.log
+*.synctex.gz
+Plan Tesis/vista_previa_*.pdf
+
+# --- Sistema y editor ----------------------------------------------
+.DS_Store
+Thumbs.db

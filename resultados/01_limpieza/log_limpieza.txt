@@ -1,0 +1,15 @@
+[00:19:04] Entrada: corpus/formulario_etiquetado.csv (357.1 MB)
+[00:19:04] Lematización: simplemma 2.0.0
+[00:19:49] Perfilado: 1070832 filas, 10 columnas, 0 filas mal formadas; fechas 2026-12-01 09:00:00 a 2026-12-13 23:39:00 (ordenadas)
+[00:19:49] Nombres propios detectados tras títulos/trato (44): Brayan, Carla, Codnori, Condori, Conndori, Coondori, Diego, Floers, Flore, Flores, Florse, Fores, Gutierez, Gutierre, Gutierreez, Gutierrez, Gutierrrez, Guttierrez, Huaman, Huamman, Jhon, Kevin, Lucia, Maamani, Maman, Mamani, Mamnai, Mmaani, Qiuspe, Quipse, Quise, Quisep, Quisp, Quispe, Quisspe, Quuispe, Ramiirez, Ramirez, Ramirezz, Rosa, Vaargas, Varga, Vargas, Yessica
+[00:19:49]   de ellos, también palabras comunes (solo tras título/trato): Flore, Flores, Fores, Lucia, Maman, Quise, Rosa
+[00:19:49] Procesos para el trabajo por relato: 12
+[00:20:07]   ... 200000 filas procesadas
+[00:20:21]   ... 400000 filas procesadas
+[00:20:36]   ... 600000 filas procesadas
+[00:20:52]   ... 800000 filas procesadas
+[00:21:07]   ... 1000000 filas procesadas
+[00:21:21] Limpieza terminada: 861267 relatos conservados de 1070832 (137 s)
+[00:21:22] Longitud (palabras): Q1=42.0 mediana=46.0 Q3=55.0 límites=[22.5, 74.5] atípicos: 0 bajos, 64549 altos
+[00:21:22] Etiquetas contradictorias entre duplicados: 49
+[00:21:22] Archivos escritos en corpus/limpio/ y resultados/01_limpieza/

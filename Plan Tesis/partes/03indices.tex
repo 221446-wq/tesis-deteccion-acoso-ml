@@ -1,0 +1,52 @@
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice General}
+\renewcommand{\contentsname}{Índice General}
+\tableofcontents
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de Tablas}
+\renewcommand{\listtablename}{Índice de Tablas}
+\renewcommand{\tablename}{Tabla}
+\listoftables
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de Figuras}
+\renewcommand{\listfigurename}{Índice de Figuras}
+\listoffigures
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de Algoritmos}
+\renewcommand{\listalgorithmname}{Índice de Algoritmos}
+\listofalgorithms
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de Ecuaciones}
+\renewcommand{\listequationsname}{Índice de Ecuaciones}
+\listofecuaciones
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de Anexos}
+\renewcommand{\listanexosname}{Índice de Anexos}
+\listofanexos
+
+% Solo aparecen las abreviaturas y términos usados en el texto (enlazados)
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Listado de Abreviaturas}
+\chapter*{Listado de Abreviaturas}
+\imprimirabreviaturas
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Glosario de Términos}
+\chapter*{Glosario de Términos}
+\imprimirglosario
+
+% las tablas largas de los listados incrementan el contador de tablas
+\setcounter{table}{0}
