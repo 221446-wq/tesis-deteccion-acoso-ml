@@ -117,17 +117,23 @@
 \definecolor{tituloAzul}{RGB}{58,98,150}
 \definecolor{tituloRojo}{RGB}{186,74,52}
 \definecolor{tituloOro}{RGB}{46,125,70}   % verde: [C] Contexto
-% colores de la matriz de consistencia: [P] azul, [T] rojo, [C] verde
+% colores de la matriz de consistencia: [P] azul, [T] rojo, [C] verde (ver colorProceso, colorTecnologia, colorContexto)
 
 
 % Colores estandarizados por el docente para las tres partes del título:
-% proceso/acción (café), tecnología/método (rojo), contexto/aplicación (verde)
-\definecolor{colorProceso}{RGB}{125,75,30}
+% proceso/acción (azul), tecnología/método (rojo), contexto/aplicación (verde)
+\definecolor{colorProceso}{RGB}{30,80,170}
 \definecolor{colorTecnologia}{RGB}{200,25,25}
 \definecolor{colorContexto}{RGB}{20,125,45}
 \newcommand{\Pp}[1]{\textcolor{colorProceso}{#1}}
 \newcommand{\Tt}[1]{\textcolor{colorTecnologia}{#1}}
 \newcommand{\Cc}[1]{\textcolor{colorContexto}{#1}}
+
+% Colores de los párrafos de la introducción (uno por parte)
+\definecolor{introRojo}{RGB}{200,25,25}      % contextualización y problema; propuesta y objetivos
+\definecolor{introAzul}{RGB}{30,80,170}      % tecnología
+\definecolor{introVerde}{RGB}{20,125,45}     % vacío o brecha
+\definecolor{introAmarillo}{RGB}{185,135,0}  % problemas específicos (amarillo oscuro, legible en papel)
 
 %para imagenes y tablas estilo APA7
 \captionsetup[figure]{font={normalsize,doublespacing}, labelfont={bf}, textfont={it} ,labelformat={default}, labelsep=newline, name={Figura }, justification=raggedright,singlelinecheck=false} %-----formato del caption figure
@@ -158,7 +164,7 @@
   \addcontentsline{anx}{anexos}{\protect\numberline{#1}#2}
   \addcontentsline{toc}{chapter}{Anexo #1. #2}}
 
-\hypersetup{hidelinks, % enlaces sin color propio: heredan el color del texto (café/rojo/verde)
+\hypersetup{hidelinks, % enlaces sin color propio: heredan el color del texto (azul/rojo/verde)
 		pdfstartview=Fit,
 		breaklinks=true
 	}	%para quitar marco rojo
