@@ -31,7 +31,8 @@ Este repositorio contiene el código, los cuadernos, los resultados y la fuente 
 ├── notebooks/               ← cuadernos ejecutados (.ipynb) y su versión para navegador (.html)
 │   ├── 01_limpieza_y_EDA        limpieza y análisis exploratorio (cap. IV, fase 1)
 │   ├── 02_experimentacion       modelos, prueba, hipótesis, robustez y errores (cap. IV, fases 2 y 3)
-│   └── 03_discusion             resultados por objetivo, discusión con los antecedentes y conclusiones (cap. V)
+│   ├── 03_discusion             resultados por objetivo, discusión con los antecedentes y conclusiones (cap. V)
+│   └── 04_probar_modelo         clasificar relatos nuevos con el modelo m* (requiere el modelo descomprimido)
 ├── resultados/              ← métricas, predicciones, tablas y figuras que producen los scripts y cuadernos
 ├── Plan Tesis/              ← fuente LaTeX de la tesis y PDF compilado
 └── articulos_bibliografia/  ← lista de las fuentes consultadas (los PDF no se incluyen por derechos de autor)
@@ -129,7 +130,28 @@ La celda final del cuaderno 03 recalcula las cifras que citan el capítulo V y l
 - La limpieza, la partición, las líneas base y los nueve modelos clásicos dan **exactamente** los mismos resultados en cada ejecución; se comprobó archivo por archivo.
 - El entrenamiento de BETO en GPU (opción B) **no es idéntico bit a bit** entre ejecuciones, por cómo la GPU ordena las sumas en paralelo. Al repetirlo para la tesis, el macro F1 cambió como máximo 0,0001, y la precisión y la exhaustividad de BETO sin tratamiento hasta 0,006. La configuración elegida y las decisiones sobre las hipótesis no cambiaron. Si en la opción B la celda final del cuaderno 03 señala alguna cifra de BETO, por ejemplo el número exacto de falsos negativos, se debe a esta variación y no a un error.
 
-## 7. Recompilar la tesis
+## 7. Probar el modelo con relatos nuevos
+
+Con el modelo descomprimido (sección 4) se puede clasificar cualquier relato. La forma más cómoda es el cuaderno **`notebooks/04_probar_modelo.ipynb`**: se escribe el relato en una celda, se ejecuta y muestra la clase, la probabilidad y las palabras que más influyeron. Cuaderno y script aplican la misma preparación que recibió el texto de entrenamiento (anonimización, sin emojis); con una probabilidad de acoso de 0,5 o más, el relato se clasifica como «con acoso sexual», igual que en la evaluación.
+
+También puede hacerse desde la terminal:
+
+```bash
+# uno o varios relatos entre comillas
+python scripts/06_predecir.py "el profesor me dijo que si salía con él me subía la nota"
+
+# modo interactivo: escriba un relato y pulse Enter (línea vacía para salir)
+python scripts/06_predecir.py
+
+# un archivo de texto con un relato por línea
+python scripts/06_predecir.py --archivo relatos.txt
+```
+
+Por defecto usa el modelo elegido, m* (`modelos/beto_ponderacion`); con `--modelo modelos/beto_sin_tratamiento` se prueba el otro. Funciona sin GPU (`--cpu`), solo más lento.
+
+**Importante:** el modelo se entrenó con un corpus **simulado**. Sirve para probar el procedimiento, no para decidir sobre casos reales, y puede equivocarse con relatos que se alejan de las plantillas del corpus.
+
+## 8. Recompilar la tesis
 
 ```bash
 cd "Plan Tesis"
@@ -138,7 +160,7 @@ latexmk -pdf 221446_PAMELA_DIAZ_MISME.tex
 
 `latexmk` ejecuta pdfLaTeX, BibTeX y pdfLaTeX las veces necesarias. Las figuras del capítulo IV (`imagenes/cap4/`) y del capítulo V (`imagenes/cap5/`) son copias de las que genera el paso 7 en `resultados/*/figuras/tesis/`, en PDF vectorial.
 
-## 8. Correspondencia entre la tesis, el código y los resultados
+## 9. Correspondencia entre la tesis, el código y los resultados
 
 | Sección de la tesis | Script | Cuaderno | Resultados |
 |---|---|---|---|
@@ -152,7 +174,7 @@ latexmk -pdf 221446_PAMELA_DIAZ_MISME.tex
 | 4.4 Robustez sin frases plantilla | `03b_prueba_sin_plantillas.py` | 02, sección 6 | `corpus/particiones/` |
 | Capítulo V: resultados, discusión, aportes y conclusiones | — | 03 | `resultados/04_discusion/` |
 
-## 9. Consideraciones éticas
+## 10. Consideraciones éticas
 
 - Todo el procesamiento se hace en el equipo local; los relatos no se envían a servicios externos.
 - Las claves de retiro se guardan aparte, con acceso restringido, y no forman parte del repositorio.
