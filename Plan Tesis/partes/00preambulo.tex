@@ -139,6 +139,69 @@
 \captionsetup[figure]{font={normalsize,doublespacing}, labelfont={bf}, textfont={it} ,labelformat={default}, labelsep=newline, name={Figura }, justification=raggedright,singlelinecheck=false} %-----formato del caption figure
 \captionsetup[table]{font={normalsize,doublespacing}, labelfont={bf}, textfont={it} ,labelformat={default}, labelsep=newline, name={Tabla },justification=raggedright,singlelinecheck=false} %-----formato del caption table
 
+% =====================================================================
+% PLANTILLAS APA 7 PARA TABLAS Y FIGURAS
+% Con ellas cada tabla o figura sale siempre con el mismo formato:
+% «Tabla N» en negrita, título en cursiva debajo, líneas solo horizontales
+% (superior, bajo encabezados e inferior) y la «Nota.» en cursiva al final.
+% ---------------------------------------------------------------------
+% TABLA
+%   \begin{tablaapa}[ajustes][ubicación]{Título}{tab:etiqueta}{columnas}{Texto de la nota.}
+%   \textbf{Encabezado 1} & \textbf{Encabezado 2} \\
+%   \midrule
+%   dato & dato \\
+%   \end{tablaapa}
+%   - columnas: L{4cm} (texto a la izquierda con ancho fijo), r, c, l...
+%   - ajustes (opcional): \small, \footnotesize, \setlength{\tabcolsep}{3pt},
+%     \renewcommand{\arraystretch}{1.12}... (por defecto, interlineado 1.2)
+%   - ubicación (opcional): H por defecto (la tabla queda donde se escribe)
+%   - \toprule y \bottomrule los pone la plantilla; solo se escribe \midrule.
+%   - \notapequena en los ajustes pone la nota en letra más pequeña (tablas grandes)
+\newcommand{\fuentenotaapa}{}
+\newcommand{\notapequena}{\renewcommand{\fuentenotaapa}{\scriptsize}}
+\NewDocumentEnvironment{tablaapa}{O{} O{H} m m m +m}
+  {\begin{table}[#2]\centering\begin{threeparttable}%
+   \caption{#3}\label{#4}%
+   \renewcommand{\arraystretch}{1.2}#1%
+   \begin{tabular}{@{}#5@{}}\toprule}
+  {\bottomrule\end{tabular}%
+   \begin{tablenotes}\fuentenotaapa\item \textit{Nota.} #6\end{tablenotes}%
+   \end{threeparttable}\end{table}}
+% ---------------------------------------------------------------------
+% FIGURA CON IMAGEN
+%   \imagenapa[ancho]{imagenes/carpeta/archivo.pdf}{Título}{fig:etiqueta}{Texto de la nota.}
+%   - ancho (opcional): 0.9\textwidth por defecto
+% FIGURA CON OTRO CONTENIDO (TikZ, varias imágenes...)
+%   \begin{figuraapa}{Título}{fig:etiqueta}{Texto de la nota.}
+%   ... contenido ...
+%   \end{figuraapa}
+\NewDocumentEnvironment{figuraapa}{m m +m}
+  {\begin{figure}[H]\caption{#1}\label{#2}\centering}
+  {\par\raggedright\textit{Nota.} #3\end{figure}}
+\NewDocumentCommand{\imagenapa}{O{0.9\textwidth} m m m +m}
+  {\begin{figuraapa}{#3}{#4}{#5}\includegraphics[width=#1]{#2}\end{figuraapa}}
+% ---------------------------------------------------------------------
+% PÁGINA HORIZONTAL (para tablas muy anchas)
+%   \begin{paginahorizontal}
+%   \begin{tablaapa}...\end{tablaapa}
+%   \end{paginahorizontal}
+%   La hoja es realmente horizontal (11 x 8,5 in), con los mismos márgenes
+%   y el número de página arriba a la derecha: se ve igual en pantalla e impresa.
+\makeatletter
+\newcommand{\alturapagina@}{\global\@colht\textheight\global\@colroom\textheight\global\vsize\textheight}
+\NewDocumentEnvironment{paginahorizontal}{}
+  {\clearpage
+   \setlength{\pdfpagewidth}{11in}\setlength{\pdfpageheight}{8.5in}%
+   \setlength{\paperwidth}{11in}\setlength{\paperheight}{8.5in}%
+   \addtolength{\textwidth}{2.5in}\addtolength{\textheight}{-2.5in}%
+   \setlength{\hsize}{\textwidth}\setlength{\linewidth}{\textwidth}%
+   \setlength{\columnwidth}{\textwidth}\setlength{\headwidth}{\textwidth}%
+   \alturapagina@}
+  {\clearpage}
+\AfterEndEnvironment{paginahorizontal}{\alturapagina@}
+\makeatother
+% =====================================================================
+
 % algoritmos en español
 \floatname{algorithm}{Algoritmo}
 \renewcommand{\listalgorithmname}{Índice de algoritmos}

@@ -51,3 +51,6 @@ Plan Tesis/vista_previa_*.pdf
 # --- Sistema y editor ----------------------------------------------
 .DS_Store
 Thumbs.db
+
+# Carpeta para la exposición del Capítulo IV (copia de capítulo, notebooks, scripts y figuras)
+Presentacion_Capitulo_IV/

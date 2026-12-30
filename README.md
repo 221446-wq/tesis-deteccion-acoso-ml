@@ -38,7 +38,7 @@ Este repositorio contiene el código, los cuadernos, los resultados y la fuente 
 └── articulos_bibliografia/  ← lista de las fuentes consultadas (los PDF no se incluyen por derechos de autor)
 ```
 
-Para **leer** los resultados no hace falta instalar nada: abra `Plan Tesis/221446_PAMELA_DIAZ_MISME.pdf` o los archivos `notebooks/*.html` en un navegador.
+Para **leer** los resultados no hace falta instalar nada: abra `Plan Tesis/221446_Diaz_Misme_Pamela.pdf` o los archivos `notebooks/*.html` en un navegador.
 
 **Lo que no está en el repositorio:**
 - El **corpus** y el **modelo entrenado**, por su tamaño (más de 2 GB). Van en el paquete `Entrega_Datos_y_Modelo.zip`; ver la sección 4.
@@ -155,7 +155,7 @@ Por defecto usa el modelo elegido, m* (`modelos/beto_ponderacion`); con `--model
 
 ```bash
 cd "Plan Tesis"
-latexmk -pdf 221446_PAMELA_DIAZ_MISME.tex
+latexmk -pdf 221446_Diaz_Misme_Pamela.tex
 ```
 
 `latexmk` ejecuta pdfLaTeX, BibTeX y pdfLaTeX las veces necesarias. Las figuras del capítulo IV (`imagenes/cap4/`) y del capítulo V (`imagenes/cap5/`) son copias de las que genera el paso 7 en `resultados/*/figuras/tesis/`, en PDF vectorial.

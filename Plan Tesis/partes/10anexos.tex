@@ -1,80 +1,69 @@
 % *************************
 % **       ANEXOS        **
 % *************************
-\begin{landscape}
+% Anexo A en una página horizontal (plantilla paginahorizontal del preámbulo)
+\begin{paginahorizontal}
+\begin{table}[H]
 \phantomsection
 \addcontentsline{anx}{anexos}{\protect\numberline{A}Matriz de Consistencia}
 \addcontentsline{toc}{chapter}{Anexo A. Matriz de Consistencia}
-\vspace*{-1.9cm}
 {\noindent\bfseries Anexo A. Matriz de Consistencia\par}
-
-\begin{table}[H]
 \begin{threeparttable}
 \caption{Matriz de Consistencia}
 \label{tab:consistencia}
 \scriptsize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.05}
-\begin{tabular}{@{}L{4.44cm} L{4.44cm} L{4.44cm} L{3.67cm} L{4.63cm}@{}}
-\multicolumn{5}{@{}L{22.4cm}@{}}{\footnotesize \textbf{Título:} \Tt{Modelo \acrshort{beto} con \glslink{ajustefino}{ajuste fino}} \Pp{para la clasificación binaria de acoso sexual} \Cc{en relatos de estudiantes de la \acrshort{unsaac}}} \\[4pt]
+\setstretch{1.0}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.98}
+\begin{tabular}{@{}L{4.6cm} L{4.6cm} L{6.0cm} L{3.0cm} L{3.6cm}@{}}
+\multicolumn{5}{@{}L{22.8cm}@{}}{\footnotesize \textbf{Título:} \Tt{Modelo \acrshort{beto} con \glslink{ajustefino}{ajuste fino}} \Pp{para la clasificación binaria de acoso sexual} \Cc{en relatos de estudiantes de la \acrshort{unsaac}}} \\[0pt]
 \toprule
 \textbf{Problemas} & \textbf{Objetivos} & \textbf{Hipótesis} & \textbf{Variables} & \textbf{Indicadores} \\
 \midrule
-\multicolumn{5}{@{}l@{}}{\textbf{\textit{Nivel general}}} \\[2pt]
-¿Cómo \Pp{automatizar la clasificación binaria de acoso sexual} mediante \Tt{el modelo \acrshort{beto} con \glslink{ajustefino}{ajuste fino}} \Cc{en relatos de estudiantes de la \acrshort{unsaac}}? &
-\Pp{Automatizar la clasificación binaria de acoso sexual} mediante \Tt{el modelo \acrshort{beto} con \glslink{ajustefino}{ajuste fino}} \Cc{en relatos de estudiantes de la \acrshort{unsaac}}. &
-\Tt{El modelo \acrshort{beto} con \glslink{ajustefino}{ajuste fino}} \Pp{automatiza la clasificación binaria de acoso sexual} \Cc{en relatos de estudiantes de la \acrshort{unsaac}} con un desempeño significativamente superior al de una \glslink{lineabaselexica}{línea base léxica}. &
+\multicolumn{5}{@{}l@{}}{\textbf{\textit{Nivel general}}} \\
+¿Cómo \Pp{automatizar la clasificación binaria de acoso sexual} mediante \Tt{un modelo basado en \acrshort{beto} con \glslink{ajustefino}{ajuste fino}} \Cc{en relatos de estudiantes de la \acrshort{unsaac}}, superando en \glslink{exhaustividad}{exhaustividad} y macro F1 a una \glslink{lineabaselexica}{línea base léxica}? &
+\Pp{Automatizar la clasificación binaria de acoso sexual} mediante \Tt{un modelo basado en \acrshort{beto} con \glslink{ajustefino}{ajuste fino}} \Cc{en relatos de estudiantes de la \acrshort{unsaac}}, superando en \glslink{exhaustividad}{exhaustividad} y macro F1 a una \glslink{lineabaselexica}{línea base léxica}. &
+$H_a$: \Tt{El modelo basado en \acrshort{beto} con \glslink{ajustefino}{ajuste fino}} \Pp{automatiza la clasificación binaria de acoso sexual} \Cc{en relatos de estudiantes de la \acrshort{unsaac}} con valores de \glslink{exhaustividad}{exhaustividad} (\textit{recall}) y macro F1 significativamente superiores a los de una \glslink{lineabaselexica}{línea base léxica}. &
 VI: modelo de clasificación (\acrshort{beto} con \glslink{ajustefino}{ajuste fino} propuesto; clasificadores clásicos de comparación). \newline VD: clasificación de acoso sexual (desempeño global, clase positiva, errores). &
-Macro F1; precisión, \glslink{exhaustividad}{exhaustividad} y F1 de la clase positiva; diferencia frente a la \glslink{lineabaselexica}{línea base léxica} (McNemar e \acrshort{ic} 95\,\%). \\[3pt]
-\multicolumn{5}{@{}l@{}}{\textbf{\textit{Nivel específico}}} \\[2pt]
-PE1 (caracterización): ¿Cómo \Pp{caracterizar los relatos de acoso sexual} \Tt{mediante una anotación con guía especializada} \Cc{en estudiantes de la \acrshort{unsaac}}? &
-OE1: \Pp{Caracterizar los relatos de acoso sexual} \Tt{mediante una anotación con guía especializada} \Cc{en estudiantes de la \acrshort{unsaac}}. &
-HE1: Los relatos caracterizados alcanzan un acuerdo entre anotadores al menos sustancial ($\kappa \geq 0{,}61$). &
+Macro F1 y \glslink{exhaustividad}{exhaustividad} frente a la \glslink{lineabaselexica}{línea base léxica} (McNemar e \acrshort{ic} 95\,\%); exactitud; precisión y F1 de la clase positiva. \\
+\multicolumn{5}{@{}l@{}}{\textbf{\textit{Nivel específico}}} \\
+PE1 (caracterización): ¿Cómo \Pp{caracterizar los relatos de acoso sexual} \Cc{de estudiantes de la \acrshort{unsaac}} \Tt{mediante un protocolo de anotación con guía especializada} que asegure la consistencia del \glslink{corpus}{corpus} etiquetado? &
+OE1 (caracterización): \Pp{Caracterizar los relatos de acoso sexual} \Cc{de estudiantes de la \acrshort{unsaac}} \Tt{mediante un protocolo de anotación con guía especializada} que asegure la consistencia del \glslink{corpus}{corpus} etiquetado. &
+HE1: $H_{a1}$: \Pp{La caracterización de los relatos de acoso sexual} \Cc{de estudiantes de la \acrshort{unsaac}} \Tt{mediante un protocolo de anotación con guía especializada} alcanza una concordancia entre anotadores al menos sustancial ($\kappa \geq 0{,}61$), garantizando un \glslink{corpus}{corpus} consistente para el entrenamiento supervisado. &
 Control: calidad del \glslink{corpus}{corpus}. &
-Kappa de Cohen con \acrshort{ic} 95\,\%; proporción de clases; relatos con y sin términos explícitos; tasa de exclusión. \\[3pt]
-PE2 (diseño): ¿De qué manera \Pp{diseñar} \Tt{un modelo de clasificación binaria con \glslink{ajustefino}{ajuste fino} de \acrshort{beto}} \Cc{para detectar acoso sexual en los relatos caracterizados}? &
-OE2: \Pp{Diseñar} \Tt{un modelo de clasificación binaria con \glslink{ajustefino}{ajuste fino} de \acrshort{beto}} \Cc{para detectar acoso sexual en los relatos caracterizados}. &
-HE2: El modelo diseñado con tratamiento del desbalance detecta el acoso con mayor \glslink{exhaustividad}{exhaustividad} que sin dicho tratamiento. &
+Kappa de Cohen con \acrshort{ic} 95\,\%; proporción de clases; relatos con y sin términos explícitos; tasa de exclusión. \\
+PE2 (diseño): ¿De qué manera \Pp{diseñar e implementar} \Tt{un modelo de clasificación binaria basado en \acrshort{beto} con \glslink{ajustefino}{ajuste fino}} ---incorporando tratamiento del \glslink{desbalance}{desbalance de clases}--- \Cc{para detectar acoso sexual en los relatos caracterizados}? &
+OE2 (diseño): \Pp{Diseñar e implementar} \Tt{un modelo de clasificación binaria basado en \acrshort{beto} con \glslink{ajustefino}{ajuste fino}} ---incorporando tratamiento del \glslink{desbalance}{desbalance de clases}--- \Cc{para detectar acoso sexual en los relatos caracterizados}. &
+HE2: $H_{a2}$: \Tt{El modelo de clasificación binaria basado en \acrshort{beto} con \glslink{ajustefino}{ajuste fino}}, \Pp{diseñado e implementado} con tratamiento del \glslink{desbalance}{desbalance de clases}, \Cc{detecta los casos de acoso sexual en los relatos caracterizados} con una \glslink{exhaustividad}{exhaustividad} (\textit{recall}) superior a la obtenida sin dicho tratamiento. &
 VI: algoritmo y tratamiento del desbalance. \newline Control: reproducibilidad. &
-Macro F1 de validación por configuración; \glslink{exhaustividad}{exhaustividad} con y sin tratamiento (\acrshort{ic} 95\,\%). \\[3pt]
-PE3 (validación): ¿En qué medida \Pp{la implementación del} \Tt{modelo \acrshort{beto} ajustado} \Cc{mejora la \glslink{exhaustividad}{exhaustividad} y el macro F1 frente a la \glslink{lineabaselexica}{línea base léxica} en relatos de estudiantes de la \acrshort{unsaac}}? &
-OE3: \Pp{Determinar en qué medida la implementación del} \Tt{modelo \acrshort{beto} ajustado} \Cc{mejora la \glslink{exhaustividad}{exhaustividad} y el macro F1 frente a la \glslink{lineabaselexica}{línea base léxica} en relatos de estudiantes de la \acrshort{unsaac}}. &
-HE3: La implementación del modelo \acrshort{beto} ajustado mejora la \glslink{exhaustividad}{exhaustividad} y el macro F1 frente a la \glslink{lineabaselexica}{línea base léxica}, incluso en relatos sin términos explícitos. &
+Macro F1 de validación por configuración; \glslink{exhaustividad}{exhaustividad} con y sin tratamiento (\acrshort{ic} 95\,\%). \\
+PE3 (validación): ¿En qué medida \Tt{el modelo \acrshort{beto} ajustado} \Pp{mejora la \glslink{exhaustividad}{exhaustividad} (\textit{recall}) y el macro F1 frente a una \glslink{lineabaselexica}{línea base léxica}} ---incluyendo relatos sin términos sexuales explícitos--- \Cc{en estudiantes de la \acrshort{unsaac}}? &
+OE3 (validación): \Pp{Evaluar comparativamente el desempeño} \Tt{del modelo \acrshort{beto} ajustado} en términos de \glslink{exhaustividad}{exhaustividad} (\textit{recall}) y macro F1 frente a una \glslink{lineabaselexica}{línea base léxica} ---incluyendo relatos sin términos sexuales explícitos--- \Cc{en estudiantes de la \acrshort{unsaac}}. &
+HE3: $H_{a3}$: \Tt{El modelo \acrshort{beto} ajustado} \Pp{mejora significativamente la \glslink{exhaustividad}{exhaustividad} (\textit{recall}) y el macro F1} frente a la \glslink{lineabaselexica}{línea base léxica} \Cc{en el conjunto de prueba de relatos de estudiantes de la \acrshort{unsaac}}, manteniendo dicha superioridad en el subconjunto de relatos sin términos sexuales explícitos. &
 VD: desempeño en la clase positiva y errores. &
-\glslink{exhaustividad}{Exhaustividad} y macro F1 en la prueba; McNemar con ajuste de Holm; errores por tipo; requisitos del prototipo aprobados. \\
-\multicolumn{5}{@{}L{22.6cm}@{}}{\rule{0pt}{14pt}\textbf{Método.} \textit{Tipo:} aplicada. \textit{Nivel:} aplicativo. \textit{Enfoque:} cuantitativo. \textit{Diseño:} experimental computacional factorial con medidas repetidas. \textit{Población:} estudiantes mayores de edad matriculados en la \acrshort{unsaac}. \textit{Muestra:} no probabilística, voluntaria; piloto de 40 relatos y 400 a 600 relatos válidos. \textit{Instrumentos:} formulario de relato, ficha de anonimización, guía de anotación y registro de experimentos. \textit{Desarrollo:} \acrshort{crispdm} en tres fases (caracterización, diseño y validación). \textit{Análisis:} macro F1 y métricas por clase; McNemar con ajuste de Holm, complementado con McNemar $5 \times 2$ por bloques; \acrshort{ic} 95\,\% por remuestreo; $\alpha = 0{,}05$.} \\
+\glslink{exhaustividad}{Exhaustividad} y macro F1 en la prueba y en relatos sin términos explícitos; McNemar con ajuste de Holm; \acrshort{ic} 95\,\%; errores por tipo; requisitos del prototipo aprobados. \\
+\multicolumn{5}{@{}L{22.8cm}@{}}{\rule{0pt}{9pt}\textbf{Método.} \textit{Tipo:} aplicada. \textit{Nivel:} aplicativo. \textit{Enfoque:} cuantitativo. \textit{Diseño:} experimental computacional factorial con medidas repetidas. \textit{Población:} estudiantes mayores de edad matriculados en la \acrshort{unsaac}. \textit{Muestra:} no probabilística, voluntaria; piloto de 40 relatos y 400 a 600 relatos válidos. \textit{Instrumentos:} formulario de relato, ficha de anonimización, guía de anotación y registro de experimentos. \textit{Desarrollo:} \acrshort{crispdm} en tres fases (caracterización, diseño e implementación, y validación). \textit{Análisis:} macro F1 y métricas por clase; McNemar con ajuste de Holm, complementado con McNemar $5 \times 2$ por bloques; \acrshort{ic} 95\,\% por remuestreo; $\alpha = 0{,}05$.} \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
 \scriptsize
-\item \textit{Nota.} PE: problema específico; OE: objetivo específico; HE: hipótesis específica; VI: variable independiente; VD: variable dependiente; \acrshort{ic}: intervalo de confianza. Colores: \Pp{proceso o acción}, \Tt{tecnología o método}, \Cc{contexto o aplicación}. Elaboración propia.
+\item \textit{Nota.} PE: problema específico; OE: objetivo específico; HE: hipótesis específica; $H_a$: hipótesis alterna; cada hipótesis nula ($H_0$, $H_{01}$, $H_{02}$, $H_{03}$) es la negación de su alterna y se enuncia en el Capítulo~III. VI: variable independiente; VD: variable dependiente; \acrshort{ic}: intervalo de confianza. Colores: \Pp{proceso o acción}, \Tt{tecnología o método}, \Cc{contexto o aplicación}. Elaboración propia.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
-\end{landscape}
+\end{paginahorizontal}
+
 
 \anexo{B}{Guía de Anotación}
-La etiqueta describe lo que cuenta el relato; no confirma hechos ni señala responsables. Los anotadores no deben suponer el género, la orientación, el consentimiento ni la intención de nadie a partir de estereotipos.
+La etiqueta describe lo que cuenta el relato; no confirma hechos ni señala responsables. Los anotadores no deben suponer el género, la orientación, el consentimiento ni la intención de nadie a partir de estereotipos. La Tabla~\ref{tab:anotacion} resume las tres etiquetas, el criterio de cada una y cómo se trata en el entrenamiento.
 
-\begin{table}[H]
-\begin{threeparttable}
-\caption{Etiquetas y Criterios de Anotación}
-\label{tab:anotacion}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}L{3.45cm} L{7.08cm} L{5.07cm}@{}}
-\toprule
+\begin{tablaapa}{Etiquetas y Criterios de Anotación}{tab:anotacion}{L{3.45cm} L{7.08cm} L{5.07cm}}{Elaboración propia.}
 \textbf{Etiqueta} & \textbf{Criterio} & \textbf{Tratamiento} \\
 \midrule
 Con acoso sexual & El relato describe una conducta sexual no deseada, una presión o un condicionamiento sexual, con contexto suficiente & Clase positiva (1) \\
 Sin acoso sexual & El relato tiene contexto suficiente y no cumple los criterios anteriores & Clase negativa (0) \\
 Información insuficiente & No se puede saber qué ocurrió, en qué contexto o si se trata de una cita & Se revisa con un especialista; si persiste la duda, se excluye \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}
-\item \textit{Nota.} Elaboración propia.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+\end{tablaapa}
 
 \noindent\textbf{Reglas de decisión:}
 \begin{itemize}
@@ -82,6 +71,7 @@ Información insuficiente & No se puede saber qué ocurrió, en qué contexto o 
     \item Revisar las negaciones y las menciones a hechos que no ocurrieron.
     \item Tomar en cuenta una relación de dependencia (docente, jefe de práctica, tutor) solo si aparece en el relato.
     \item No exigir que la conducta se repita ni que el agresor tenga más jerarquía.
+    \item No exigir que el relato mencione un rechazo explícito: que la persona no se haya negado no significa que haya consentido \citep{bull2026}.
     \item No etiquetar como acoso una conversación educativa sobre sexualidad solo por las palabras que usa.
     \item Ante la duda, marcar información insuficiente en lugar de forzar una etiqueta.
 \end{itemize}
@@ -97,16 +87,9 @@ El formulario tiene tres partes: el consentimiento informado, una verificación 
 Al final del formulario se indica que este no es un canal de denuncia y se incluyen los datos de contacto de las oficinas de orientación y atención de la universidad.
 
 \anexo{D}{Ficha de Control de la Fuga de Información}
-La ficha responde, para cada tipo de \glslink{fuga}{fuga de información} identificado por \citet{kapoor2023}, cómo se evita en el procedimiento y cómo se comprobó con el \glslink{corpus}{corpus} simulado del Capítulo~IV. Con los relatos reales se completará de nuevo con sus propios valores.
+La ficha (Tabla~\ref{tab:ficha_fuga}) responde, para cada tipo de \glslink{fuga}{fuga de información} identificado por \citet{kapoor2023}, cómo se evita en el procedimiento y cómo se comprobó con el \glslink{corpus}{corpus} simulado del Capítulo~IV. Con los relatos reales se completará de nuevo con sus propios valores.
 
-\begin{table}[H]
-\begin{threeparttable}
-\caption{Control de los Tipos de Fuga de Información}
-\label{tab:ficha_fuga}
-\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}L{3.2cm} L{6.1cm} L{6.1cm}@{}}
-\toprule
+\begin{tablaapa}[\small\renewcommand{\arraystretch}{1.15}]{Control de los Tipos de Fuga de Información}{tab:ficha_fuga}{L{3.2cm} L{6.1cm} L{6.1cm}}{Tipos de fuga según \citet{kapoor2023}. Elaboración propia.}
 \textbf{Tipo de fuga} & \textbf{Control en el procedimiento} & \textbf{Comprobación con el corpus simulado} \\
 \midrule
 L1.1 Sin conjunto de prueba separado & Se reserva el 20\,\% de los relatos antes de entrenar y se evalúa una sola vez & 114\,244 relatos de prueba; ningún relato está a la vez en el desarrollo y en la prueba \\
@@ -117,10 +100,27 @@ L2 Variables ilegítimas o atajos & Solo se usa el texto; se analizan la longitu
 L3.1 Fuga temporal & La tarea no predice hechos futuros; se guarda la fecha de envío para comparar el desempeño por periodo si la recolección se extiende & Recolección simulada en 13 días; no aplica \\
 L3.2 Dependencia entre entrenamiento y prueba & El formulario es anónimo: se eliminan las versiones casi idénticas de una misma historia y el \textit{bootstrap} se hace por relato & Cubierto por el control L1.4 \\
 L3.3 Sesgo de muestreo en la prueba & La prueba es una muestra aleatoria estratificada de los mismos relatos; la generalización se limita a estudiantes que participan voluntariamente & Misma proporción de clases en todos los conjuntos (39,26\,\%) \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}
-\item \textit{Nota.} Tipos de fuga según \citet{kapoor2023}. Elaboración propia.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+\end{tablaapa}
+
+\anexo{E}{Evidencia de Uso del Modelo}
+El prototipo web descrito en el Capítulo~III se construirá con el modelo entrenado con los relatos reales. Mientras tanto, el modelo elegido en el Capítulo~IV ($m^{*}$, \acrshort{beto} con ponderación de clases) puede usarse con relatos nuevos desde el cuaderno \nolinkurl{notebooks/04_probar_modelo.ipynb} o desde el \textit{script} \nolinkurl{scripts/06_predecir.py}. Este anexo sirve como guía de uso y muestra, con capturas del cuaderno ejecutado, el texto que recibe el modelo después de la anonimización, la probabilidad de acoso y la clase asignada con el umbral de 0,5.
+
+\noindent\textbf{Modo de uso:}
+\begin{enumerate}
+    \item Abrir el cuaderno en VS Code o en Jupyter con el entorno de Python 3.12 del proyecto y ejecutar la primera celda, que carga el modelo desde la carpeta \nolinkurl{modelos/beto_ponderacion}.
+    \item Escribir el relato en la variable \texttt{mi\_relato} y ejecutar la celda; la tabla muestra la probabilidad de acoso y la clase.
+    \item Ejecutar \texttt{palabras\_influyentes(mi\_relato)} para ver en qué palabras se apoyó la predicción.
+    \item Para clasificar varios relatos, pasar una lista o un archivo de texto con un relato por línea. Desde la terminal se obtiene lo mismo con \texttt{python scripts/06\_predecir.py} seguido del relato entre comillas, o con la opción \texttt{-{}-archivo} seguida del nombre del archivo.
+\end{enumerate}
+
+La Figura~\ref{fig:anexo_ejemplos} muestra la clasificación de cuatro relatos escritos para esta prueba, que no pertenecen al \glslink{corpus}{corpus}. Antes de clasificar, el nombre propio se reemplaza por [PERSONA] y el emoji se elimina, igual que en la limpieza del Capítulo~IV. Los tres primeros relatos se clasifican como se esperaba: el condicionamiento de la nota y el contacto físico no deseado como acoso, y la ayuda para estudiar como sin acoso. El cuarto, que describe una clase sin ningún problema, recibe una probabilidad de 0,506 y se marca como acoso por muy poco: es un falso positivo cercano al umbral, y muestra por qué los relatos con probabilidad intermedia deben derivarse a revisión humana.
+
+\imagenapa[0.95\textwidth]{imagenes/anexo/anexoE_ejemplos.png}{Clasificación de Cuatro Relatos de Ejemplo con el Modelo Elegido}{fig:anexo_ejemplos}{Captura del cuaderno \texttt{04\_probar\_modelo}. Elaboración propia.}
+
+La Figura~\ref{fig:anexo_mi_relato} muestra el resultado para un relato escrito en la variable \texttt{mi\_relato}, y la Figura~\ref{fig:anexo_palabras}, las palabras en las que se apoyó la predicción. Para obtenerlas se quita cada palabra del relato, una por vez, y se mide cuánto cambia la puntuación del modelo en escala logarítmica: un valor negativo indica que la palabra empujaba la predicción hacia «con acoso». En este relato pesan sobre todo «fotos» y «manda» ($-4{,}13$ y $-3{,}19$). Es una explicación aproximada, por oclusión, y no una lectura del funcionamiento interno del modelo.
+
+\imagenapa[0.95\textwidth]{imagenes/anexo/anexoE_mi_relato.png}{Clasificación de un Relato Escrito por el Usuario}{fig:anexo_mi_relato}{Captura del cuaderno \texttt{04\_probar\_modelo}. Elaboración propia.}
+
+\imagenapa[0.6\textwidth]{imagenes/anexo/anexoE_palabras.png}{Palabras que Más Influyeron en la Predicción}{fig:anexo_palabras}{Cambio de la puntuación del modelo (\textit{log-odds}) al quitar cada palabra; el número de la izquierda es la posición de la palabra en el relato. Captura del cuaderno \texttt{04\_probar\_modelo}. Elaboración propia.}
+
+Como evidencia de prueba, la última sección del cuaderno clasifica 300 relatos del conjunto de prueba y los compara con las predicciones guardadas en la evaluación del Capítulo~IV. La clase coincidió en el 100\,\% de ellos, con una diferencia máxima de probabilidad de 0,0001 debida al cálculo en \acrshort{gpu}, lo que confirma que el modelo que se usa es el mismo que se evaluó.
